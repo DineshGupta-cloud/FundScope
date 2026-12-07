@@ -11,7 +11,7 @@ import pandas as pd
 import requests
 from bs4 import BeautifulSoup
 
-PARSER_VERSION = "1.0.2"
+PARSER_VERSION = "1.0.3"
 PAGE = "https://www.abakkusmf.com/statutory-disclosures.html"
 OUT = Path("frontend/public/data/abakkus-holdings.json")
 MONTHS = {m.lower(): i for i, m in enumerate(
@@ -40,13 +40,13 @@ def discover(session):
     soup = BeautifulSoup(response.text, "html.parser")
     candidates = []
     spreadsheet_links = [urljoin(PAGE, a["href"]) for a in soup.find_all("a", href=True)
-                        if re.search(r"\\.xlsx?$", urlparse(urljoin(PAGE, a["href"])).path, re.I)]
+                        if ".xls" in a["href"].lower()]
     print("Disclosure page bytes:", len(response.content), "spreadsheet links:", len(spreadsheet_links))
-    print("Spreadsheet link sample:", spreadsheet_links[:10])
+    print("Spreadsheet link sample:", spreadsheet_links[:20])
     for anchor in soup.find_all("a", href=True):
         url = urljoin(PAGE, anchor["href"])
         filename = Path(urlparse(url).path).name
-        if not re.search(r"\.xlsx?$", filename, re.I):
+        if not filename.lower().endswith((".xls", ".xlsx")):
             continue
         # The consolidated monthly portfolio workbook is named Abakkus_MF_<month>_<day>_<year>.
         if not filename.lower().startswith("abakkus_mf_"):
