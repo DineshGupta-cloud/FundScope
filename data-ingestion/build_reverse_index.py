@@ -1,14 +1,29 @@
 #!/usr/bin/env python3
 """Build stock-to-mutual-fund reverse lookup from normalized AMC holdings files."""
 import json
+import re
 import sys
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 DATA_DIR = Path("frontend/public/data")
 OUTPUT = DATA_DIR / "stock-fund-index.json"
 INPUT_PATTERN = "*-holdings.json"
+NON_EQUITY_TERMS = (
+    "bond", "debenture", "ncd", "commercial paper", "certificate of deposit",
+    "fixed deposit", "treasury", "t-bill", "tbill", "government security",
+    "government of india", "g-sec", "state development loan", "sdl ",
+    "mutual fund", "fund units", " etf units", "cash", "repo", "reverse repo",
+    "term deposit", "bank balance", "margin money",
+)
+
+def is_listed_equity(isin, name):
+    """Keep Indian listed equity securities; exclude debt, cash and fund units."""
+    if not isin.startswith("INE"):
+        return False
+    normalized = re.sub(r"\s+", " ", name.lower()).strip()
+    return not any(term in normalized for term in NON_EQUITY_TERMS)
 
 def main():
     files = sorted(DATA_DIR.glob(INPUT_PATTERN))
@@ -20,18 +35,13 @@ def main():
     })
     source_files = []
     for path in files:
-        if path == OUTPUT:
-            continue
         try:
             payload = json.loads(path.read_text(encoding="utf-8"))
         except Exception as exc:
             raise RuntimeError(f"Invalid JSON in {path}: {exc}") from exc
         holdings = payload.get("holdings")
         if not isinstance(holdings, list) or not holdings:
-            # Ignore non-holdings JSON files; fail on a file explicitly named holdings.
-            if path.name.endswith("-holdings.json"):
-                raise RuntimeError(f"{path} has no valid non-empty holdings array.")
-            continue
+            raise RuntimeError(f"{path} has no valid non-empty holdings array.")
         source_files.append({
             "file": path.name,
             "amc": payload.get("amc"),
@@ -42,7 +52,7 @@ def main():
             isin = str(row.get("isin") or "").strip().upper()
             name = str(row.get("securityName") or "").strip()
             scheme = str(row.get("schemeName") or "").strip()
-            if not isin or not name or not scheme:
+            if not isin or not name or not scheme or not is_listed_equity(isin, name):
                 continue
             stock = stock_map[isin]
             stock["isin"] = isin
@@ -60,11 +70,10 @@ def main():
             })
 
     if not stock_map:
-        raise RuntimeError("No valid stock holdings found; refusing to publish empty index.")
+        raise RuntimeError("No listed-equity holdings found; refusing to publish empty index.")
 
     stocks = []
     for stock in stock_map.values():
-        # Avoid duplicate AMC/scheme/ISIN entries while preserving source values.
         dedup = {}
         for fund in stock["funds"]:
             key = (fund.get("amc"), fund.get("schemeCode"), fund.get("schemeName"))
@@ -78,7 +87,7 @@ def main():
     stocks.sort(key=lambda x: (-x["fundCount"], x["securityName"].lower()))
     result = {
         "schemaVersion": 1,
-        "generatedAt": datetime.utcnow().replace(microsecond=0).isoformat() + "Z",
+        "generatedAt": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
         "stockCount": len(stocks),
         "fundHoldingCount": sum(s["fundCount"] for s in stocks),
         "sources": source_files,
@@ -88,7 +97,7 @@ def main():
     temp = OUTPUT.with_suffix(".tmp")
     temp.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     temp.replace(OUTPUT)
-    print(f"Built reverse index: {len(stocks)} stocks, {result['fundHoldingCount']} fund-stock links.")
+    print(f"Built reverse index: {len(stocks)} listed-equity stocks, {result['fundHoldingCount']} fund-stock links.")
     for stock in stocks[:10]:
         print(f"{stock['securityName']} ({stock['isin']}): {stock['fundCount']} funds")
     return 0
