@@ -1,0 +1,1 @@
+requests>=2.31,<3\nbeautifulsoup4>=4.12,<5\npandas>=2.2,<3\nopenpyxl>=3.1,<4\nxlrd>=2.0,<3\n
