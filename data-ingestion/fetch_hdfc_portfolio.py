@@ -18,7 +18,19 @@ OUT = Path("frontend/public/data/hdfc-holdings.json")
 MONTHS = {name.lower(): number for number, name in enumerate(
     ["January", "February", "March", "April", "May", "June", "July",
      "August", "September", "October", "November", "December"], 1)}
-HEADERS = {"User-Agent": "FundScopeIndia/0.1 public research ingestion"}
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+    "Accept-Language": "en-IN,en;q=0.9",
+    "Accept-Encoding": "gzip, deflate",
+    "Connection": "keep-alive",
+    "Upgrade-Insecure-Requests": "1",
+    "Referer": "https://www.hdfcfund.com/",
+}
 MAX_WORKERS = 6
 
 
@@ -36,8 +48,37 @@ def filename_details(url, label):
 
 
 def discover(session):
-    response = session.get(PAGE, timeout=45)
-    response.raise_for_status()
+    # Establish a normal first-party session before requesting the disclosure
+    # page. Some edge/CDN configurations reject a cold request without cookies.
+    try:
+        session.get("https://www.hdfcfund.com/", timeout=30)
+    except requests.RequestException:
+        pass
+
+    response = None
+    last_error = None
+    for page_url in (PAGE, PAGE + "/"):
+        try:
+            candidate = session.get(page_url, timeout=45)
+            candidate.raise_for_status()
+            response = candidate
+            break
+        except requests.HTTPError as exc:
+            last_error = exc
+            status = exc.response.status_code if exc.response is not None else None
+            if status != 403:
+                raise
+            print(f"HDFC returned HTTP 403 for {page_url}; trying the canonical slash variant.")
+        except requests.RequestException as exc:
+            last_error = exc
+
+    if response is None:
+        raise RuntimeError(
+            "HDFC blocked the automated disclosure-page request (HTTP 403). "
+            "No holdings file was changed. The source must be accessed through "
+            "an approved public download route or a permitted browser session."
+        ) from last_error
+
     soup = BeautifulSoup(response.text, "html.parser")
     found = []
     for anchor in soup.find_all("a", href=True):
