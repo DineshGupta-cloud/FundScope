@@ -1,7 +1,7 @@
 """Shared ISO 6166 ISIN validation helpers."""
 import re
 
-ISIN_RE = re.compile(r"^[A-Z]{2}[A-Z0-9]{9}\\d$")
+ISIN_RE = re.compile(r"^[A-Z]{2}[A-Z0-9]{9}[0-9]$")
 
 
 def is_valid_isin(value: str) -> bool:
