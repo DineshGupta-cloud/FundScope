@@ -73,7 +73,7 @@ export default function StockHoldingsExplorer() {
     <section className="panel" style={{ marginTop: 24 }}>
       <div className="panel-head">
         <div>
-          <div className="eyebrow">LIVE DATASET · AMC DISCLOSURES</div>
+          <div className="eyebrow">PUBLISHED DATASET · AMC DISCLOSURES</div>
           <h3>Which mutual funds hold this stock?</h3>
           <p>Search by company name or ISIN to see disclosed scheme-level positions.</p>
         </div>
