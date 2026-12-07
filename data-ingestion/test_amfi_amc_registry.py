@@ -27,6 +27,14 @@ class AmfiAmcRegistryTests(unittest.TestCase):
         self.assertEqual(adapter["type"], "not-configured")
         self.assertIsNone(adapter["handler"])
 
+    def test_duplicate_amc_names_fail(self):
+        rows = [
+            {"name": "AMC One", "sebiRegistrationId": "MF/1", "slug": "amc-one"},
+            {"name": "AMC One", "sebiRegistrationId": "MF/2", "slug": "amc-one-2"},
+        ]
+        with self.assertRaises(RuntimeError):
+            validate_catalog(rows)
+
     def test_duplicate_registration_id_fails(self):
         rows = [
             {"name": "AMC One", "sebiRegistrationId": "MF/1", "slug": "amc-one"},
