@@ -66,6 +66,22 @@ def main():
             raise RuntimeError(
                 f"{path} schemeCount mismatch: declared {declared_count}, found {actual_scheme_count}."
             )
+        disclosed_schemes = payload.get("schemeCatalogue") or [
+            {"code": code, "name": name} for code, name in sorted(schemes.items())
+        ]
+        if not isinstance(disclosed_schemes, list):
+            raise RuntimeError(f"{path} schemeCatalogue must be an array.")
+        disclosed_map = {
+            str(row.get("code") or "").strip(): str(row.get("name") or "").strip()
+            for row in disclosed_schemes if isinstance(row, dict)
+        }
+        if len(disclosed_map) != len(disclosed_schemes) or any(not code or not name for code, name in disclosed_map.items()):
+            raise RuntimeError(f"{path} contains invalid or duplicate disclosed scheme catalogue entries.")
+        if any(disclosed_map.get(code) != name for code, name in schemes.items()):
+            raise RuntimeError(f"{path} disclosed scheme catalogue does not match its normalized holdings.")
+        disclosed_count = int(payload.get("disclosedSchemeCount", len(disclosed_map)))
+        if disclosed_count != len(disclosed_map) or disclosed_count < actual_scheme_count:
+            raise RuntimeError(f"{path} disclosedSchemeCount does not match its catalogue.")
 
         history_path = Path("history") / slug(amc) / (period.strftime("%Y-%m") + ".json")
         history_file = history_path.as_posix()
@@ -80,9 +96,14 @@ def main():
             "asOf": as_of,
             "recordCount": len(holdings),
             "schemeCount": actual_scheme_count,
+            "disclosedSchemeCount": disclosed_count,
             "schemes": [
                 {"code": code, "name": name}
                 for code, name in sorted(schemes.items(), key=lambda item: item[1].lower())
+            ],
+            "disclosedSchemes": [
+                {"code": code, "name": name}
+                for code, name in sorted(disclosed_map.items(), key=lambda item: item[1].lower())
             ],
             "sourcePage": payload.get("sourcePage"),
             "sourceFile": payload.get("sourceFile"),
@@ -95,16 +116,19 @@ def main():
         "amcCount": len(portfolios),
         "recordCount": sum(item["recordCount"] for item in portfolios),
         "schemeCount": sum(item["schemeCount"] for item in portfolios),
+        "disclosedSchemeCount": sum(item["disclosedSchemeCount"] for item in portfolios),
         "portfolios": portfolios,
     }
     atomic_json(MANIFEST, result)
     print(
         f"Built portfolio manifest: {result['amcCount']} AMCs, "
-        f"{result['schemeCount']} schemes, {result['recordCount']} records."
+        f"{result['schemeCount']} schemes with ISIN holdings, "
+        f"{result['disclosedSchemeCount']} disclosed schemes, {result['recordCount']} records."
     )
     for item in portfolios:
         print(
-            f"- {item['amc']}: {item['schemeCount']} schemes, "
+            f"- {item['amc']}: {item['schemeCount']} schemes with ISIN holdings "
+            f"({item['disclosedSchemeCount']} disclosed), "
             f"{item['recordCount']} records, as of {item['asOf']}"
         )
     return 0
