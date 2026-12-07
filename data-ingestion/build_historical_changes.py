@@ -21,7 +21,7 @@ NON_EQUITY_TERMS = (
 
 def is_equity(row):
     isin = str(row.get("isin") or "").strip().upper()
-    name = re.sub(r"\\s+", " ", str(row.get("securityName") or "").lower()).strip()
+    name = re.sub(r"\s+", " ", str(row.get("securityName") or "").lower()).strip()
     return isin.startswith("INE") and not any(term in name for term in NON_EQUITY_TERMS)
 
 
