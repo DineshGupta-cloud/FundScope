@@ -28,7 +28,15 @@ PUBLISH_ALLOWLIST = {
             "PPLCF": "Parag Parikh Large Cap Fund",
             "PPLF": "Parag Parikh Liquid Fund",
         },
-    }
+    },
+    "Nippon India Mutual Fund": {
+        "slug": "nippon-india-mutual-fund",
+        "file": "nippon-india-holdings.json",
+        "schemes": None,
+        "dynamic_scheme_catalogue": True,
+        "non_isin_schemes": {"GB", "LB", "SI", "LD"},
+        "minimum_disclosed_schemes": 100,
+    },
 }
 
 
@@ -76,7 +84,29 @@ def validate_portfolio(amc: str, staging: dict[str, Any], validation: dict[str, 
         raise RuntimeError(f"{amc}: validation report and normalized dataset do not match")
     if int(staging.get("recordCount", -1)) != len(rows) or int(report.get("recordCount", -1)) != len(rows):
         raise RuntimeError(f"{amc}: record count mismatch")
-    expected_schemes = config["schemes"]
+    if config.get("dynamic_scheme_catalogue"):
+        catalogue_rows = staging.get("schemeCatalogue")
+        if not isinstance(catalogue_rows, list):
+            raise RuntimeError(f"{amc}: dynamic scheme catalogue is missing")
+        expected_schemes = {}
+        for item in catalogue_rows:
+            if not isinstance(item, dict):
+                raise RuntimeError(f"{amc}: invalid scheme catalogue row")
+            code = str(item.get("code") or "").strip()
+            name = str(item.get("name") or "").strip()
+            if not code or not name or code in expected_schemes:
+                raise RuntimeError(f"{amc}: invalid or duplicate scheme catalogue entry {code!r}")
+            expected_schemes[code] = name
+        if len(expected_schemes) < config["minimum_disclosed_schemes"]:
+            raise RuntimeError(f"{amc}: scheme catalogue unexpectedly small ({len(expected_schemes)})")
+        non_isin_schemes = set(staging.get("nonIsinSchemeCodes") or [])
+        if non_isin_schemes != set(config["non_isin_schemes"]):
+            raise RuntimeError(f"{amc}: non-ISIN scheme allowlist mismatch")
+        disclosed_scheme_count = len(expected_schemes)
+    else:
+        expected_schemes = config["schemes"]
+        non_isin_schemes = set()
+        disclosed_scheme_count = len(expected_schemes)
     actual_schemes = set()
     seen = set()
     for index, row in enumerate(rows, start=1):
@@ -110,15 +140,20 @@ def validate_portfolio(amc: str, staging: dict[str, Any], validation: dict[str, 
             raise RuntimeError(f"{amc}: duplicate scheme/ISIN row {key}")
         seen.add(key)
 
-    if actual_schemes != set(expected_schemes):
+    expected_with_holdings = set(expected_schemes) - non_isin_schemes
+    if actual_schemes != expected_with_holdings:
         raise RuntimeError(
-            f"{amc}: incomplete scheme coverage; expected {sorted(expected_schemes)}, "
+            f"{amc}: incomplete scheme coverage; expected {sorted(expected_with_holdings)}, "
             f"found {sorted(actual_schemes)}"
         )
-    if int(staging.get("schemeCount", -1)) != len(expected_schemes):
-        raise RuntimeError(f"{amc}: declared scheme count does not match the approved scheme catalogue")
-    if int(report.get("schemeCount", -1)) != len(expected_schemes):
-        raise RuntimeError(f"{amc}: validation report scheme count does not match the approved scheme catalogue")
+    if int(staging.get("schemeCount", -1)) != len(actual_schemes):
+        raise RuntimeError(f"{amc}: declared scheme count does not match actual ISIN holdings")
+    if int(staging.get("disclosedSchemeCount", disclosed_scheme_count)) != disclosed_scheme_count:
+        raise RuntimeError(f"{amc}: disclosed scheme count does not match the approved scheme catalogue")
+    if int(report.get("schemeCount", -1)) != len(actual_schemes):
+        raise RuntimeError(f"{amc}: validation report scheme count does not match actual ISIN holdings")
+    if int(report.get("disclosedSchemeCount", disclosed_scheme_count)) != disclosed_scheme_count:
+        raise RuntimeError(f"{amc}: validation report disclosed scheme count does not match the catalogue")
 
     source_files = staging.get("sourceFiles")
     if not isinstance(source_files, list) or not source_files:
@@ -136,6 +171,11 @@ def validate_portfolio(amc: str, staging: dict[str, Any], validation: dict[str, 
         "fetchedAt": staging.get("fetchedAt"),
         "recordCount": len(rows),
         "schemeCount": len(actual_schemes),
+        "disclosedSchemeCount": disclosed_scheme_count,
+        "schemeCatalogue": staging.get("schemeCatalogue", [
+            {"code": code, "name": name} for code, name in sorted(expected_schemes.items())
+        ]),
+        "nonIsinSchemeCodes": sorted(non_isin_schemes),
         "holdings": rows,
         "publication": {
             "pipeline": "validated-amfi-discovered-amc-adapter",
@@ -145,7 +185,7 @@ def validate_portfolio(amc: str, staging: dict[str, Any], validation: dict[str, 
     }
 
 
-def promote(staging_root: Path, data_dir: Path, amcs: tuple[str, ...] = tuple(PUBLISH_ALLOWLIST)) -> list[Path]:
+def promote(staging_root: Path, data_dir: Path, amcs: tuple[str, ...] = ("PPFAS Mutual Fund",)) -> list[Path]:
     validation = read_json(staging_root / "validation-report.json")
     staged = staging_root / "normalized"
     promoted = []
@@ -170,7 +210,18 @@ def promote(staging_root: Path, data_dir: Path, amcs: tuple[str, ...] = tuple(PU
 
 
 def main() -> int:
-    promote(Path("data-ingestion/staging"), Path("frontend/public/data"))
+    staging_root = Path("data-ingestion/staging")
+    data_dir = Path("frontend/public/data")
+    failures = []
+    for amc in PUBLISH_ALLOWLIST:
+        try:
+            promote(staging_root, data_dir, (amc,))
+        except Exception as exc:
+            failures.append((amc, str(exc)))
+            print(f"PUBLICATION BLOCKED {amc}: {exc}", file=sys.stderr)
+    if failures:
+        print(f"Portfolio publication completed with {len(failures)} blocked AMC(s).", file=sys.stderr)
+        return 1
     return 0
 
 
