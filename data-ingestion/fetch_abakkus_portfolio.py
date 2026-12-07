@@ -11,7 +11,7 @@ import pandas as pd
 import requests
 from bs4 import BeautifulSoup
 
-PARSER_VERSION = "1.0.1"
+PARSER_VERSION = "1.0.2"
 PAGE = "https://www.abakkusmf.com/statutory-disclosures.html"
 OUT = Path("frontend/public/data/abakkus-holdings.json")
 MONTHS = {m.lower(): i for i, m in enumerate(
@@ -39,6 +39,10 @@ def discover(session):
     response.raise_for_status()
     soup = BeautifulSoup(response.text, "html.parser")
     candidates = []
+    spreadsheet_links = [urljoin(PAGE, a["href"]) for a in soup.find_all("a", href=True)
+                        if re.search(r"\\.xlsx?$", urlparse(urljoin(PAGE, a["href"])).path, re.I)]
+    print("Disclosure page bytes:", len(response.content), "spreadsheet links:", len(spreadsheet_links))
+    print("Spreadsheet link sample:", spreadsheet_links[:10])
     for anchor in soup.find_all("a", href=True):
         url = urljoin(PAGE, anchor["href"])
         filename = Path(urlparse(url).path).name
