@@ -216,6 +216,8 @@ def parse_workbook(path: Path, source: Source, source_url: str,
             security = str(row.get(name_col, "")).strip()
             if not ISIN_RE.fullmatch(isin):
                 continue
+            if not is_valid_isin(isin):
+                raise RuntimeError(f\"{source.amc}/{sheet}: ISIN check digit failed for {isin}\")
             if not security or security.lower() == "nan":
                 raise RuntimeError(f"{source.amc}/{sheet}: valid ISIN {isin} has no security name")
             quantity = parse_number(row.get(quantity_col))
