@@ -99,7 +99,7 @@ def main():
         )
 
     names = {item["amcName"].casefold() for item in catalog}
-    for expected in ("abakkus mutual fund", "parag parikh mutual fund"):
+    for expected in ("abakkus mutual fund", "ppfas mutual fund"):
         if expected not in names:
             raise RuntimeError(f"AMFI catalog is missing expected AMC: {expected}")
 
