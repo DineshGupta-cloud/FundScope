@@ -112,9 +112,9 @@ def parse_workbook(path, source_url, as_of):
         scheme_code = str(sheet_name).strip().upper()
         scheme_name = SCHEME_NAMES.get(scheme_code)
         if not scheme_name:
-            # Fail closed rather than publishing opaque sheet names as scheme labels.
-            print(f"Skipping unrecognized scheme worksheet: {sheet_name}")
-            continue
+            raise RuntimeError(
+                f"Unmapped Abakkus scheme worksheet {sheet_name!r}; update SCHEME_NAMES before publishing."
+            )
 
         for _, row in frame.iterrows():
             isin = str(row.get(isin_col, "")).strip().upper()
