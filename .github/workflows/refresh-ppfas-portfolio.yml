@@ -42,7 +42,12 @@ jobs:
             git commit -m "chore(data): refresh PPFAS holdings and reverse index"
             for attempt in 1 2 3 4 5; do
               git fetch origin main
-              git rebase origin/main
+              if ! git rebase -X ours origin/main; then
+                git rebase --abort || true
+                echo "Rebase attempt $attempt failed; retrying after fetching latest main."
+                sleep 3
+                continue
+              fi
               if git push origin HEAD:main; then
                 exit 0
               fi
