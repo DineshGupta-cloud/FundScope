@@ -32,4 +32,5 @@ Nippon workbooks include equity, debt, money-market, ETF-unit and other position
 - The adapter downloads only the official AMC workbook linked from its disclosure page.
 - The staging JSON and raw workbook are separate from published data.
 - Publication is allowed only after the central publisher revalidates every row and the full scheme catalogue.
+- Pull requests run the full data-ingestion test suite and fetch the latest official Nippon workbook into staging only.
 - A failed download, parser change or validation failure leaves the previous published Nippon dataset untouched.
