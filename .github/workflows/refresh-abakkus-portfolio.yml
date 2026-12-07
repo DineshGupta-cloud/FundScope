@@ -1,0 +1,55 @@
+name: Refresh Abakkus portfolio holdings
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 4 15 * *"
+  push:
+    paths:
+      - "data-ingestion/fetch_abakkus_portfolio.py"
+      - "data-ingestion/build_reverse_index.py"
+      - ".github/workflows/refresh-abakkus-portfolio.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fundscope-data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh-abakkus:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install dependencies
+        run: pip install -r data-ingestion/requirements-portfolio.txt
+      - name: Download and normalize Abakkus holdings
+        run: python data-ingestion/fetch_abakkus_portfolio.py
+      - name: Build stock-to-fund reverse index
+        run: python data-ingestion/build_reverse_index.py
+      - name: Commit updated holdings and reverse index
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add frontend/public/data/abakkus-holdings.json frontend/public/data/stock-fund-index.json
+          if git diff --cached --quiet; then
+            echo "No Abakkus portfolio changes to commit."
+          else
+            git commit -m "chore(data): refresh Abakkus holdings and reverse index"
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Push attempt $attempt failed; retrying after fetching latest main."
+              sleep 3
+            done
+            echo "Unable to push after 5 attempts."
+            exit 1
+          fi
