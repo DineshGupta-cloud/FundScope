@@ -28,7 +28,7 @@ def extract_flight_payloads(html: str):
     """Decode Next.js Flight script strings and yield parsed segment values."""
     soup = BeautifulSoup(html, "html.parser")
     pattern = re.compile(
-        r'self\.__next_f\.push\(\[1,("(?:\\\\.|[^"\\\\])*")\]\)',
+        r'self\.__next_f\.push\(\[1,("(?:\\.|[^"\\])*")\]\)',
         re.DOTALL,
     )
     for script in soup.find_all("script"):
