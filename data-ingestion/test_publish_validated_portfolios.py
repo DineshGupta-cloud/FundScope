@@ -81,6 +81,52 @@ class PublishValidatedPortfoliosTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "invalid marketValue"):
             validate_portfolio(self.amc, broken, self.validation)
 
+    def make_nippon_staging(self):
+        from isin_utils import is_valid_isin
+        amc = "Nippon India Mutual Fund"
+        catalogue = [{"code": code, "name": f"Scheme {code}"} for code in ("GB", "LB", "SI", "LD")]
+        catalogue.extend({"code": f"SC{index:03d}", "name": f"Nippon Scheme {index}"}
+                         for index in range(96))
+        rows = []
+        for index, scheme in enumerate(catalogue[4:], start=1):
+            base = "INE" + f"{index:08d}"
+            isin = next(candidate for digit in range(10)
+                        if is_valid_isin(candidate := base + str(digit)))
+            rows.append({
+                "amc": amc, "schemeCode": scheme["code"], "schemeName": scheme["name"],
+                "securityName": f"Listed Company {index}", "isin": isin,
+                "quantity": 100.0, "marketValue": 100000.0, "weightPercent": 1.0,
+                "asOf": self.as_of, "sourceUrl": "https://mf.nipponindiaim.com/sample.xls",
+                "marketValueUnit": "INR", "sourceMarketValueUnit": "INR_LAKHS",
+            })
+        staging = {
+            "amc": amc, "asOf": self.as_of, "recordCount": len(rows),
+            "schemeCount": len(rows), "disclosedSchemeCount": len(catalogue),
+            "schemeCatalogue": catalogue, "nonIsinSchemeCodes": ["GB", "LB", "SI", "LD"],
+            "sourceFiles": [{"url": "https://mf.nipponindiaim.com/sample.xls"}],
+            "holdings": rows,
+        }
+        validation = {"sources": [{
+            "amc": amc, "asOf": self.as_of, "recordCount": len(rows),
+            "schemeCount": len(rows), "disclosedSchemeCount": len(catalogue),
+        }], "failures": []}
+        return staging, validation
+
+    def test_dynamic_nippon_catalogue_passes_with_non_isin_schemes(self):
+        staging, validation = self.make_nippon_staging()
+        result = validate_portfolio("Nippon India Mutual Fund", staging, validation)
+        self.assertEqual(result["schemeCount"], 96)
+        self.assertEqual(result["disclosedSchemeCount"], 100)
+        self.assertEqual(len(result["schemeCatalogue"]), 100)
+
+    def test_dynamic_nippon_missing_scheme_blocks_publication(self):
+        staging, validation = self.make_nippon_staging()
+        staging["holdings"] = staging["holdings"][:-1]
+        staging["recordCount"] -= 1
+        validation["sources"][0]["recordCount"] -= 1
+        with self.assertRaisesRegex(RuntimeError, "incomplete scheme coverage"):
+            validate_portfolio("Nippon India Mutual Fund", staging, validation)
+
     def test_publish_writes_only_after_full_validation(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
