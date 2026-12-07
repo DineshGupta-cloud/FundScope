@@ -6,6 +6,7 @@ on:
     paths:
       - "frontend/**"
       - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
   workflow_run:
     workflows: ["Refresh FundScope public data"]
     types: [completed]
