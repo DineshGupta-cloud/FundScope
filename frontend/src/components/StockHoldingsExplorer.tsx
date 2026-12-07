@@ -92,7 +92,7 @@ export default function StockHoldingsExplorer() {
       </div>
 
       {loading && <p>Loading reverse holdings index…</p>}
-      {error && !loading && <p className="empty">{error} Run the updated “Refresh PPFAS portfolio holdings” workflow after the parser fix.</p>}
+      {error && !loading && <p className="empty">{error}</p>}
 
       {payload && !loading && (
         <>
