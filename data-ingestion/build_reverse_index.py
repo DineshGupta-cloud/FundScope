@@ -20,11 +20,18 @@ NON_EQUITY_TERMS = (
     "term deposit", "bank balance", "margin money",
 )
 
-def is_listed_equity(isin, name):
+def is_listed_equity(isin, name, row=None):
     """Keep Indian listed equity securities; exclude debt, cash and fund units."""
     if not isin.startswith("INE") or not is_valid_isin(isin):
         return False
-    normalized = re.sub(r"\s+", " ", name.lower()).strip()
+    row = row or {}
+    asset_class = str(row.get("assetClass") or "").strip().upper()
+    listing_status = str(row.get("listedStatus") or "").strip().upper()
+    if asset_class and asset_class != "EQUITY":
+        return False
+    if listing_status and listing_status != "LISTED":
+        return False
+    normalized = re.sub(r"\\s+", " ", name.lower()).strip()
     return not any(term in normalized for term in NON_EQUITY_TERMS)
 
 def main():
@@ -54,7 +61,7 @@ def main():
             isin = str(row.get("isin") or "").strip().upper()
             name = str(row.get("securityName") or "").strip()
             scheme = str(row.get("schemeName") or "").strip()
-            if not isin or not name or not scheme or not is_listed_equity(isin, name):
+            if not isin or not name or not scheme or not is_listed_equity(isin, name, row):
                 continue
             stock = stock_map[isin]
             stock["isin"] = isin
