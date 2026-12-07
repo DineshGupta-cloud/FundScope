@@ -24,7 +24,7 @@ USER_AGENT = "FundScopeIndia/0.1 (public mutual-fund disclosure research)"
 def clean(value):
     if pd.isna(value):
         return ""
-    text = re.sub(r"\\s+", " ", str(value)).strip()
+    text = re.sub(r"\s+", " ", str(value)).strip()
     return "" if text.lower() in {"na", "n.a.", "n/a", "none", "nan", "-"} else text
 
 
