@@ -169,7 +169,11 @@ export default function FundOverlapExplorer() {
               </select>
             </label>
             <label>FUND B
-              <select value={fundB} onChange={event => setFundB(event.target.value)}>
+              <select value={fundB} onChange={event => {
+                  const value = event.target.value;
+                  setFundB(value);
+                  if (value === fundC) setFundC(funds.find(fund => fund.key !== fundA && fund.key !== value)?.key ?? '');
+                }}>
                 {optionsForB.map(fund => <option key={fund.key} value={fund.key}>{fund.schemeName} · {fund.amc}</option>)}
               </select>
             </label>
