@@ -11,7 +11,8 @@ import pandas as pd
 import requests
 from bs4 import BeautifulSoup
 
-PARSER_VERSION = "1.0.3"
+PARSER_VERSION = "1.0.4"
+FALLBACK_URL = "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
 PAGE = "https://www.abakkusmf.com/statutory-disclosures.html"
 OUT = Path("frontend/public/data/abakkus-holdings.json")
 MONTHS = {m.lower(): i for i, m in enumerate(
@@ -57,7 +58,16 @@ def discover(session):
         if key:
             candidates.append((key, url))
     if not candidates:
-        raise RuntimeError("No dated Abakkus_MF monthly Excel workbook found on the official disclosure page.")
+        fallback_key = month_key(FALLBACK_URL)
+        fallback_date = date(fallback_key[0], fallback_key[1], fallback_key[2])
+        age_days = (date.today() - fallback_date).days
+        if age_days < 0 or age_days > 60:
+            raise RuntimeError(
+                "No dated monthly workbook link was exposed by the AMC page and the verified fallback is stale."
+            )
+        print("WARNING: AMC page did not expose the current workbook link to GitHub Actions.")
+        print("Using the verified official workbook URL as a temporary fallback; age:", age_days, "days.")
+        return FALLBACK_URL, fallback_key
     candidates.sort(reverse=True)
     key, url = candidates[0]
     print("Abakkus parser version:", PARSER_VERSION)
