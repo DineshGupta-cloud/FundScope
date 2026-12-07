@@ -76,7 +76,7 @@ class NipponPortfolioTests(unittest.TestCase):
                 if invalid_isin:
                     sheet.cell(6, 2, "INE171A08033")
                 if missing_value:
-                    sheet.cell(6, 6, None)
+                    sheet.cell(6, 6).value = None
             else:
                 sheet.cell(5, 3, "Gold")
                 sheet.cell(6, 3, "GOLD 995 1KG BAR")
