@@ -136,8 +136,9 @@ def parse_workbook(item):
             })
 
     deduplicated = {(row["schemeCode"], row["isin"]): row for row in records}
-    if not deduplicated:
-        raise RuntimeError(f"No equity holdings parsed from HDFC workbook: {scheme_name}")
+    # Debt-only, gold and overseas schemes may legitimately have no Indian
+    # listed-equity ISINs. They are skipped; the overall job fails if all files
+    # produce no usable equity holdings.
     return list(deduplicated.values())
 
 
