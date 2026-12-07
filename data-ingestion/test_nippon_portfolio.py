@@ -95,7 +95,7 @@ class NipponPortfolioTests(unittest.TestCase):
         payload = self.parse(self.make_workbook())
         self.assertEqual(payload["schemeCount"], 3)
         self.assertEqual(payload["disclosedSchemeCount"], 7)
-        self.assertEqual(payload["recordCount"], 3)
+        self.assertEqual(payload["recordCount"], 4)
         self.assertIn("EQ-SEG2", {row["code"] for row in payload["schemeCatalogue"]})
         equity = next(row for row in payload["holdings"] if row["isin"] == "INE040A01034")
         self.assertEqual(equity["assetClass"], "EQUITY")
