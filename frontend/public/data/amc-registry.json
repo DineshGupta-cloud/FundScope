@@ -1,19 +1,21 @@
 {
-  "schemaVersion": 1,
-  "source": "https://www.amfiindia.com/list-of-mobile-application",
-  "generatedAt": "2026-12-07T10:33:26+00:00",
-  "amcCount": 57,
+  "schemaVersion": 2,
+  "source": "https://www.amfiindia.com/online-center/portfolio-disclosure",
+  "generatedAt": "2026-12-07T10:39:05+00:00",
+  "amcCount": 55,
   "adapterStatusCounts": {
     "active": 2,
     "blocked": 1,
-    "discovered": 54
+    "discovered": 52
   },
   "amcs": [
     {
       "name": "360 ONE Mutual Fund",
-      "sebiRegistrationId": "MF/067/11/02",
-      "website": "https://www.360.one/asset-management/mutualfund/",
       "slug": "360-one-mutual-fund",
+      "amfiFundId": "62",
+      "legalEntityName": "360 ONE Asset Management Limited",
+      "website": "https://www.360.one/asset/mutual-funds/home/",
+      "monthlyPortfolioDisclosureUrl": "https://www.360.one/asset/mutual-funds/downloads/",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -24,9 +26,11 @@
     },
     {
       "name": "Abakkus Mutual Fund",
-      "sebiRegistrationId": "MF/088/25/14",
-      "website": "https://www.abakkusmf.com",
       "slug": "abakkus-mutual-fund",
+      "amfiFundId": "85",
+      "legalEntityName": "Abakkus Investment Managers Private Limited",
+      "website": "https://www.abakkusmf.com/",
+      "monthlyPortfolioDisclosureUrl": "https://www.abakkusmf.com/statutory-disclosures.html#",
       "adapter": {
         "status": "active",
         "type": "python-script",
@@ -37,9 +41,11 @@
     },
     {
       "name": "Aditya Birla Sun Life Mutual Fund",
-      "sebiRegistrationId": "MF/020/94/8",
-      "website": "https://mutualfund.adityabirlacapital.com/",
       "slug": "aditya-birla-sun-life-mutual-fund",
+      "amfiFundId": "3",
+      "legalEntityName": "Aditya Birla Sun Life AMC Limited",
+      "website": "https://mutualfund.adityabirlacapital.com/",
+      "monthlyPortfolioDisclosureUrl": "https://mutualfund.adityabirlacapital.com/forms-and-downloads/portfolio",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -50,9 +56,11 @@
     },
     {
       "name": "AlphaGrep Mutual Fund",
-      "sebiRegistrationId": "MF/090/26/16",
-      "website": "https://www.alphagrepmf.ai/home",
       "slug": "alphagrep-mutual-fund",
+      "amfiFundId": "86",
+      "legalEntityName": "AlphaGrep Investment Management Private Limited",
+      "website": "https://www.alphagrepmf.ai/home",
+      "monthlyPortfolioDisclosureUrl": "https://www.alphagrepmf.ai/disclosures",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -63,9 +71,11 @@
     },
     {
       "name": "Angel One Mutual Fund",
-      "sebiRegistrationId": "MF/083/24/09",
-      "website": "https://www.angelonemf.com",
       "slug": "angel-one-mutual-fund",
+      "amfiFundId": "80",
+      "legalEntityName": "Angel One Asset Management Company Limited",
+      "website": "https://https:\\\\angelonemf.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.angelonemf.com/downloads",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -76,9 +86,11 @@
     },
     {
       "name": "ASK MUTUAL FUND",
-      "sebiRegistrationId": "MF/089/26/15",
-      "website": "https://www.askmutualfund.com",
       "slug": "ask-mutual-fund",
+      "amfiFundId": "87",
+      "legalEntityName": "ASK ASSET MANAGEMENT PRIVATE LIMITED",
+      "website": "https://www.askmutualfund.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.askmutualfund.com/#/downloads",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -89,9 +101,11 @@
     },
     {
       "name": "Axis Mutual Fund",
-      "sebiRegistrationId": "MF/061/09/02",
-      "website": "https://www.axismf.com",
       "slug": "axis-mutual-fund",
+      "amfiFundId": "53",
+      "legalEntityName": "Axis Asset Management Co. Ltd.",
+      "website": "https://www.axismf.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.axismf.com/statutory-disclosures",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -102,9 +116,11 @@
     },
     {
       "name": "Bajaj Finserv Mutual Fund",
-      "sebiRegistrationId": "MF/078/23/04",
-      "website": "https://www.bajajamc.com/",
       "slug": "bajaj-finserv-mutual-fund",
+      "amfiFundId": "75",
+      "legalEntityName": "Bajaj Finserv Asset Management Limited",
+      "website": "https://www.bajajamc.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.bajajamc.com/downloads?statutory-disclosures=",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -115,9 +131,11 @@
     },
     {
       "name": "Bandhan Mutual Fund",
-      "sebiRegistrationId": "MF/042/00/3",
-      "website": "https://www.bandhanmutual.com",
       "slug": "bandhan-mutual-fund",
+      "amfiFundId": "48",
+      "legalEntityName": "Bandhan AMC Limited",
+      "website": "https://www.bandhanmutual.com",
+      "monthlyPortfolioDisclosureUrl": "https://bandhanmutual.com/downloads/disclosures",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -128,9 +146,11 @@
     },
     {
       "name": "Bank of India Mutual Fund",
-      "sebiRegistrationId": "MF/056/08/01",
-      "website": "https://www.boimf.in/",
       "slug": "bank-of-india-mutual-fund",
+      "amfiFundId": "46",
+      "legalEntityName": "Bank of India Investment Managers Private Limited",
+      "website": "https://www.boimf.in",
+      "monthlyPortfolioDisclosureUrl": "https://www.boimf.in/investor-corner#t2",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -141,9 +161,11 @@
     },
     {
       "name": "Baroda BNP Paribas Mutual Fund",
-      "sebiRegistrationId": "MF/018/94/02",
-      "website": "https://www.barodabnpparibasmf.in/",
       "slug": "baroda-bnp-paribas-mutual-fund",
+      "amfiFundId": "4",
+      "legalEntityName": "Baroda BNP Paribas Asset Management India Private Limited",
+      "website": "https://www.barodabnpparibasmf.in/",
+      "monthlyPortfolioDisclosureUrl": "https://www.barodabnpparibasmf.in/downloads/monthly-portfolio-scheme",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -154,9 +176,11 @@
     },
     {
       "name": "Canara Robeco Mutual Fund",
-      "sebiRegistrationId": "MF/004/93/4",
-      "website": "https://www.canararobeco.com/",
       "slug": "canara-robeco-mutual-fund",
+      "amfiFundId": "32",
+      "legalEntityName": "Canara Robeco Asset Management Company Limited",
+      "website": "https://www.canararobeco.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.canararobeco.com/documents/statutory-disclosures/scheme-dashboard/scheme-monthly-portfolio/",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -167,9 +191,11 @@
     },
     {
       "name": "Capitalmind Mutual Fund",
-      "sebiRegistrationId": "MF/084/25/10",
-      "website": "https://www.capitalmindmf.com",
       "slug": "capitalmind-mutual-fund",
+      "amfiFundId": "81",
+      "legalEntityName": "Capitalmind Asset Management Private Limited",
+      "website": "https://capitalmindmf.com/",
+      "monthlyPortfolioDisclosureUrl": "https://capitalmindmf.com/statutory-disclosures.html#",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -180,9 +206,11 @@
     },
     {
       "name": "Carnelian Mutual Fund",
-      "sebiRegistrationId": "MF/094/26/20",
-      "website": "https://www.carnelianmf.com/",
       "slug": "carnelian-mutual-fund",
+      "amfiFundId": "91",
+      "legalEntityName": "Carnelian Investment Managers Private Limited",
+      "website": "https://carnelianmf.com/",
+      "monthlyPortfolioDisclosureUrl": "https://carnelianmf.com/statutory-disclosures",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -193,9 +221,11 @@
     },
     {
       "name": "Choice Mutual Fund",
-      "sebiRegistrationId": "MF/087/25/13",
-      "website": "https://choicemf.com/",
       "slug": "choice-mutual-fund",
+      "amfiFundId": "84",
+      "legalEntityName": "Choice AMC Private Limited",
+      "website": "https://choicemf.com/",
+      "monthlyPortfolioDisclosureUrl": "https://choicemf.com/disclosures/monthly-portfolio",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -206,9 +236,11 @@
     },
     {
       "name": "DSP Mutual Fund",
-      "sebiRegistrationId": "036/97/7",
-      "website": "https://www.dspim.com/",
       "slug": "dsp-mutual-fund",
+      "amfiFundId": "6",
+      "legalEntityName": "DSP Asset Managers Private Limited",
+      "website": "https://www.dspim.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.dspim.com/about-us/mandatory-disclosure/portfolio-disclosures",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -219,9 +251,11 @@
     },
     {
       "name": "Edelweiss Mutual Fund",
-      "sebiRegistrationId": "MF/057/08/02",
-      "website": "https://www.edelweissmf.com/",
       "slug": "edelweiss-mutual-fund",
+      "amfiFundId": "47",
+      "legalEntityName": "Edelweiss Asset Management Limited",
+      "website": "https://www.edelweissmf.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.edelweissmf.com/statutory#Portfolio-of-Schemes",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -232,9 +266,11 @@
     },
     {
       "name": "Franklin Templeton Mutual Fund",
-      "sebiRegistrationId": "MF/026/96/8",
-      "website": "https://www.franklintempletonindia.com/",
       "slug": "franklin-templeton-mutual-fund",
+      "amfiFundId": "27",
+      "legalEntityName": "Franklin Templeton Asset Management (India) Private Limited",
+      "website": "https://www.franklintempletonindia.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.franklintempletonindia.com/investor/reports?firstFilter-12",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -245,9 +281,11 @@
     },
     {
       "name": "Groww Mutual Fund",
-      "sebiRegistrationId": "MF/068/11/03",
-      "website": "https://www.growwmf.in",
       "slug": "groww-mutual-fund",
+      "amfiFundId": "63",
+      "legalEntityName": "Groww Asset Management Limited",
+      "website": "https://www.growwmf.in",
+      "monthlyPortfolioDisclosureUrl": "https://growwmf.in/statutory-disclosure/portfolio",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -258,9 +296,11 @@
     },
     {
       "name": "HDFC Mutual Fund",
-      "sebiRegistrationId": "MF/044/00/6",
-      "website": "https://www.hdfcfund.com/",
       "slug": "hdfc-mutual-fund",
+      "amfiFundId": "9",
+      "legalEntityName": "HDFC Asset Management Company Limited",
+      "website": "https://www.hdfcfund.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.hdfcfund.com/statutory-disclosure/portfolio/monthly-portfolio",
       "adapter": {
         "status": "blocked",
         "type": "not-configured",
@@ -271,9 +311,11 @@
     },
     {
       "name": "Helios Mutual Fund",
-      "sebiRegistrationId": "527308",
-      "website": "https://www.heliosmf.in/",
       "slug": "helios-mutual-fund",
+      "amfiFundId": "76",
+      "legalEntityName": "Helios Capital Asset Management (India) Pvt. Ltd.",
+      "website": "https://www.heliosmf.in",
+      "monthlyPortfolioDisclosureUrl": "https://www.heliosmf.in/portfolio-disclosure/",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -284,9 +326,11 @@
     },
     {
       "name": "HSBC Mutual Fund",
-      "sebiRegistrationId": "MF/046/02/5",
-      "website": "https://www.assetmanagement.hsbc.co.in/en/mutual-funds",
       "slug": "hsbc-mutual-fund",
+      "amfiFundId": "37",
+      "legalEntityName": "HSBC Asset Management (India) Private Ltd.",
+      "website": "https://www.assetmanagement.hsbc.co.in",
+      "monthlyPortfolioDisclosureUrl": "https://www.assetmanagement.hsbc.co.in/en/mutual-funds/investor-resources/information-library#&accordion1446811090=2",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -297,9 +341,11 @@
     },
     {
       "name": "ICICI Prudential Mutual Fund",
-      "sebiRegistrationId": "MF/003/93/6",
-      "website": "https://www.icicipruamc.com/",
       "slug": "icici-prudential-mutual-fund",
+      "amfiFundId": "20",
+      "legalEntityName": "ICICI Prudential Asset Management Company Limited",
+      "website": "https://www.icicipruamc.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.icicipruamc.com/news-and-media/downloads?currentTabFilter=Disclosures&&subCatTabFilter=MonthlyPortfolioDisclosures",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -310,9 +356,11 @@
     },
     {
       "name": "IL&FS Mutual Fund (IDF)",
-      "sebiRegistrationId": "MF/072/13/02",
-      "website": "https://www.ilfsinfrafund.com",
       "slug": "il-fs-mutual-fund-idf",
+      "amfiFundId": "65",
+      "legalEntityName": "IL&FS Infra Asset Management Limited",
+      "website": "https://www.ilfsinfrafund.com",
+      "monthlyPortfolioDisclosureUrl": "http://www.ilfsinfrafund.com/other.php",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -323,9 +371,11 @@
     },
     {
       "name": "Invesco Mutual Fund",
-      "sebiRegistrationId": "MF/052/06/01",
-      "website": "https://www.invescomutualfund.com",
       "slug": "invesco-mutual-fund",
+      "amfiFundId": "42",
+      "legalEntityName": "Invesco Asset Management (India) Private Limited",
+      "website": "https://www.invescomutualfund.com",
+      "monthlyPortfolioDisclosureUrl": "https://invescomutualfund.com/literature-and-form?tab=Complete",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -336,9 +386,11 @@
     },
     {
       "name": "ITI Mutual Fund",
-      "sebiRegistrationId": "MF/073/18/01",
-      "website": "https://www.itiamc.com",
       "slug": "iti-mutual-fund",
+      "amfiFundId": "70",
+      "legalEntityName": "ITI Asset Management Limited",
+      "website": "https://www.itiamc.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.itiamc.com/statuory-disclosure",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -349,9 +401,11 @@
     },
     {
       "name": "Jio BlackRock Mutual Fund",
-      "sebiRegistrationId": "MF/085/25/11",
-      "website": "https://www.jioblackrockamc.com",
       "slug": "jio-blackrock-mutual-fund",
+      "amfiFundId": "82",
+      "legalEntityName": "Jio BlackRock Asset Management Private Limited",
+      "website": "https://www.jioblackrockamc.com/",
+      "monthlyPortfolioDisclosureUrl": "https://www.jioblackrockamc.com/statutory-disclosure/disclosures/monthly-portfolio-disclosure",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -362,9 +416,11 @@
     },
     {
       "name": "JM Financial Mutual Fund",
-      "sebiRegistrationId": "MF/015/94/8",
-      "website": "https://www.jmfinancialmf.com",
       "slug": "jm-financial-mutual-fund",
+      "amfiFundId": "16",
+      "legalEntityName": "JM Financial Asset Management Limited",
+      "website": "https://www.jmfinancialmf.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.jmfinancialmf.com/downloads/Portfolio-Disclosure",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -375,22 +431,11 @@
     },
     {
       "name": "Kotak Mahindra Mutual Fund",
-      "sebiRegistrationId": "MF/038/98/1",
-      "website": "https://www.kotakmf.com/",
       "slug": "kotak-mahindra-mutual-fund",
-      "adapter": {
-        "status": "discovered",
-        "type": "not-configured",
-        "handler": null,
-        "sourcePage": null,
-        "note": null
-      }
-    },
-    {
-      "name": "Lakshya Mutual Fund",
-      "sebiRegistrationId": "MF/091/26/17",
-      "website": "https://lakshyafunds.com",
-      "slug": "lakshya-mutual-fund",
+      "amfiFundId": "17",
+      "legalEntityName": "Kotak Mahindra Asset Management Company Limited.",
+      "website": "https://www.kotakmf.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.kotakmf.com/Information/forms-and-downloads",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -401,9 +446,11 @@
     },
     {
       "name": "LIC Mutual Fund",
-      "sebiRegistrationId": "012/94/5",
-      "website": "https://www.licmf.com",
       "slug": "lic-mutual-fund",
+      "amfiFundId": "18",
+      "legalEntityName": "LIC Mutual Fund Asset Management Limited",
+      "website": "https://www.licmf.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.licmf.com/downloads/monthly-portfolio",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -414,9 +461,11 @@
     },
     {
       "name": "Mahindra Manulife Mutual Fund",
-      "sebiRegistrationId": "MF/069/16/01",
-      "website": "https://www.mahindramanulife.com",
       "slug": "mahindra-manulife-mutual-fund",
+      "amfiFundId": "69",
+      "legalEntityName": "Mahindra Manulife Investment Management Pvt Ltd",
+      "website": "https://www.mahindramanulife.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.mahindramanulife.com/downloads#mandatory-disclosures",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -427,9 +476,11 @@
     },
     {
       "name": "Mirae Asset Mutual Fund",
-      "sebiRegistrationId": "MF/055/07/03",
-      "website": "https://www.miraeassetmf.co.in/",
       "slug": "mirae-asset-mutual-fund",
+      "amfiFundId": "45",
+      "legalEntityName": "Mirae Asset Investment Managers (India) Pvt. Ltd",
+      "website": "https://www.miraeassetmf.co.in",
+      "monthlyPortfolioDisclosureUrl": "https://www.miraeassetmf.co.in/downloads/portfolio",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -440,9 +491,11 @@
     },
     {
       "name": "Monarch Mutual Fund",
-      "sebiRegistrationId": "MF/092/26/18",
-      "website": "https://monarchamc.in/",
       "slug": "monarch-mutual-fund",
+      "amfiFundId": "89",
+      "legalEntityName": "Monarch Networth Asset Management Private Limited",
+      "website": "https://monarchamc.in/",
+      "monthlyPortfolioDisclosureUrl": "https://www.monarchamc.in/forms-downloads/portfolio-holdings/monthly",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -453,9 +506,11 @@
     },
     {
       "name": "Motilal Oswal Mutual Fund",
-      "sebiRegistrationId": "MF066/09/04",
-      "website": "https://www.motilaloswalmf.com/",
       "slug": "motilal-oswal-mutual-fund",
+      "amfiFundId": "55",
+      "legalEntityName": "Motilal Oswal Asset Management Company Limited",
+      "website": "https://www.motilaloswalmf.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.motilaloswalmf.com/downloads/scheme-portfolio-details",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -466,9 +521,11 @@
     },
     {
       "name": "Navi Mutual Fund",
-      "sebiRegistrationId": "062/09/03",
-      "website": "https://navi.com/mutual-fund",
       "slug": "navi-mutual-fund",
+      "amfiFundId": "54",
+      "legalEntityName": "Navi AMC Limited",
+      "website": "https://www.navimutualfund.com/",
+      "monthlyPortfolioDisclosureUrl": "https://navi.com/mutual-fund/downloads/portfolio",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -479,9 +536,11 @@
     },
     {
       "name": "Nippon India Mutual Fund",
-      "sebiRegistrationId": "MF/022/95/1",
-      "website": "https://mf.nipponindiaim.com/",
       "slug": "nippon-india-mutual-fund",
+      "amfiFundId": "21",
+      "legalEntityName": "Nippon Life India Asset Management Limited",
+      "website": "https://mf.nipponindiaim.com",
+      "monthlyPortfolioDisclosureUrl": "https://mf.nipponindiaim.com/investor-service/downloads/factsheet-portfolio-and-other-disclosures",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -492,22 +551,11 @@
     },
     {
       "name": "NJ Mutual Fund",
-      "sebiRegistrationId": "MF/076/21/02",
-      "website": "https://www.njmutualfund.com/",
       "slug": "nj-mutual-fund",
-      "adapter": {
-        "status": "discovered",
-        "type": "not-configured",
-        "handler": null,
-        "sourcePage": null,
-        "note": null
-      }
-    },
-    {
-      "name": "Nuvama Mutual Fund",
-      "sebiRegistrationId": "MF/093/26/19",
-      "website": "https://nuvamamutualfund.com/",
-      "slug": "nuvama-mutual-fund",
+      "amfiFundId": "73",
+      "legalEntityName": "NJ Asset Management Private Limited",
+      "website": null,
+      "monthlyPortfolioDisclosureUrl": "https://downloads.njmutualfund.com/njmf_download.php?nme=127",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -518,9 +566,11 @@
     },
     {
       "name": "Old Bridge Mutual Fund",
-      "sebiRegistrationId": "MF/081/23/07",
-      "website": "https://oldbridgemf.com",
       "slug": "old-bridge-mutual-fund",
+      "amfiFundId": "78",
+      "legalEntityName": "Old Bridge Asset Management Private Limited",
+      "website": "https://www.oldbridgemf.com",
+      "monthlyPortfolioDisclosureUrl": "https://oldbridgemf.com/statutory-disclosures.html#v-pills-tabContent2",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -531,9 +581,11 @@
     },
     {
       "name": "PGIM India Mutual Fund",
-      "sebiRegistrationId": "MF/065/10/02",
-      "website": "https://www.pgimindia.com/mutual-funds/",
       "slug": "pgim-india-mutual-fund",
+      "amfiFundId": "58",
+      "legalEntityName": "PGIM India Asset Management Private Limite",
+      "website": "https://www.pgimindia.com/mutual-funds",
+      "monthlyPortfolioDisclosureUrl": "https://www.pgimindia.com/mutual-funds/disclosures/Portfolios/Monthly-Portfolio",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -544,9 +596,11 @@
     },
     {
       "name": "PPFAS Mutual Fund",
-      "sebiRegistrationId": "069/12/01",
-      "website": "https://amc.ppfas.com",
       "slug": "ppfas-mutual-fund",
+      "amfiFundId": "64",
+      "legalEntityName": "PPFAS Asset Management Pvt. Ltd.",
+      "website": "https://amc.ppfas.com",
+      "monthlyPortfolioDisclosureUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/",
       "adapter": {
         "status": "active",
         "type": "python-script",
@@ -557,9 +611,11 @@
     },
     {
       "name": "quant Mutual Fund",
-      "sebiRegistrationId": "028/96/4",
-      "website": "https://quantmutual.com/",
       "slug": "quant-mutual-fund",
+      "amfiFundId": "13",
+      "legalEntityName": "quant Money Managers Limited",
+      "website": "https://www.quantmutual.com",
+      "monthlyPortfolioDisclosureUrl": "https://quantmutual.com/statutory-disclosures",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -570,9 +626,11 @@
     },
     {
       "name": "Quantum Mutual Fund",
-      "sebiRegistrationId": "MF/051/05/02",
-      "website": "https://www.quantumamc.com/",
       "slug": "quantum-mutual-fund",
+      "amfiFundId": "41",
+      "legalEntityName": "Quantum Asset Management Company Private Limited",
+      "website": "https://www.QuantumAMC.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.quantumamc.com/portfolio/combined/-1/1/0/0",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -583,9 +641,11 @@
     },
     {
       "name": "Samco Mutual Fund",
-      "sebiRegistrationId": "077/21/03",
-      "website": "https://www.samcomf.com/",
       "slug": "samco-mutual-fund",
+      "amfiFundId": "74",
+      "legalEntityName": "Samco Asset Management Private Limited",
+      "website": "https://www.samcomf.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.samcomf.com/StatutoryDisclosure",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -596,9 +656,11 @@
     },
     {
       "name": "SBI Mutual Fund",
-      "sebiRegistrationId": "MF/009/93/3",
-      "website": "https://www.sbimf.com",
       "slug": "sbi-mutual-fund",
+      "amfiFundId": "22",
+      "legalEntityName": "SBI Funds Management Limited",
+      "website": "https://www.sbimf.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.sbimf.com/portfolios",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -609,9 +671,11 @@
     },
     {
       "name": "Shriram Mutual Fund",
-      "sebiRegistrationId": "MF/017/94/4",
-      "website": "https://www.shriramamc.in",
       "slug": "shriram-mutual-fund",
+      "amfiFundId": "67",
+      "legalEntityName": "Shriram Asset Management Co. Ltd.",
+      "website": "https://www.shriramamc.in",
+      "monthlyPortfolioDisclosureUrl": "https://www.shriramamc.in/investor-statutory-disclosures",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -622,9 +686,11 @@
     },
     {
       "name": "Sundaram Mutual Fund",
-      "sebiRegistrationId": "MF/034/97/2",
-      "website": "https://www.sundarammutual.com/",
       "slug": "sundaram-mutual-fund",
+      "amfiFundId": "33",
+      "legalEntityName": "Sundaram Asset Management Company Ltd",
+      "website": "https://www.sundarammutual.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.sundarammutual.com/Monthly-Fortnightly-Adhoc-Portfolios",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -635,9 +701,11 @@
     },
     {
       "name": "Tata Mutual Fund",
-      "sebiRegistrationId": "MF/023/95/9",
-      "website": "https://www.tatamutualfund.com",
       "slug": "tata-mutual-fund",
+      "amfiFundId": "25",
+      "legalEntityName": "Tata Asset Management Private Limited",
+      "website": "https://www.tatamutualfund.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.tatamutualfund.com/schemes-related",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -648,9 +716,11 @@
     },
     {
       "name": "Taurus Mutual Fund",
-      "sebiRegistrationId": "MF/002/93/",
-      "website": "https://www.taurusmutualfund.com",
       "slug": "taurus-mutual-fund",
+      "amfiFundId": "26",
+      "legalEntityName": "Taurus Asset Management Company Limited",
+      "website": "https://www.taurusmutualfund.com",
+      "monthlyPortfolioDisclosureUrl": "https://taurusmutualfund.com/monthly-portfolio",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -661,9 +731,11 @@
     },
     {
       "name": "The Wealth Company Mutual Fund",
-      "sebiRegistrationId": "MF/086/25/12",
-      "website": "https://www.wealthcompanyamc.in/",
       "slug": "the-wealth-company-mutual-fund",
+      "amfiFundId": "83",
+      "legalEntityName": "Wealth Company Asset Management Holdings Private Limited",
+      "website": "https://www.wealthcompanyamc.in",
+      "monthlyPortfolioDisclosureUrl": "https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/monthly/",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -674,9 +746,11 @@
     },
     {
       "name": "Trust Mutual Fund",
-      "sebiRegistrationId": "MF/075/19/01",
-      "website": "https://www.trustmf.com/",
       "slug": "trust-mutual-fund",
+      "amfiFundId": "72",
+      "legalEntityName": "Trust Asset Management Private Limited",
+      "website": "https://www.trustmf.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.trustmf.com/disclosures?activeTab=portfolio-disclosures",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -687,9 +761,11 @@
     },
     {
       "name": "Unifi Mutual Fund",
-      "sebiRegistrationId": "MF/082/24/08",
-      "website": "https://www.unifimf.com",
       "slug": "unifi-mutual-fund",
+      "amfiFundId": "79",
+      "legalEntityName": "Unifi Asset Management Private Limited",
+      "website": "https://unifimf.com",
+      "monthlyPortfolioDisclosureUrl": "https://unifimf.com/statutorydocuments/#monthly-portfolio-disclosure",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -700,9 +776,11 @@
     },
     {
       "name": "Union Mutual Fund",
-      "sebiRegistrationId": "MF/066/11/01",
-      "website": "https://www.unionmf.com",
       "slug": "union-mutual-fund",
+      "amfiFundId": "61",
+      "legalEntityName": "Union Asset Management Company Private Limited",
+      "website": "https://www.unionmf.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.unionmf.com/about-us/downloads/monthly-portfolio",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -713,9 +791,11 @@
     },
     {
       "name": "UTI Mutual Fund",
-      "sebiRegistrationId": "MF/048/03/01",
-      "website": "https://www.utimf.com",
       "slug": "uti-mutual-fund",
+      "amfiFundId": "28",
+      "legalEntityName": "UTI Asset Mgmt. Co. Ltd.",
+      "website": "https://www.utimf.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.utimf.com/downloads/consolidate-all-portfolio-disclosure",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -726,9 +806,11 @@
     },
     {
       "name": "WhiteOak Capital Mutual Fund",
-      "sebiRegistrationId": "MF/074/18/02",
-      "website": "https://mf.whiteoakamc.com",
       "slug": "whiteoak-capital-mutual-fund",
+      "amfiFundId": "71",
+      "legalEntityName": "WhiteOak Capital Asset Management Limited",
+      "website": "https://mf.whiteoakamc.com/",
+      "monthlyPortfolioDisclosureUrl": "https://mf.whiteoakamc.com/regulatory-disclosures/scheme-portfolios",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
@@ -739,9 +821,11 @@
     },
     {
       "name": "Zerodha CASE Mutual Fund",
-      "sebiRegistrationId": "MF/080/23/06",
-      "website": "https://www.zerodhacasefunds.com/",
       "slug": "zerodha-case-mutual-fund",
+      "amfiFundId": "77",
+      "legalEntityName": "Zerodha CASE Asset Management Private Limited",
+      "website": "https://www.zerodhacasefunds.com/",
+      "monthlyPortfolioDisclosureUrl": "https://www.zerodhafundhouse.com/resources/disclosures?source=footer",
       "adapter": {
         "status": "discovered",
         "type": "not-configured",
