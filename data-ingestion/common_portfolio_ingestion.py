@@ -110,7 +110,7 @@ def find_column(columns, aliases):
 def parse_number(value):
     if value is None or pd.isna(value):
         return None
-    text = str(value).strip().replace(",", "").replace("%", "")
+    text = str(value).strip().replace(",", "").replace("%", "").replace("₹", "").replace("$", "").replace("Rs.", "").strip()
     if text in ("", "-", "--", "NA", "N/A"):
         return None
     parsed = pd.to_numeric(text, errors="coerce")
@@ -227,12 +227,16 @@ def parse_workbook(path: Path, source: Source, source_url: str,
                     f"(quantity={quantity}, marketValue={raw_value}, weight={raw_weight})")
             if quantity < 0 or raw_value < 0 or raw_weight < 0:
                 raise RuntimeError(f"{source.amc}/{sheet}: negative financial field for {isin}")
-            cell_format = str(excel_sheet.cell(row=int(row_index) + 1, column=weight_index).number_format)
-            current_scale = 100.0 if "%" in cell_format else 1.0
-            if weight_scale is None:
-                weight_scale = current_scale
-            elif weight_scale != current_scale:
-                raise RuntimeError(f"{source.amc}/{sheet}: inconsistent percentage number formats")
+            weight_cell = excel_sheet.cell(row=int(row_index) + 1, column=weight_index)
+            cell_format = str(weight_cell.number_format)
+            # Some PPFAS rows are literal text such as "$0.00%"; those are already percent values.
+            is_text_percent = isinstance(weight_cell.value, str) and "%" in weight_cell.value
+            current_scale = 1.0 if is_text_percent else (100.0 if "%" in cell_format else 1.0)
+            if not is_text_percent:
+                if weight_scale is None:
+                    weight_scale = current_scale
+                elif weight_scale != current_scale:
+                    raise RuntimeError(f"{source.amc}/{sheet}: inconsistent percentage number formats")
             weight_percent = raw_weight * current_scale
             if weight_percent > 100:
                 raise RuntimeError(

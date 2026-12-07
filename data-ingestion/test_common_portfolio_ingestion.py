@@ -3,12 +3,15 @@ import unittest
 from pathlib import Path
 from datetime import date
 from openpyxl import Workbook
-from common_portfolio_ingestion import Source, parse_month_key, parse_workbook
+from common_portfolio_ingestion import Source, parse_month_key, parse_number, parse_workbook
 from build_coverage_report import build_coverage_report
 
 class CommonPortfolioIngestionTests(unittest.TestCase):
     def test_month_only_filename_does_not_invent_day(self):
         self.assertEqual(parse_month_key("October_2026"), (2026, 10, None))
+
+    def test_currency_and_text_percent_values_are_parsed(self):
+        self.assertEqual(parse_number("$0.00%"), 0.0)
 
     def test_filename_day_is_preserved(self):
         self.assertEqual(parse_month_key("October_31_2026"), (2026, 10, 31))
