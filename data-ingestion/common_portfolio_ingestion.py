@@ -19,25 +19,12 @@ import pandas as pd
 import requests
 from bs4 import BeautifulSoup
 
+from isin_utils import ISIN_RE, is_valid_isin
+
 MONTHS = {name.lower(): index for index, name in enumerate(
     ("January", "February", "March", "April", "May", "June",
      "July", "August", "September", "October", "November", "December"), 1)}
 ISIN_RE = re.compile(r"^[A-Z]{2}[A-Z0-9]{9}\d$")
-def is_valid_isin(value: str) -> bool:
-    """Validate the ISO 6166 ISIN check digit using the Luhn algorithm."""
-    if not ISIN_RE.fullmatch(value or ""):
-        return False
-    expanded = "".join(str(ord(char) - 55) if char.isalpha() else char for char in value.upper())
-    total = 0
-    parity = len(expanded) % 2
-    for index, character in enumerate(expanded):
-        digit = int(character)
-        if index % 2 == parity:
-            digit *= 2
-        total += digit // 10 + digit % 10
-    return total % 10 == 0
-
-
 USER_AGENT = "FundScopeIndia/0.3 (public portfolio disclosure research)"
 
 
