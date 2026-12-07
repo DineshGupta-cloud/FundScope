@@ -24,6 +24,26 @@ type PortfolioPayload = {
   holdings: Holding[];
 };
 
+type ManifestPortfolio = {
+  amc: string;
+  file: string;
+  historyFile: string;
+  asOf: string;
+  recordCount: number;
+  schemeCount: number;
+  schemes: { code: string; name: string }[];
+  sourcePage?: string;
+  sourceFile?: string;
+};
+
+type PortfolioManifest = {
+  schemaVersion: number;
+  amcCount: number;
+  recordCount: number;
+  schemeCount: number;
+  portfolios: ManifestPortfolio[];
+};
+
 type SchemeOption = {
   key: string;
   amc: string;
@@ -39,6 +59,7 @@ const number = (value: number | null) =>
 
 export default function FundHoldingsExplorer() {
   const [data, setData] = useState<PortfolioPayload[] | null>(null);
+  const [manifest, setManifest] = useState<PortfolioManifest | null>(null);
   const [selectedKey, setSelectedKey] = useState('');
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
@@ -48,20 +69,45 @@ export default function FundHoldingsExplorer() {
     setLoading(true);
     setError('');
     try {
-      const files = ['ppfas-holdings.json', 'abakkus-holdings.json'];
-      const results = await Promise.all(files.map(async (file) => {
-        const response = await fetch(import.meta.env.BASE_URL + 'data/' + file + '?t=' + Date.now());
-        if (!response.ok) return null;
-        const payload = await response.json() as PortfolioPayload;
-        return Array.isArray(payload.holdings) && payload.holdings.length > 0 ? payload : null;
-      }));
-      const available = results.filter((payload): payload is PortfolioPayload => payload !== null);
-      if (available.length === 0) {
-        throw new Error('No official fund portfolio data is currently published.');
+      const base = import.meta.env.BASE_URL + 'data/';
+      const manifestResponse = await fetch(base + 'portfolio-manifest.json?t=' + Date.now());
+      if (!manifestResponse.ok) {
+        throw new Error('Portfolio manifest is not published yet. Run the AMC ingestion workflow.');
       }
-      setData(available);
-      setSelectedKey((current) => current || (available[0].amc + '::' + available[0].holdings[0].schemeCode));
+      const nextManifest = await manifestResponse.json() as PortfolioManifest;
+      if (!Array.isArray(nextManifest.portfolios) || nextManifest.portfolios.length === 0) {
+        throw new Error('The portfolio manifest contains no AMC datasets.');
+      }
+
+      const loaded = await Promise.all(nextManifest.portfolios.map(async (entry) => {
+        const response = await fetch(base + encodeURIComponent(entry.file) + '?t=' + Date.now());
+        if (!response.ok) {
+          throw new Error('Unable to load ' + entry.amc + ' portfolio file: ' + entry.file);
+        }
+        const payload = await response.json() as PortfolioPayload;
+        if (!Array.isArray(payload.holdings) || payload.holdings.length === 0) {
+          throw new Error(entry.amc + ' portfolio file has no holdings.');
+        }
+        if (payload.amc !== entry.amc || payload.asOf !== entry.asOf ||
+            payload.holdings.length !== entry.recordCount) {
+          throw new Error(entry.amc + ' portfolio file does not match the published manifest.');
+        }
+        return payload;
+      }));
+
+      setManifest(nextManifest);
+      setData(loaded);
+      setSelectedKey((current) => {
+        const available = loaded.flatMap((portfolio) => portfolio.holdings);
+        if (current && available.some((holding) => holding.amc + '::' + holding.schemeCode === current)) {
+          return current;
+        }
+        const first = available[0];
+        return first ? first.amc + '::' + first.schemeCode : '';
+      });
     } catch (reason) {
+      setData(null);
+      setManifest(null);
       setError(reason instanceof Error ? reason.message : 'Unable to load fund portfolio data.');
     } finally {
       setLoading(false);
@@ -106,8 +152,8 @@ export default function FundHoldingsExplorer() {
       .sort((a, b) => (b.weightPercent ?? -1) - (a.weightPercent ?? -1));
   }, [data, selectedScheme, query]);
 
-  const totalRecords = data?.reduce((total, portfolio) => total + portfolio.recordCount, 0) ?? 0;
-  const totalSchemes = schemes.length;
+  const totalRecords = manifest?.recordCount ?? 0;
+  const totalSchemes = manifest?.schemeCount ?? schemes.length;
 
   return (
     <section className="panel" style={{ marginTop: 24 }}>
@@ -115,7 +161,7 @@ export default function FundHoldingsExplorer() {
         <div>
           <div className="eyebrow">FUND EXPLORER · OFFICIAL AMC DISCLOSURES</div>
           <h3>Explore mutual fund portfolios</h3>
-          <p>Choose a scheme from the available AMC disclosures to inspect its stock positions.</p>
+          <p>Choose any scheme discovered in the published AMC portfolio datasets.</p>
         </div>
         <button type="button" className="filters" onClick={() => void load()} aria-label="Refresh fund portfolio data"><RefreshCw size={16} /> Refresh</button>
       </div>
@@ -123,7 +169,7 @@ export default function FundHoldingsExplorer() {
       {loading && <p>Loading fund portfolios…</p>}
       {error && !loading && <p className="empty">{error}</p>}
 
-      {data && !loading && (
+      {data && manifest && !loading && (
         <>
           <div className="filters" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '14px 0' }}>
             {schemes.map((scheme) => (
@@ -168,7 +214,7 @@ export default function FundHoldingsExplorer() {
             {holdings.length === 0 && <p className="empty">No matching securities in this scheme.</p>}
           </div>
           <footer>
-            {totalRecords.toLocaleString('en-IN')} records across {totalSchemes} schemes from {data.length} AMCs
+            {totalRecords.toLocaleString('en-IN')} records across {totalSchemes} schemes from {manifest.amcCount} AMCs
             <span><a href={selectedScheme?.sourceUrl || 'https://www.amfiindia.com/online-center/portfolio-disclosure'} target="_blank" rel="noreferrer">Official disclosure <ExternalLink size={12} /></a></span>
           </footer>
         </>
