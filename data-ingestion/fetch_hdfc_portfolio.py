@@ -25,12 +25,12 @@ MAX_WORKERS = 6
 def filename_details(url, label):
     text = unquote(Path(urlparse(url).path).name or label)
     match = re.search(
-        r"Monthly\\s+HDFC\\s+(.+?)\\s*-\\s*(\\d{1,2})\\s+"
+        r"Monthly\s+HDFC\s+(.+?)\s*-\s*(\d{1,2})\s+"
         r"(January|February|March|April|May|June|July|August|September|October|November|December)"
-        r"\\s+(\\d{4})\\.xlsx$", text, re.I)
+        r"\s+(\d{4})\.xlsx$", text, re.I)
     if not match:
         return None
-    scheme = re.sub(r"\\s+", " ", match.group(1)).strip(" -")
+    scheme = re.sub(r"\s+", " ", match.group(1)).strip(" -")
     day, month, year = int(match.group(2)), MONTHS[match.group(3).lower()], int(match.group(4))
     return (year, month, day), scheme
 
