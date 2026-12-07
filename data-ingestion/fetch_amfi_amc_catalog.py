@@ -1,31 +1,26 @@
 #!/usr/bin/env python3
-"""Discover AMFI member AMCs and merge them with FundScope adapter configuration.
-
-The AMFI member catalogue is the source of truth for AMC names, SEBI registration
-IDs and official websites. This script does not crawl AMC portfolio pages.
-"""
+"""Build the AMC adapter registry from AMFI's portfolio-disclosure directory."""
 import json
 import re
 import sys
 from datetime import datetime, timezone
-from io import StringIO
 from pathlib import Path
 from urllib.parse import urlparse
 
-import pandas as pd
 import requests
+from bs4 import BeautifulSoup
 
-SOURCE_URL = "https://www.amfiindia.com/list-of-mobile-application"
+SOURCE_URL = "https://www.amfiindia.com/online-center/portfolio-disclosure"
 OVERRIDES = Path("data-ingestion/amc-adapter-overrides.json")
 OUTPUT = Path("frontend/public/data/amc-registry.json")
-USER_AGENT = "FundScopeIndia/0.1 (public mutual-fund disclosure research)"
+USER_AGENT = "FundScopeIndia/0.2 (public portfolio disclosure research)"
+REQUIRED_FIELDS = ("mf_id", "mf_name", "amc_monthly_portfolio_disclosure")
 
 
 def clean(value):
-    if pd.isna(value):
+    if value is None:
         return ""
-    text = re.sub(r"\s+", " ", str(value)).strip()
-    return "" if text.lower() in {"na", "n.a.", "n/a", "none", "nan", "-"} else text
+    return re.sub(r"\\s+", " ", str(value)).strip()
 
 
 def normalize_key(value):
@@ -45,47 +40,73 @@ def normalize_website(value):
         return None
     if not re.match(r"^https?://", value, re.I):
         value = "https://" + value
-    parsed = urlparse(value)
-    if not parsed.hostname:
+    if not urlparse(value).hostname:
         raise ValueError("Invalid AMC website URL: " + value)
     return value
 
 
-def find_amc_table(html):
-    for frame in pd.read_html(StringIO(html)):
-        columns = {normalize_key(column): column for column in frame.columns}
-        name_col = columns.get("mfname")
-        registration_col = columns.get("sebiregid")
-        website_col = columns.get("websiteurl")
-        if name_col and registration_col and website_col:
-            records = []
-            for _, row in frame.iterrows():
-                name = clean(row.get(name_col))
-                registration_id = clean(row.get(registration_col))
-                website = normalize_website(row.get(website_col))
-                if not name or not registration_id:
+def extract_flight_payloads(html):
+    """Decode Next.js Flight script strings used by AMFI's server-rendered directory."""
+    soup = BeautifulSoup(html, "html.parser")
+    pattern = re.compile(r'self\\.__next_f\\.push\\(\\[1,("(?:\\\\.|[^"\\\\])*")\\]\\)', re.DOTALL)
+    for script in soup.find_all("script"):
+        script_text = script.string or script.get_text()
+        for match in pattern.finditer(script_text):
+            try:
+                decoded = json.loads(match.group(1))
+                _, separator, payload = decoded.partition(":")
+                if not separator:
                     continue
-                records.append({
-                    "name": name,
-                    "sebiRegistrationId": registration_id,
-                    "website": website,
-                    "slug": slug(name),
-                })
-            return records
-    raise RuntimeError("AMFI AMC table not found (expected MF Name, SEBI Reg ID and Website URL).")
+                try:
+                    yield json.loads(payload)
+                except json.JSONDecodeError:
+                    continue
+            except (json.JSONDecodeError, TypeError):
+                continue
+
+
+def find_amc_members(html):
+    for payload in extract_flight_payloads(html):
+        if not isinstance(payload, list):
+            continue
+        for node in payload:
+            if isinstance(node, dict) and isinstance(node.get("members"), list):
+                members = node["members"]
+                if members and all(isinstance(item, dict) for item in members):
+                    return members
+    raise RuntimeError(
+        "Could not find AMC members in AMFI's portfolio-disclosure page data; "
+        "the page structure may have changed."
+    )
+
+
+def normalize_member(member):
+    name = clean(member.get("mf_name"))
+    fund_id = clean(member.get("mf_id"))
+    monthly_url = normalize_website(member.get("amc_monthly_portfolio_disclosure"))
+    if not name or not fund_id or not monthly_url:
+        return None
+    return {
+        "name": name,
+        "slug": slug(name),
+        "amfiFundId": fund_id,
+        "legalEntityName": clean(member.get("amc_name")) or None,
+        "website": normalize_website(member.get("amc_website")),
+        "monthlyPortfolioDisclosureUrl": monthly_url,
+    }
 
 
 def validate_catalog(records):
-    if len(records) < 30:
+    if len(records) < 10:
         raise RuntimeError(
-            f"AMFI catalogue unexpectedly small ({len(records)} AMCs); refusing to publish."
+            f"AMFI portfolio-disclosure directory unexpectedly small ({len(records)} AMCs); refusing to publish."
         )
-    ids = [normalize_key(row["sebiRegistrationId"]) for row in records]
+    ids = [normalize_key(row["amfiFundId"]) for row in records]
     names = [normalize_key(row["name"]) for row in records]
     if len(ids) != len(set(ids)):
-        raise RuntimeError("AMFI catalogue contains duplicate SEBI registration IDs.")
+        raise RuntimeError("AMFI portfolio-disclosure directory contains duplicate AMFI fund IDs.")
     if len(names) != len(set(names)):
-        raise RuntimeError("AMFI catalogue contains duplicate AMC names.")
+        raise RuntimeError("AMFI portfolio-disclosure directory contains duplicate AMC names.")
     return records
 
 
@@ -113,7 +134,7 @@ def merge_registry(records, overrides):
             },
         })
     return {
-        "schemaVersion": 1,
+        "schemaVersion": 2,
         "source": SOURCE_URL,
         "generatedAt": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
         "amcCount": len(registry),
@@ -127,16 +148,18 @@ def merge_registry(records, overrides):
 
 def main():
     session = requests.Session()
-    session.headers.update({"User-Agent": USER_AGENT, "Accept": "text/html"})
+    session.headers.update({"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml"})
     response = session.get(SOURCE_URL, timeout=45)
     response.raise_for_status()
-    records = validate_catalog(find_amc_table(response.text))
+    members = find_amc_members(response.text)
+    records = [row for row in (normalize_member(item) for item in members) if row]
+    records = validate_catalog(records)
     registry = merge_registry(records, load_overrides())
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     temporary = OUTPUT.with_suffix(".tmp")
     temporary.write_text(json.dumps(registry, ensure_ascii=False, indent=2), encoding="utf-8")
     temporary.replace(OUTPUT)
-    print(f"Published {registry['amcCount']} AMFIs-listed AMCs to {OUTPUT}")
+    print(f"Published {registry['amcCount']} AMFI portfolio-disclosure AMCs to {OUTPUT}")
     print("Adapter statuses:", registry["adapterStatusCounts"])
     return 0
 

@@ -2,11 +2,11 @@
 
 ## Central catalogue
 
-`fetch_amfi_amc_catalog.py` reads AMFI's published AMC member table at:
+The registry reads AMFI's official Portfolio Disclosure directory:
 
-- https://www.amfiindia.com/list-of-mobile-application
+- https://www.amfiindia.com/online-center/portfolio-disclosure
 
-The page includes the mutual fund name, SEBI registration ID and official website. The title of the page refers to mobile applications, but its AMC table is the discovery source used here. The script validates the catalogue before replacing the generated file, and refuses to publish a suspiciously small or duplicate catalogue.
+This is the same central directory used by the portfolio coverage report. It supplies AMFI fund IDs, AMC names, legal entity names, official websites and monthly portfolio-disclosure destinations. The registry deliberately does not use a separate AMC list page, so its AMC universe remains aligned with holdings coverage.
 
 Run:
 
@@ -27,11 +27,11 @@ Generated output:
 Statuses:
 
 - `active`: a verified adapter is available.
-- `discovered`: AMC is in AMFI's catalogue; disclosure format still needs review.
+- `discovered`: AMC is in AMFI's directory; disclosure format still needs review.
 - `blocked`: an official source refused automated access (for example HTTP 403). No bypass is attempted.
 - `unsupported`: source is available but the published format cannot currently be parsed safely.
 
-The current active adapters are PPFAS and Abakkus. HDFC remains marked blocked because automated access returned HTTP 403. Existing holdings JSON is not modified by this catalogue job.
+The current configured active adapters are PPFAS and Abakkus. HDFC remains marked blocked because automated access returned HTTP 403. Existing holdings JSON is not modified by this catalogue job.
 
 ## Next adapter rollout
 
