@@ -13,20 +13,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
-ISIN_RE = re.compile(r"^[A-Z]{2}[A-Z0-9]{9}\d$")
-def is_valid_isin(value: str) -> bool:
-    if not ISIN_RE.fullmatch(value or ""):
-        return False
-    expanded = "".join(str(ord(char) - 55) if char.isalpha() else char for char in value.upper())
-    total = 0
-    parity = len(expanded) % 2
-    for index, character in enumerate(expanded):
-        digit = int(character)
-        if index % 2 == parity:
-            digit *= 2
-        total += digit // 10 + digit % 10
-    return total % 10 == 0
-
+from isin_utils import is_valid_isin
 
 PUBLISH_ALLOWLIST = {
     "PPFAS Mutual Fund": {
