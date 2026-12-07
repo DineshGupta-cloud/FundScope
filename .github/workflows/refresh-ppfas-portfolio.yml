@@ -1,0 +1,34 @@
+name: Refresh PPFAS portfolio holdings
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 3 15 * *"
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-ppfas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install dependencies
+        run: pip install -r data-ingestion/requirements-portfolio.txt
+      - name: Download and normalize PPFAS holdings
+        run: python data-ingestion/fetch_ppfas_portfolio.py
+      - name: Commit updated holdings
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add frontend/public/data/ppfas-holdings.json
+          if git diff --cached --quiet; then
+            echo "No PPFAS portfolio changes to commit."
+          else
+            git commit -m "chore(data): refresh PPFAS monthly portfolio holdings"
+            git push
+          fi
