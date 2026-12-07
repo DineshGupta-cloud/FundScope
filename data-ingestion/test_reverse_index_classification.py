@@ -37,7 +37,7 @@ class ListedEquityClassificationTests(unittest.TestCase):
 
     def test_foreign_equity_is_not_in_indian_stock_index(self):
         row = self.row("EQUITY")
-        row["isin"] = "JP3970300004"
+        row["isin"] = "US0378331005"
         self.assertFalse(is_listed_equity(row["isin"], row["securityName"], row))
         self.assertFalse(is_equity(row))
 
