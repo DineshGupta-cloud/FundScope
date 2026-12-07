@@ -6,6 +6,7 @@ import FundOverlapExplorer from './components/FundOverlapExplorer';
 import StockCoOwnershipExplorer from './components/StockCoOwnershipExplorer';
 import HistoricalHoldingsExplorer from './components/HistoricalHoldingsExplorer';
 import NavExplorer from './components/NavExplorer';
+import SmartMoneyExplorer from './components/SmartMoneyExplorer';
 
 type Portfolio = {
   amc: string;
@@ -104,6 +105,7 @@ export default function App() {
           <a href="#fund-explorer">◫　Fund explorer</a>
           <a href="#fund-overlap">◎　Fund overlap</a>
           <a href="#stock-coownership">⇄　Stock compare</a>
+          <a href="#smart-money">✦　Smart Money</a>
           <a href="#historical">↗　Historical changes</a>
           <a href="#amc-coverage">◉　AMC coverage</a>
           <a href="#nav-explorer">▤　NAV explorer</a>
@@ -182,6 +184,7 @@ export default function App() {
             <div id="fund-explorer"><FundHoldingsExplorer /></div>
             <FundOverlapExplorer />
             <StockCoOwnershipExplorer />
+            <SmartMoneyExplorer />
             <div id="historical"><HistoricalHoldingsExplorer /></div>
             <div id="nav-explorer"><NavExplorer /></div>
           </>
