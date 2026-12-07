@@ -59,7 +59,7 @@ export default function SmartMoneyExplorer() {
     totalValue: stock.funds.reduce((sum, fund) => sum + (fund.marketValue ?? 0), 0),
     maxWeight: Math.max(0, ...stock.funds.map(fund => fund.weightPercent ?? 0)),
     amcs: new Set(stock.funds.map(fund => fund.amc).filter(Boolean)).size,
-    latest: stock.funds.map(fund => fund.asOf ?? '').filter(Boolean).sort().at(-1) ?? ''
+    latest: stock.funds.map(fund => fund.asOf ?? '').filter(Boolean).sort().slice(-1)[0] ?? ''
   })), [index]);
 
   const flows = useMemo<FlowStock[]>(() => {
@@ -102,7 +102,7 @@ export default function SmartMoneyExplorer() {
 
   const selected = ranked.find(stock => stock.isin === selectedIsin) ?? null;
   const totalValue = ranked.reduce((sum, stock) => sum + stock.totalValue, 0);
-  const latest = index?.sources.map(source => source.asOf ?? '').filter(Boolean).sort().at(-1) ?? '—';
+  const latest = index?.sources.map(source => source.asOf ?? '').filter(Boolean).sort().slice(-1)[0] ?? '—';
   const amcCount = new Set(index?.stocks.flatMap(stock => stock.funds.map(fund => fund.amc).filter(Boolean)) ?? []).size;
 
   return (
@@ -182,7 +182,7 @@ export default function SmartMoneyExplorer() {
                 <button type="button" className="filters" onClick={() => setSelectedIsin('')}>Close</button></div>
               <div className="table-wrap"><table><thead><tr><th>FUND / SCHEME</th><th>FUND HOUSE</th><th>QUANTITY</th><th>MARKET VALUE</th><th>WEIGHT IN FUND</th><th>AS OF</th><th>SOURCE</th></tr></thead>
                 <tbody>{[...selected.funds].sort((a, b) => (b.weightPercent ?? 0) - (a.weightPercent ?? 0)).map((fund, i) => (
-                  <tr key={fund.amc + fund.schemeCode + i}><td><b>{fund.schemeName}</b></td><td>{fund.amc ?? '—'}</td>
+                  <tr key={(fund.amc ?? '') + (fund.schemeCode ?? '') + i}><td><b>{fund.schemeName}</b></td><td>{fund.amc ?? '—'}</td>
                     <td>{fund.quantity == null ? '—' : count(fund.quantity)}</td><td>{fund.marketValue == null ? '—' : inrCrore(fund.marketValue)}</td>
                     <td>{fund.weightPercent == null ? '—' : pct(fund.weightPercent)}</td><td>{fund.asOf ?? '—'}</td>
                     <td>{fund.sourceUrl ? <a href={fund.sourceUrl} target="_blank" rel="noreferrer">Disclosure ↗</a> : '—'}</td>
