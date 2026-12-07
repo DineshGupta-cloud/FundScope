@@ -7,7 +7,6 @@ on:
   push:
     branches:
       - main
-      - feat/validated-ppfas-publishing
     paths:
       - "data-ingestion/amfi_portfolio_catalog.py"
       - "data-ingestion/common_portfolio_ingestion.py"
