@@ -39,7 +39,7 @@ class CommonPortfolioIngestionTests(unittest.TestCase):
         self.assertEqual(as_of, "2026-10-31")
         self.assertEqual(rows[0]["securityName"], "Example Industries Limited")
         self.assertEqual(rows[0]["marketValue"], 40360000.0)
-        self.assertEqual(rows[0]["weightPercent"], 7.49)
+        self.assertAlmostEqual(rows[0]["weightPercent"], 7.49, places=8)
         self.assertEqual(rows[0]["sourceMarketValueUnit"], "INR_LAKHS")
 
     def test_missing_market_value_fails_closed(self):
