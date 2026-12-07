@@ -23,6 +23,7 @@ permissions:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     outputs:
       pages_enabled: ${{ steps.pages_status.outputs.enabled }}
