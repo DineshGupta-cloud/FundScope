@@ -1,60 +1,72 @@
-# Common public portfolio ingestion (staging)
+# Central AMFI portfolio-source discovery
 
-This is a parallel validation pipeline. It does **not** replace the current AMC
-fetchers and does not write to `frontend/public/data/`.
+## Decision
 
-## Run locally
+Use AMFI's official Portfolio Disclosure page as FundScope's central AMC
+registry and discovery entry point:
+
+https://www.amfiindia.com/online-center/portfolio-disclosure
+
+AMFI's page exposes the AMC directory and each AMC's monthly disclosure URL.
+It does **not** expose one consolidated holdings workbook or a public bulk
+holdings API. Selecting an AMC on AMFI opens that AMC's own disclosure page.
+SEBI requires monthly scheme portfolios with ISINs to be hosted on both AMC
+and AMFI websites, but the current AMFI page is a directory of AMC links.
+
+Therefore FundScope will have one central discovery source (AMFI), followed by
+source-specific workbook adapters. It is not technically or factually correct
+to treat AMFI NAV feeds or AMFI monthly industry statistics as stock holdings.
+
+## Current implementation
+
+- `amfi_portfolio_catalog.py` reads AMFI's server-rendered central directory
+  and stages the AMC name, AMFI fund ID, monthly disclosure URL and NAV feed
+  URL for every listed AMC.
+- `common_portfolio_ingestion.py` remains a diagnostic adapter test for
+  Abakkus and PPFAS only. It is not yet a full all-AMC ingestion engine.
+- The workflow validates the AMFI catalog first and runs the two existing
+  adapters as non-blocking diagnostics.
+- All outputs remain under `data-ingestion/staging/`; production data is
+  untouched.
+
+## Why we are not using a third-party consolidated dataset as the source of truth
+
+The public `aerie-data` repository currently documents only SBI (119 schemes)
+and PPFAS (7 schemes), with its latest repository updates dated 2026-11-09.
+Its README also says several AMCs are excluded because of terms, 403/429
+responses, robots rules or unstable JavaScript forms. It is a useful research
+reference, but it is not a complete or guaranteed-current all-AMC source.
+Its code is MIT licensed; its README says extracted data remains subject to
+the AMCs' own terms. FundScope will not blindly mirror that dataset.
+
+## Next implementation stages
+
+1. Validate that the AMFI catalog workflow returns a complete, current AMC
+   directory and correct disclosure URLs.
+2. Build an adapter registry keyed by AMFI fund ID. Add a scheme only when
+   official workbook discovery, parser columns, ISINs, units and terms are
+   validated.
+3. Download only from stable official AMC file links; respect robots/terms and
+   stop on 403/429. Do not work around access controls.
+4. Use AMFI NAV feeds and scheme master data to reconcile scheme identities;
+   do not use NAV as a substitute for holdings.
+5. Keep an explicit coverage report showing AMCs/schemes supported, missing,
+   stale or blocked. Never label partial coverage as all Indian mutual funds.
+
+## Local run
 
 From the repository root:
 
 ```bash
 pip install -r data-ingestion/requirements-portfolio.txt
+python data-ingestion/amfi_portfolio_catalog.py
 python data-ingestion/common_portfolio_ingestion.py
 ```
 
-Outputs are isolated under `data-ingestion/staging/`:
+## Production adoption gate
 
-- `raw/<amc-slug>/YYYY-MM/<original-filename>`: original public workbook bytes
-- `normalized/<amc-slug>-holdings.json`: common normalized schema
-- `validation-report.json`: per-source success/failure and coverage summary
-
-The pipeline attempts the official Abakkus and PPFAS monthly disclosure pages.
-PPFAS publishes one scheme-specific XLSX per scheme as well as a consolidated
-workbook; staging selects all seven configured scheme files for the latest
-month. HDFC remains disabled until its official public workbook download can
-be fetched reliably (a previous direct request returned HTTP 403).
-
-## Common schema and unit policy
-
-Every normalized holding includes AMC, scheme code/name, security name, ISIN,
-quantity, market value in INR, weight percentage, as-of date and source URL.
-
-The October 2026 PPFAS workbook labels market/fair value as Rs. in Lakhs.
-Abakkus' monthly workbook unit must also be checked against its printed header.
-Both current source configurations multiply values by 100,000 to normalize
-INR lakhs into INR. Do not adopt this configuration for production until
-spot-checking the source workbook headers and values for both AMCs.
-
-Unknown worksheet/scheme mappings fail that AMC's staging run instead of
-publishing ambiguous scheme names. The parser supports legacy XLS and XLSX
-through xlrd/openpyxl. The workflow returns failure if any configured AMC
-fails; no failure can overwrite current production data.
-
-## Validation gate before production adoption
-
-Do not replace the current fetchers until all of these pass for at least two
-AMCs over the same disclosure month:
-
-1. Every expected workbook is linked from the official AMC disclosure page.
-2. As-of dates match the workbook's stated portfolio date.
-3. Scheme names and scheme counts reconcile with official AMC/AMFI scheme lists.
-4. ISIN, quantity, market value and weight columns are correctly identified.
-5. Market values are normalized to INR and spot-checked against source rows.
-6. Duplicate (schemeCode, ISIN) rows are resolved intentionally.
-7. Staging output is compared with current published output and differences
-   are explained.
-8. A failed or partial run leaves every existing `frontend/public/data/`
-   file unchanged.
-
-The GitHub Actions workflow uploads staging output as an artifact for
-inspection. It has read-only repository permissions and never commits data.
+Do not replace the current production fetchers until each newly supported AMC
+has official source evidence, correct disclosure month, scheme mapping, valid
+ISINs, verified units, source-row spot checks, and historical coverage tests.
+A failed or partial run must leave every existing
+`frontend/public/data/` file unchanged.
