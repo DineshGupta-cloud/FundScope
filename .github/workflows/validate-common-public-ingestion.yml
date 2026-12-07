@@ -1,4 +1,4 @@
-name: Validate common public portfolio ingestion
+name: Validate AMFI central portfolio source discovery
 
 on:
   workflow_dispatch:
@@ -6,6 +6,7 @@ on:
     branches:
       - feature/common-public-portfolio-ingestion
     paths:
+      - "data-ingestion/amfi_portfolio_catalog.py"
       - "data-ingestion/common_portfolio_ingestion.py"
       - "data-ingestion/COMMON-INGESTION.md"
       - ".github/workflows/validate-common-public-ingestion.yml"
@@ -14,7 +15,7 @@ permissions:
   contents: read
 
 jobs:
-  stage-and-validate:
+  discover-and-stage:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -24,13 +25,16 @@ jobs:
           cache: "pip"
       - name: Install portfolio ingestion dependencies
         run: pip install -r data-ingestion/requirements-portfolio.txt
-      - name: Run common staging pipeline
+      - name: Discover AMC disclosure destinations from AMFI
+        run: python data-ingestion/amfi_portfolio_catalog.py
+      - name: Run existing AMC-specific adapters for comparison only
+        continue-on-error: true
         run: python data-ingestion/common_portfolio_ingestion.py
-      - name: Upload staging output for review
+      - name: Upload central catalog and staging output
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: fundscope-common-portfolio-staging
+          name: fundscope-amfi-central-catalog
           path: data-ingestion/staging/
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 14
