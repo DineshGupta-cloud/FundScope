@@ -54,7 +54,7 @@ def main():
             isin = str(row.get("isin") or "").strip().upper()
             name = str(row.get("securityName") or "").strip()
             scheme = str(row.get("schemeName") or "").strip()
-            if not isin or not name or not scheme or not is_listed_equity(isin, name):
+            if not isin or not name or not scheme or not is_listed_equity(isin, name, row):
                 continue
             stock = stock_map[isin]
             stock["isin"] = isin
