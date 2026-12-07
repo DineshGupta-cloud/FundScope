@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Activity, BarChart3, Database, Layers3, Search, ShieldCheck, TrendingUp, Wallet } from 'lucide-react';
+import { Activity, Database, Layers3, Search, ShieldCheck, TrendingUp, Wallet } from 'lucide-react';
 import StockHoldingsExplorer from './components/StockHoldingsExplorer';
 import FundHoldingsExplorer from './components/FundHoldingsExplorer';
+import FundOverlapExplorer from './components/FundOverlapExplorer';
 import HistoricalHoldingsExplorer from './components/HistoricalHoldingsExplorer';
 import NavExplorer from './components/NavExplorer';
 
@@ -99,6 +100,7 @@ export default function App() {
           <a className="active" href="#overview">▦　Overview</a>
           <a href="#stock-lookup">⌕　Stock lookup</a>
           <a href="#fund-explorer">◫　Fund explorer</a>
+          <a href="#fund-overlap">◎　Fund overlap</a>
           <a href="#historical">↗　Historical changes</a>
           <a href="#amc-coverage">◉　AMC coverage</a>
           <a href="#nav-explorer">▤　NAV explorer</a>
@@ -175,6 +177,7 @@ export default function App() {
 
             <div id="stock-lookup"><StockHoldingsExplorer /></div>
             <div id="fund-explorer"><FundHoldingsExplorer /></div>
+            <FundOverlapExplorer />
             <div id="historical"><HistoricalHoldingsExplorer /></div>
             <div id="nav-explorer"><NavExplorer /></div>
           </>
