@@ -20,7 +20,7 @@ REQUIRED_FIELDS = ("mf_id", "mf_name", "amc_monthly_portfolio_disclosure")
 def clean(value):
     if value is None:
         return ""
-    return re.sub(r"\\s+", " ", str(value)).strip()
+    return re.sub(r"\s+", " ", str(value)).strip()
 
 
 def normalize_key(value):
@@ -48,7 +48,7 @@ def normalize_website(value):
 def extract_flight_payloads(html):
     """Decode Next.js Flight script strings used by AMFI's server-rendered directory."""
     soup = BeautifulSoup(html, "html.parser")
-    pattern = re.compile(r'self\\.__next_f\\.push\\(\\[1,("(?:\\\\.|[^"\\\\])*")\\]\\)', re.DOTALL)
+    pattern = re.compile(r'self\.__next_f\.push\(\[1,("(?:\\.|[^"\\])*")\]\)', re.DOTALL)
     for script in soup.find_all("script"):
         script_text = script.string or script.get_text()
         for match in pattern.finditer(script_text):
