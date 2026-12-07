@@ -1,4 +1,4 @@
-name: Refresh validated AMC portfolio holdings
+name: Refresh FundScope public data
 
 on:
   workflow_dispatch:
@@ -8,15 +8,10 @@ on:
     branches:
       - main
     paths:
-      - "data-ingestion/amfi_portfolio_catalog.py"
-      - "data-ingestion/common_portfolio_ingestion.py"
-      - "data-ingestion/publish_validated_portfolios.py"
-      - "data-ingestion/build_portfolio_manifest.py"
-      - "data-ingestion/build_reverse_index.py"
-      - "data-ingestion/build_historical_changes.py"
-      - "data-ingestion/test_common_portfolio_ingestion.py"
-      - "data-ingestion/test_publish_validated_portfolios.py"
+      - "data-ingestion/**"
       - ".github/workflows/validate-common-public-ingestion.yml"
+      - ".github/workflows/refresh-amc-registry.yml"
+      - ".github/workflows/refresh-abakkus-portfolio.yml"
 
 concurrency:
   group: fundscope-data-refresh
@@ -26,7 +21,7 @@ permissions:
   contents: write
 
 jobs:
-  validate-and-publish:
+  refresh-fundscope-data:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
@@ -41,38 +36,39 @@ jobs:
           cache: "pip"
       - name: Install portfolio ingestion dependencies
         run: pip install -r data-ingestion/requirements-portfolio.txt
-      - name: Run ingestion and publication safety tests
-        run: |
-          python -m unittest discover -s data-ingestion -p "test_common_portfolio_ingestion.py"
-          python -m unittest discover -s data-ingestion -p "test_publish_validated_portfolios.py"
-      - name: Discover AMC disclosure destinations from AMFI
-        id: catalog
-        run: python data-ingestion/amfi_portfolio_catalog.py
-      - name: Discover, download and validate configured public AMC workbooks
-        if: steps.catalog.outcome == 'success'
+      - name: Run all ingestion and publication safety tests
+        run: python -m unittest discover -s data-ingestion -p "test_*.py"
+      - name: Refresh the central AMFI AMC registry
+        run: python data-ingestion/fetch_amfi_amc_catalog.py
+      - name: Refresh Abakkus from its official monthly disclosure
+        id: abakkus
+        continue-on-error: true
+        run: python data-ingestion/fetch_abakkus_portfolio.py
+      - name: Discover and validate PPFAS monthly workbooks
+        id: common
         continue-on-error: true
         run: python data-ingestion/common_portfolio_ingestion.py
-      - name: Build AMC source coverage report
-        if: always() && steps.catalog.outcome == 'success'
-        run: python data-ingestion/build_coverage_report.py
-      - name: Promote only allowlisted, fully validated portfolios
-        if: steps.catalog.outcome == 'success'
+      - name: Promote PPFAS only after complete validation
+        id: ppfas_publish
+        continue-on-error: true
         run: python data-ingestion/publish_validated_portfolios.py
       - name: Rebuild portfolio manifest and monthly archive
         run: python data-ingestion/build_portfolio_manifest.py
+      - name: Build coverage from AMFI registry and published portfolios
+        run: python data-ingestion/build_coverage_report.py
       - name: Rebuild stock-to-fund reverse index
         run: python data-ingestion/build_reverse_index.py
       - name: Rebuild consecutive-month stock changes
         run: python data-ingestion/build_historical_changes.py
-      - name: Commit validated public datasets
+      - name: Commit all validated public datasets once
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add frontend/public/data
           if git diff --cached --quiet; then
-            echo "No published dataset changes."
+            echo "No public data changes."
           else
-            git commit -m "data: refresh validated AMC portfolio holdings"
+            git commit -m "data: refresh validated FundScope public datasets"
             for attempt in 1 2 3; do
               git fetch origin main
               git rebase origin/main
@@ -86,11 +82,13 @@ jobs:
               sleep 2
             done
           fi
-      - name: Upload staging evidence
+      - name: Upload source and validation evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: fundscope-portfolio-validation
-          path: data-ingestion/staging/
+          name: fundscope-central-data-refresh
+          path: |
+            data-ingestion/staging/
+            frontend/public/data/coverage-report.json
           if-no-files-found: warn
           retention-days: 30
