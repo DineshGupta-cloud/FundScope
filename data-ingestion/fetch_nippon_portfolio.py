@@ -20,16 +20,11 @@ PAGE = "https://mf.nipponindiaim.com/investor-service/downloads/factsheet-portfo
 OUTPUT = Path("data-ingestion/staging/normalized/nippon-india-mutual-fund-holdings.json")
 REPORT = Path("data-ingestion/staging/validation-report.json")
 RAW_ROOT = Path("data-ingestion/staging/raw/nippon-india-mutual-fund")
-MONTHS = {
-    name.lower(): index
-    for index, name in enumerate(
-        ("January", "February", "March", "April", "May", "June",
-         "July", "August", "September", "October", "November", "December"), 1
-    )
-}
-SHORT_MONTHS = {name[:3].lower(): number for name, number in MONTHS.items()}
 NON_ISIN_SCHEMES = {"GB", "LB", "SI", "LD"}
 USER_AGENT = "FundScopeIndia/0.4 (public mutual-fund portfolio disclosure research)"
+MONTHS = {name[:3].lower(): index for index, name in enumerate(
+    ("January", "February", "March", "April", "May", "June",
+     "July", "August", "September", "October", "November", "December"), 1)}
 
 
 def parse_filename_date(filename: str) -> date | None:
@@ -39,14 +34,10 @@ def parse_filename_date(filename: str) -> date | None:
     )
     if not match:
         return None
-    day = int(match.group(1))
-    month = SHORT_MONTHS.get(match.group(2).lower())
     year = int(match.group(3))
     if year < 100:
         year += 2000
-    if not month:
-        return None
-    return date(year, month, day)
+    return date(year, MONTHS[match.group(2).lower()], int(match.group(1)))
 
 
 def discover_workbook(session: requests.Session) -> tuple[str, date]:
@@ -73,9 +64,7 @@ def discover_workbook(session: requests.Session) -> tuple[str, date]:
 
 
 def parse_number(value):
-    if value is None:
-        return None
-    if isinstance(value, bool):
+    if value is None or isinstance(value, bool):
         return None
     if isinstance(value, (int, float)):
         return float(value)
@@ -106,8 +95,7 @@ def extract_reporting_date(workbook) -> date:
     found = set()
     pattern = re.compile(
         r"monthly\s+portfolio\s+statement\s+as\s+on\s+"
-        r"([A-Za-z]+\s+\d{1,2},?\s*\d{4})",
-        re.I
+        r"([A-Za-z]+\s+\d{1,2},?\s*\d{4})", re.I
     )
     for sheet in workbook.worksheets:
         for row in sheet.iter_rows(min_row=1, max_row=min(sheet.max_row, 6), values_only=True):
@@ -116,18 +104,16 @@ def extract_reporting_date(workbook) -> date:
                     continue
                 match = pattern.search(value.strip())
                 if match:
+                    date_text = re.sub(r",\s*", ",", match.group(1))
                     parsed = None
                     for fmt in ("%B %d,%Y", "%B %d, %Y", "%B %d %Y"):
                         try:
-                            parsed = datetime.strptime(match.group(1).replace(" ", " ").replace(", ", ","), fmt).date()
+                            parsed = datetime.strptime(date_text, fmt).date()
                             break
                         except ValueError:
                             continue
                     if parsed is None:
-                        try:
-                            parsed = datetime.strptime(match.group(1).replace(",", " "), "%B %d %Y").date()
-                        except ValueError as exc:
-                            raise RuntimeError(f"Cannot parse Nippon workbook reporting date: {value!r}") from exc
+                        raise RuntimeError(f"Cannot parse Nippon workbook reporting date: {value!r}")
                     found.add(parsed)
     if len(found) != 1:
         raise RuntimeError(f"Nippon workbook must contain one consistent reporting date; found {sorted(found)}")
@@ -161,6 +147,27 @@ def load_scheme_catalog(workbook) -> dict[str, str]:
     return catalogue
 
 
+def is_portfolio_header(sheet, row_index: int) -> bool:
+    labels = {normalize_label(value) for value in next(
+        sheet.iter_rows(min_row=row_index, max_row=row_index, values_only=True)
+    ) if value is not None}
+    return (
+        "isin" in labels
+        and "name of the instrument" in labels
+        and any("market fair value" in label or "market value" in label for label in labels)
+        and any("% to nav" in label for label in labels)
+    )
+
+
+def segregated_scheme_name(sheet, header_row: int) -> str | None:
+    for row_index in range(header_row - 1, max(0, header_row - 7), -1):
+        for row in sheet.iter_rows(min_row=row_index, max_row=row_index, values_only=True):
+            for value in row:
+                if isinstance(value, str) and "segregated portfolio" in value.lower():
+                    return value.strip()
+    return None
+
+
 def parse_workbook(path: Path, source_url: str, expected_date: date) -> dict:
     workbook = load_workbook(path, read_only=False, data_only=True)
     as_of = extract_reporting_date(workbook)
@@ -172,96 +179,150 @@ def parse_workbook(path: Path, source_url: str, expected_date: date) -> dict:
     records = []
     actual_schemes = set()
     seen = set()
+    segregated_count = 0
 
-    for code, scheme_name in catalogue.items():
-        sheet = workbook[code]
-        header_row = None
-        for row_index in range(1, min(sheet.max_row, 60) + 1):
-            labels = {normalize_label(value) for value in next(
-                sheet.iter_rows(min_row=row_index, max_row=row_index, values_only=True)
-            ) if value is not None}
-            if "isin" in labels and "name of the instrument" in labels:
-                header_row = row_index
-                break
-        if header_row is None:
-            raise RuntimeError(f"Nippon/{code}: portfolio table header not found.")
+    for base_code, base_name in catalogue.items():
+        sheet = workbook[base_code]
+        header_rows = [
+            row_index for row_index in range(1, sheet.max_row + 1)
+            if is_portfolio_header(sheet, row_index)
+        ]
+        if not header_rows:
+            raise RuntimeError(f"Nippon/{base_code}: portfolio table header not found.")
 
-        headers = [sheet.cell(header_row, col).value for col in range(1, sheet.max_column + 1)]
-        isin_col = find_column(headers, ("isin",))
-        name_col = find_column(headers, ("name of the instrument", "instrument name", "security name"))
-        quantity_col = find_column(headers, ("quantity", "qty"))
-        value_col = find_column(headers, ("market fair value", "market value", "fair value"))
-        weight_col = find_column(headers, ("% to nav", "% to net assets", "% of net assets"))
-        if None in (isin_col, name_col, quantity_col, value_col, weight_col):
-            raise RuntimeError(f"Nippon/{code}: required holdings columns are missing.")
-        value_header = str(headers[value_col]).lower()
-        if "lacs" not in value_header and "lakhs" not in value_header:
-            raise RuntimeError(f"Nippon/{code}: market-value unit not verified in {headers[value_col]!r}")
+        for table_index, header_row in enumerate(header_rows):
+            if table_index == 0:
+                scheme_code, scheme_name = base_code, base_name
+            else:
+                scheme_name = segregated_scheme_name(sheet, header_row)
+                if not scheme_name:
+                    raise RuntimeError(
+                        f"Nippon/{base_code}: additional portfolio table has no segregated-scheme title."
+                    )
+                scheme_code = f"{base_code}-SEG2"
+                if scheme_code in catalogue:
+                    raise RuntimeError(f"Nippon/{base_code}: duplicate segregated scheme code {scheme_code}.")
+                catalogue[scheme_code] = scheme_name
+                segregated_count += 1
 
-        sheet_rows = 0
-        for row_index in range(header_row + 1, sheet.max_row + 1):
-            values = [sheet.cell(row_index, col).value for col in range(1, sheet.max_column + 1)]
-            labels = {normalize_label(value) for value in values if isinstance(value, str)}
-            # Some debt sheets append an auxiliary Yield-to-Call table after the main holdings.
-            if {"isin code", "security name", "yield to call"}.issubset(labels):
-                break
+            headers = [sheet.cell(header_row, col).value for col in range(1, sheet.max_column + 1)]
+            isin_col = find_column(headers, ("isin",))
+            name_col = find_column(headers, ("name of the instrument", "instrument name", "security name"))
+            industry_col = find_column(headers, ("industry rating", "industry"))
+            quantity_col = find_column(headers, ("quantity", "qty"))
+            value_col = find_column(headers, ("market fair value", "market value", "fair value"))
+            weight_col = find_column(headers, ("% to nav", "% to net assets", "% of net assets"))
+            if None in (isin_col, name_col, quantity_col, value_col, weight_col):
+                raise RuntimeError(f"Nippon/{scheme_code}: required holdings columns are missing.")
+            value_header = str(headers[value_col]).lower()
+            if "lacs" not in value_header and "lakhs" not in value_header:
+                raise RuntimeError(f"Nippon/{scheme_code}: market-value unit not verified in {headers[value_col]!r}")
 
-            raw_isin = sheet.cell(row_index, isin_col + 1).value
-            if not isinstance(raw_isin, str):
-                continue
-            isin = raw_isin.strip().upper()
-            if not re.fullmatch(r"[A-Z]{2}[A-Z0-9]{9}\d", isin):
-                continue
-            if not is_valid_isin(isin):
-                raise RuntimeError(f"Nippon/{code}: invalid ISIN check digit {isin} at row {row_index}")
+            next_header = next((row for row in header_rows if row > header_row), sheet.max_row + 1)
+            asset_class = "UNKNOWN"
+            listing_status = "UNKNOWN"
+            sheet_rows = 0
+            for row_index in range(header_row + 1, next_header):
+                values = [sheet.cell(row_index, col).value for col in range(1, sheet.max_column + 1)]
+                labels = {normalize_label(value) for value in values if isinstance(value, str)}
+                if {"isin code", "security name", "yield to call"}.issubset(labels):
+                    break
 
-            security = sheet.cell(row_index, name_col + 1).value
-            if not isinstance(security, str) or not security.strip():
-                raise RuntimeError(f"Nippon/{code}: valid ISIN {isin} has no security name.")
-            quantity = parse_number(sheet.cell(row_index, quantity_col + 1).value)
-            market_value_lakhs = parse_number(sheet.cell(row_index, value_col + 1).value)
-            weight_cell = sheet.cell(row_index, weight_col + 1)
-            raw_weight = parse_number(weight_cell.value)
-            if quantity is None or market_value_lakhs is None or raw_weight is None:
-                raise RuntimeError(f"Nippon/{code}: incomplete financial fields for {isin}.")
-            if quantity < 0 or market_value_lakhs < 0 or raw_weight < 0:
-                raise RuntimeError(f"Nippon/{code}: negative financial field for {isin}.")
-            text_percent = isinstance(weight_cell.value, str) and "%" in weight_cell.value
-            scale = 1.0 if text_percent else (100.0 if "%" in str(weight_cell.number_format) else 1.0)
-            weight_percent = raw_weight * scale
-            if weight_percent > 100:
-                raise RuntimeError(f"Nippon/{code}: weight exceeds 100% for {isin}: {weight_percent}")
-            key = (code, isin)
-            if key in seen:
-                raise RuntimeError(f"Nippon/{code}: duplicate scheme/ISIN {key}.")
-            seen.add(key)
-            records.append({
-                "amc": AMC,
-                "schemeCode": code,
-                "schemeName": scheme_name,
-                "securityName": security.strip(),
-                "isin": isin,
-                "quantity": quantity,
-                "marketValue": market_value_lakhs * 100000,
-                "weightPercent": weight_percent,
-                "asOf": as_of.isoformat(),
-                "sourceUrl": source_url,
-                "sourcePage": PAGE,
-                "marketValueUnit": "INR",
-                "sourceMarketValueUnit": "INR_LAKHS",
-            })
-            sheet_rows += 1
+                joined = " ".join(labels)
+                if "equity equity related" in joined:
+                    asset_class, listing_status = "EQUITY", "UNKNOWN"
+                    continue
+                if "debt instruments" in joined:
+                    asset_class, listing_status = "DEBT", "UNKNOWN"
+                    continue
+                if "money market instruments" in joined or "triparty repo" in joined:
+                    asset_class, listing_status = "MONEY_MARKET", "UNKNOWN"
+                    continue
+                if "gold" in joined or "silver" in joined:
+                    asset_class, listing_status = "COMMODITY", "UNKNOWN"
+                    continue
+                if "others" in joined:
+                    asset_class, listing_status = "OTHER", "UNKNOWN"
+                    continue
+                if "privately placed unlisted" in joined:
+                    listing_status = "UNLISTED"
+                    continue
+                if "listed awaiting listing" in joined:
+                    listing_status = "LISTED"
+                    continue
+                if any(term in joined for term in ("subtotal", "grand total", "net current assets")):
+                    continue
 
-        if code in NON_ISIN_SCHEMES:
-            if sheet_rows:
-                raise RuntimeError(f"Nippon/{code}: expected a non-ISIN commodity/cash ETF, but ISIN holdings were found.")
-        elif sheet_rows == 0:
-            raise RuntimeError(f"Nippon/{code}: no valid ISIN holdings found in a scheme expected to have them.")
-        else:
-            actual_schemes.add(code)
+                raw_isin = sheet.cell(row_index, isin_col + 1).value
+                if not isinstance(raw_isin, str):
+                    continue
+                isin = raw_isin.strip().upper()
+                if not re.fullmatch(r"[A-Z]{2}[A-Z0-9]{9}\d", isin):
+                    continue
+                if not is_valid_isin(isin):
+                    raise RuntimeError(f"Nippon/{scheme_code}: invalid ISIN check digit {isin} at row {row_index}")
 
-    if len(actual_schemes) != len(catalogue) - len(NON_ISIN_SCHEMES):
-        raise RuntimeError("Nippon scheme-level ISIN coverage count is inconsistent.")
+                security = sheet.cell(row_index, name_col + 1).value
+                if not isinstance(security, str) or not security.strip():
+                    raise RuntimeError(f"Nippon/{scheme_code}: valid ISIN {isin} has no security name.")
+                quantity = parse_number(sheet.cell(row_index, quantity_col + 1).value)
+                market_value_lakhs = parse_number(sheet.cell(row_index, value_col + 1).value)
+                weight_cell = sheet.cell(row_index, weight_col + 1)
+                raw_weight = parse_number(weight_cell.value)
+                if quantity is None or market_value_lakhs is None or raw_weight is None:
+                    raise RuntimeError(f"Nippon/{scheme_code}: incomplete financial fields for {isin}.")
+                if quantity < 0 or market_value_lakhs < 0 or raw_weight < 0:
+                    raise RuntimeError(f"Nippon/{scheme_code}: negative financial field for {isin}.")
+                text_percent = isinstance(weight_cell.value, str) and "%" in weight_cell.value
+                scale = 1.0 if text_percent else (100.0 if "%" in str(weight_cell.number_format) else 1.0)
+                weight_percent = raw_weight * scale
+                if weight_percent > 100:
+                    raise RuntimeError(f"Nippon/{scheme_code}: weight exceeds 100% for {isin}: {weight_percent}")
+                key = (scheme_code, isin)
+                if key in seen:
+                    raise RuntimeError(f"Nippon/{scheme_code}: duplicate scheme/ISIN {key}.")
+                seen.add(key)
+
+                industry_rating = str(sheet.cell(row_index, industry_col + 1).value or "").strip() if industry_col is not None else ""
+                if asset_class == "UNKNOWN":
+                    rating_prefixes = ("CRISIL", "ICRA", "CARE", "FITCH", "IND", "SOVEREIGN")
+                    asset_class = "DEBT" if industry_rating.upper().startswith(rating_prefixes) else "EQUITY"
+                records.append({
+                    "amc": AMC,
+                    "schemeCode": scheme_code,
+                    "schemeName": scheme_name,
+                    "securityName": security.strip(),
+                    "isin": isin,
+                    "quantity": quantity,
+                    "marketValue": market_value_lakhs * 100000,
+                    "weightPercent": weight_percent,
+                    "asOf": as_of.isoformat(),
+                    "sourceUrl": source_url,
+                    "sourcePage": PAGE,
+                    "marketValueUnit": "INR",
+                    "sourceMarketValueUnit": "INR_LAKHS",
+                    "assetClass": asset_class,
+                    "listedStatus": listing_status,
+                    "industryOrRating": industry_rating,
+                })
+                sheet_rows += 1
+                actual_schemes.add(scheme_code)
+
+            if table_index == 0 and base_code in NON_ISIN_SCHEMES:
+                if sheet_rows:
+                    raise RuntimeError(
+                        f"Nippon/{base_code}: expected a non-ISIN commodity/cash ETF, but ISIN holdings were found."
+                    )
+            elif sheet_rows == 0:
+                raise RuntimeError(f"Nippon/{scheme_code}: no valid ISIN holdings found in this portfolio table.")
+
+    expected_schemes = set(catalogue) - NON_ISIN_SCHEMES
+    if actual_schemes != expected_schemes:
+        raise RuntimeError(
+            f"Nippon scheme-level ISIN coverage mismatch: expected {len(expected_schemes)}, "
+            f"found {len(actual_schemes)}; missing={sorted(expected_schemes - actual_schemes)}, "
+            f"extra={sorted(actual_schemes - expected_schemes)}"
+        )
     if not records:
         raise RuntimeError("Nippon workbook yielded no valid ISIN holdings.")
 
@@ -273,11 +334,8 @@ def parse_workbook(path: Path, source_url: str, expected_date: date) -> dict:
         "sourcePage": PAGE,
         "sourceFile": source_url,
         "sourceFiles": [{
-            "url": source_url,
-            "file": str(path),
-            "schemeCode": None,
-            "asOf": as_of.isoformat(),
-            "sourceMarketValueUnit": "INR_LAKHS",
+            "url": source_url, "file": str(path), "schemeCode": None,
+            "asOf": as_of.isoformat(), "sourceMarketValueUnit": "INR_LAKHS",
         }],
         "fetchedAt": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
         "recordCount": len(records),
@@ -300,9 +358,7 @@ def update_validation_report(payload=None, error=None):
     report["failures"] = [row for row in report["failures"] if row.get("amc") != AMC]
     if payload is not None:
         report["sources"].append({
-            "amc": AMC,
-            "file": str(OUTPUT),
-            "asOf": payload["asOf"],
+            "amc": AMC, "file": str(OUTPUT), "asOf": payload["asOf"],
             "schemeCount": payload["schemeCount"],
             "disclosedSchemeCount": payload["disclosedSchemeCount"],
             "recordCount": payload["recordCount"],
