@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: refresh-amfi-nav
+  group: fundscope-data-refresh
   cancel-in-progress: false
 
 jobs:
@@ -40,4 +40,14 @@ jobs:
             exit 0
           fi
           git commit -m "chore(data): refresh AMFI NAV snapshot"
-          git push
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying after fetching latest main."
+            sleep 3
+          done
+          echo "Unable to push after 5 attempts."
+          exit 1
