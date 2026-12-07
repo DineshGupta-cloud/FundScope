@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
   "source": "https://www.amfiindia.com/online-center/portfolio-disclosure",
-  "generatedAt": "2026-12-07T11:07:02+00:00",
+  "generatedAt": "2026-12-07T11:29:56+00:00",
   "amcCount": 55,
   "adapterStatusCounts": {
-    "active": 2,
+    "active": 3,
     "blocked": 1,
-    "discovered": 52
+    "discovered": 51
   },
   "amcs": [
     {
@@ -542,11 +542,11 @@
       "website": "https://mf.nipponindiaim.com",
       "monthlyPortfolioDisclosureUrl": "https://mf.nipponindiaim.com/investor-service/downloads/factsheet-portfolio-and-other-disclosures",
       "adapter": {
-        "status": "discovered",
-        "type": "not-configured",
-        "handler": null,
-        "sourcePage": null,
-        "note": null
+        "status": "active",
+        "type": "python-script",
+        "handler": "data-ingestion/fetch_nippon_portfolio.py",
+        "sourcePage": "https://mf.nipponindiaim.com/investor-service/downloads/factsheet-portfolio-and-other-disclosures",
+        "note": "Official consolidated monthly workbook; 108 scheme disclosures, with 104 base schemes plus five segregated portfolios carrying ISIN holdings. Non-ISIN commodity/cash ETFs are reported separately."
       }
     },
     {

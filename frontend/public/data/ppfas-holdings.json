@@ -55,9 +55,41 @@
     }
   ],
   "sourceFile": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPAF_PPFAS_Monthly_Portfolio_Report_October_31_2026.xlsx?09112026",
-  "fetchedAt": "2026-12-07T11:07:13+00:00",
+  "fetchedAt": "2026-12-07T11:30:07+00:00",
   "recordCount": 543,
   "schemeCount": 7,
+  "disclosedSchemeCount": 7,
+  "schemeCatalogue": [
+    {
+      "code": "PPAF",
+      "name": "Parag Parikh Arbitrage Fund"
+    },
+    {
+      "code": "PPCHF",
+      "name": "Parag Parikh Conservative Hybrid Fund"
+    },
+    {
+      "code": "PPDAAF",
+      "name": "Parag Parikh Dynamic Asset Allocation Fund"
+    },
+    {
+      "code": "PPFCF",
+      "name": "Parag Parikh Flexi Cap Fund"
+    },
+    {
+      "code": "PPLCF",
+      "name": "Parag Parikh Large Cap Fund"
+    },
+    {
+      "code": "PPLF",
+      "name": "Parag Parikh Liquid Fund"
+    },
+    {
+      "code": "PPTSF",
+      "name": "Parag Parikh ELSS Tax Saver Fund"
+    }
+  ],
+  "nonIsinSchemeCodes": [],
   "holdings": [
     {
       "amc": "PPFAS Mutual Fund",
@@ -8207,7 +8239,7 @@
   ],
   "publication": {
     "pipeline": "validated-amfi-discovered-amc-adapter",
-    "validatedAt": "2026-12-07T11:07:13+00:00",
+    "validatedAt": "2026-12-07T11:30:14+00:00",
     "sourceMarketValueUnit": [
       "INR_LAKHS"
     ]
