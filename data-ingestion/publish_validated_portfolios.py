@@ -13,7 +13,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
-ISIN_RE = re.compile(r"^[A-Z]{2}[A-Z0-9]{9}\\d$")
+ISIN_RE = re.compile(r"^[A-Z]{2}[A-Z0-9]{9}\d$")
 PUBLISH_ALLOWLIST = {
     "PPFAS Mutual Fund": {
         "slug": "ppfas-mutual-fund",
