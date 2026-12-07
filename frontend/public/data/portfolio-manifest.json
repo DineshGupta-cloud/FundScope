@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T08:58:12+00:00",
+  "generatedAt": "2026-12-07T10:56:59+00:00",
   "amcCount": 2,
   "recordCount": 738,
   "schemeCount": 11,
@@ -71,7 +71,7 @@
         }
       ],
       "sourcePage": "https://amc.ppfas.com/downloads/portfolio-disclosure/",
-      "sourceFile": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+      "sourceFile": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPAF_PPFAS_Monthly_Portfolio_Report_October_31_2026.xlsx?09112026"
     }
   ]
 }
