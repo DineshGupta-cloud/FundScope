@@ -1,0 +1,44 @@
+name: Refresh AMFI NAV data
+
+on:
+  workflow_dispatch:
+  schedule:
+    # AMFI's latest NAV file is generally published in the evening IST.
+    # Run daily at 16:30 UTC (22:00 IST); the parser validates before publishing.
+    - cron: "30 16 * * 1-6"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-amfi-nav
+  cancel-in-progress: false
+
+jobs:
+  refresh-nav:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download and normalize AMFI NAV data
+        run: python data-ingestion/fetch_amfi_nav.py
+
+      - name: Commit updated public dataset
+        run: |
+          if git diff --quiet -- frontend/public/data/amfi-nav.json; then
+            echo "NAV dataset is unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add frontend/public/data/amfi-nav.json
+          git commit -m "chore(data): refresh AMFI NAV snapshot"
+          git push
