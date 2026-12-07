@@ -230,7 +230,7 @@ def parse_workbook(path: Path, source_url: str, expected_date: date, minimum_sch
 
                 raw_isin = sheet.cell(row_index, isin_col + 1).value
                 isin = raw_isin.strip().upper() if isinstance(raw_isin, str) else ""
-                if re.fullmatch(r"[A-Z]{2}[A-Z0-9]{9}\\d", isin):
+                if re.fullmatch(r"[A-Z]{2}[A-Z0-9]{9}[0-9]", isin):
                     if not is_valid_isin(isin):
                         raise RuntimeError(f"Nippon/{scheme_code}: invalid ISIN check digit {isin} at row {row_index}")
 
