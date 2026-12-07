@@ -21,6 +21,7 @@ type Manifest = {
   amcCount: number;
   recordCount: number;
   schemeCount: number;
+  disclosedSchemeCount?: number;
   portfolios: Portfolio[];
 };
 type RegistryAmc = {
@@ -132,7 +133,7 @@ export default function App() {
           <>
             <div className="metrics">
               <article className="metric"><Wallet /><small>AMC PORTFOLIOS PUBLISHED</small><strong>{fmt(data.manifest.amcCount)}</strong><p>of {fmt(data.registry.amcCount)} AMFIs-listed AMCs</p></article>
-              <article className="metric"><Layers3 /><small>SCHEMES COVERED</small><strong>{fmt(data.manifest.schemeCount)}</strong><p>Across currently published portfolios</p></article>
+              <article className="metric"><Layers3 /><small>SCHEMES WITH ISIN HOLDINGS</small><strong>{fmt(data.manifest.schemeCount)}</strong><p>{fmt(data.manifest.disclosedSchemeCount ?? data.manifest.schemeCount)} total scheme disclosures</p></article>
               <article className="metric"><Database /><small>HOLDING RECORDS</small><strong>{fmt(data.manifest.recordCount)}</strong><p>Validated published positions</p></article>
               <article className="metric"><TrendingUp /><small>LISTED EQUITIES INDEXED</small><strong>{fmt(data.reverse.stockCount)}</strong><p>{fmt(data.reverse.fundHoldingCount)} stock–scheme links</p></article>
             </div>
