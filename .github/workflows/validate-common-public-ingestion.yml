@@ -1,0 +1,29 @@
+name: Validate common public portfolio ingestion
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stage-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install portfolio ingestion dependencies
+        run: pip install -r data-ingestion/requirements-portfolio.txt
+      - name: Run common staging pipeline
+        run: python data-ingestion/common_portfolio_ingestion.py
+      - name: Upload staging output for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fundscope-common-portfolio-staging
+          path: data-ingestion/staging/
+          if-no-files-found: warn
+          retention-days: 14
