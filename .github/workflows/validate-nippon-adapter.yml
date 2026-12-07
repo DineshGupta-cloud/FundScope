@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "data-ingestion/fetch_nippon_portfolio.py"
+      - "data-ingestion/NIPPON.md"
       - "data-ingestion/isin_utils.py"
       - "data-ingestion/test_nippon_portfolio.py"
       - "data-ingestion/publish_validated_portfolios.py"
