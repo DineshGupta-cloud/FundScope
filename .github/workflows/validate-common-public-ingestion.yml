@@ -9,6 +9,9 @@ on:
       - "data-ingestion/amfi_portfolio_catalog.py"
       - "data-ingestion/common_portfolio_ingestion.py"
       - "data-ingestion/COMMON-INGESTION.md"
+      - "data-ingestion/build_coverage_report.py"
+      - "data-ingestion/coverage-status-overrides.json"
+      - "data-ingestion/test_common_portfolio_ingestion.py"
       - ".github/workflows/validate-common-public-ingestion.yml"
 
 permissions:
@@ -25,11 +28,16 @@ jobs:
           cache: "pip"
       - name: Install portfolio ingestion dependencies
         run: pip install -r data-ingestion/requirements-portfolio.txt
+      - name: Run ingestion and coverage unit tests
+        run: python -m unittest discover -s data-ingestion -p "test_common_portfolio_ingestion.py"
       - name: Discover AMC disclosure destinations from AMFI
         run: python data-ingestion/amfi_portfolio_catalog.py
       - name: Run existing AMC-specific adapters for comparison only
         continue-on-error: true
         run: python data-ingestion/common_portfolio_ingestion.py
+      - name: Build AMC coverage report
+        if: always()
+        run: python data-ingestion/build_coverage_report.py
       - name: Upload central catalog and staging output
         if: always()
         uses: actions/upload-artifact@v4

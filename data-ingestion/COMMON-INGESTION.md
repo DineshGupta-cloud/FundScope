@@ -70,3 +70,22 @@ has official source evidence, correct disclosure month, scheme mapping, valid
 ISINs, verified units, source-row spot checks, and historical coverage tests.
 A failed or partial run must leave every existing
 `frontend/public/data/` file unchanged.
+
+
+## Staging validation hardening
+
+The common staging parser takes the reporting date from the statement text
+inside each workbook and cross-checks the date encoded in the download filename.
+It does not substitute day 01 when a filename contains only a month and year.
+
+Market value is converted only when the workbook header explicitly identifies
+the configured unit (currently INR lakhs for the PPFAS sample). Percentage cells
+are normalized using their Excel number format, so an underlying value such as
+0.0749 stored with a percentage format becomes 7.49 percent. Missing quantity,
+market value or weight for an ISIN row fails the adapter rather than silently
+creating a partial record.
+
+A staging-only coverage report lists each AMFI directory AMC as supported,
+missing, stale or blocked. It does not publish partial holdings to the frontend.
+HDFC remains blocked after HTTP 403; Abakkus is missing when no dated workbook
+is discovered.

@@ -1,0 +1,6 @@
+{
+  "HDFC Mutual Fund": {
+    "status": "blocked",
+    "reason": "Official monthly portfolio endpoint returned HTTP 403; access restrictions are respected and no bypass is attempted."
+  }
+}
