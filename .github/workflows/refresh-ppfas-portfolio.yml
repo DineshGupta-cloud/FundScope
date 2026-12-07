@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: ppfas-portfolio-refresh
+  cancel-in-progress: false
+
 jobs:
   refresh-ppfas:
     runs-on: ubuntu-latest
@@ -32,5 +36,6 @@ jobs:
             echo "No PPFAS portfolio changes to commit."
           else
             git commit -m "chore(data): refresh PPFAS holdings and reverse index"
+            git pull --rebase origin main
             git push
           fi
