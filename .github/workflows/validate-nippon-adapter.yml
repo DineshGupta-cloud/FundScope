@@ -36,7 +36,7 @@ jobs:
         run: python data-ingestion/fetch_nippon_portfolio.py
       - name: Validate actual Nippon snapshot through guarded publisher
         run: |
-          python -c "from pathlib import Path; from publish_validated_portfolios import promote; promote(Path('data-ingestion/staging'), Path('frontend/public/data'), ('Nippon India Mutual Fund',))"
+          python -c "import sys; sys.path.insert(0, 'data-ingestion'); from pathlib import Path; from publish_validated_portfolios import promote; promote(Path('data-ingestion/staging'), Path('frontend/public/data'), ('Nippon India Mutual Fund',))"
       - name: Rebuild manifest and stock reverse index in the PR workspace
         run: |
           python data-ingestion/build_portfolio_manifest.py
