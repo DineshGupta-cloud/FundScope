@@ -10,6 +10,10 @@ on:
   schedule:
     - cron: "20 2 * * 1"
 
+concurrency:
+  group: fundscope-data-refresh
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -19,6 +23,11 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
+      - name: Use latest main before data refresh
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git fetch origin main
+          git reset --hard origin/main
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
@@ -40,4 +49,15 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore(data): refresh AMFI AMC registry"
-          git push
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "Unable to publish registry after three fast-forward-safe retries."
+              exit 1
+            fi
+            sleep 2
+          done
