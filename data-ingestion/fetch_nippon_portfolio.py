@@ -120,7 +120,7 @@ def extract_reporting_date(workbook) -> date:
     return next(iter(found))
 
 
-def load_scheme_catalog(workbook) -> dict[str, str]:
+def load_scheme_catalog(workbook, minimum_schemes: int = 100) -> dict[str, str]:
     if "Index" not in workbook.sheetnames:
         raise RuntimeError("Nippon workbook is missing its Index worksheet.")
     index = workbook["Index"]
@@ -135,7 +135,7 @@ def load_scheme_catalog(workbook) -> dict[str, str]:
             raise RuntimeError(f"Invalid or duplicate Nippon scheme catalogue entry: {code!r}/{name!r}")
         catalogue[code] = name
     sheet_codes = set(workbook.sheetnames) - {"Index"}
-    if len(catalogue) < 100 or set(catalogue) != sheet_codes:
+    if len(catalogue) < minimum_schemes or set(catalogue) != sheet_codes:
         missing = sorted(sheet_codes - set(catalogue))
         extra = sorted(set(catalogue) - sheet_codes)
         raise RuntimeError(
@@ -168,14 +168,14 @@ def segregated_scheme_name(sheet, header_row: int) -> str | None:
     return None
 
 
-def parse_workbook(path: Path, source_url: str, expected_date: date) -> dict:
+def parse_workbook(path: Path, source_url: str, expected_date: date, minimum_schemes: int = 100) -> dict:
     workbook = load_workbook(path, read_only=False, data_only=True)
     as_of = extract_reporting_date(workbook)
     if as_of != expected_date:
         raise RuntimeError(
             f"Nippon filename date {expected_date.isoformat()} does not match workbook date {as_of.isoformat()}"
         )
-    catalogue = load_scheme_catalog(workbook)
+    catalogue = load_scheme_catalog(workbook, minimum_schemes)
     records = []
     actual_schemes = set()
     seen = set()
