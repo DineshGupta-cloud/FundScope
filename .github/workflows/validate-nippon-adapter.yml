@@ -11,6 +11,7 @@ on:
       - "data-ingestion/build_reverse_index.py"
       - "data-ingestion/build_historical_changes.py"
       - "data-ingestion/build_portfolio_manifest.py"
+      - "data-ingestion/test_reverse_index_classification.py"
       - ".github/workflows/validate-nippon-adapter.yml"
   workflow_dispatch:
 
