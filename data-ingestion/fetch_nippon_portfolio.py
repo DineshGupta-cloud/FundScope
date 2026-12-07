@@ -181,7 +181,7 @@ def parse_workbook(path: Path, source_url: str, expected_date: date) -> dict:
     seen = set()
     segregated_count = 0
 
-    for base_code, base_name in catalogue.items():
+    for base_code, base_name in list(catalogue.items()):
         sheet = workbook[base_code]
         header_rows = [
             row_index for row_index in range(1, sheet.max_row + 1)
