@@ -7,6 +7,7 @@ FundScope ingests monthly portfolio workbooks at the AMC level, then derives sch
 - `frontend/public/data/<amc>-holdings.json`: latest normalized holdings from one AMC.
 - `frontend/public/data/portfolio-manifest.json`: generated inventory of every current AMC dataset, discovered scheme, record count, source and reporting date.
 - `frontend/public/data/stock-fund-index.json`: reverse lookup from listed Indian equity ISIN to the schemes holding it.
+- `frontend/public/data/historical-stock-changes.json`: consecutive-month additions, exits and position changes for listed Indian equities.
 - `frontend/public/data/history/<amc-slug>/YYYY-MM.json`: month-specific source snapshot used for historical comparisons.
 
 ## Workflow order
