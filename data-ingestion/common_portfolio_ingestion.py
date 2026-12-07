@@ -23,6 +23,21 @@ MONTHS = {name.lower(): index for index, name in enumerate(
     ("January", "February", "March", "April", "May", "June",
      "July", "August", "September", "October", "November", "December"), 1)}
 ISIN_RE = re.compile(r"^[A-Z]{2}[A-Z0-9]{9}\d$")
+def is_valid_isin(value: str) -> bool:
+    """Validate the ISO 6166 ISIN check digit using the Luhn algorithm."""
+    if not ISIN_RE.fullmatch(value or ""):
+        return False
+    expanded = "".join(str(ord(char) - 55) if char.isalpha() else char for char in value.upper())
+    total = 0
+    parity = len(expanded) % 2
+    for index, character in enumerate(expanded):
+        digit = int(character)
+        if index % 2 == parity:
+            digit *= 2
+        total += digit // 10 + digit % 10
+    return total % 10 == 0
+
+
 USER_AGENT = "FundScopeIndia/0.3 (public portfolio disclosure research)"
 
 
@@ -217,7 +232,7 @@ def parse_workbook(path: Path, source: Source, source_url: str,
             if not ISIN_RE.fullmatch(isin):
                 continue
             if not is_valid_isin(isin):
-                raise RuntimeError(f\"{source.amc}/{sheet}: ISIN check digit failed for {isin}\")
+                raise RuntimeError(f"{source.amc}/{sheet}: ISIN check digit failed for {isin}")
             if not security or security.lower() == "nan":
                 raise RuntimeError(f"{source.amc}/{sheet}: valid ISIN {isin} has no security name")
             quantity = parse_number(row.get(quantity_col))
