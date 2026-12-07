@@ -5,6 +5,7 @@ on:
   schedule:
     - cron: "15 4 15 * *"
   push:
+    branches: [main]
     paths:
       - "data-ingestion/fetch_abakkus_portfolio.py"
       - "data-ingestion/build_reverse_index.py"
@@ -21,9 +22,15 @@ concurrency:
 
 jobs:
   refresh-abakkus:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: Use latest main before data refresh
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git fetch origin main
+          git reset --hard origin/main
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -49,7 +56,7 @@ jobs:
             git commit -m "chore(data): refresh Abakkus holdings and reverse index"
             for attempt in 1 2 3 4 5; do
               git fetch origin main
-              if ! git rebase -X ours origin/main; then
+              if ! git rebase origin/main; then
                 git rebase --abort || true
                 echo "Rebase attempt $attempt failed; retrying after fetching latest main."
                 sleep 3
