@@ -88,7 +88,7 @@ export default function App() {
   }, [coverage, amcQuery, statusFilter]);
 
   const latestDate = data?.manifest.portfolios
-    .map(p => p.asOf).sort().at(-1);
+    .map(p => p.asOf).sort()[data.manifest.portfolios.length - 1];
 
   return (
     <div className="shell">
@@ -162,7 +162,7 @@ export default function App() {
                   <tbody>{filteredAmcs.map(amc => <tr key={amc.amfiFundId}>
                     <td><b>{amc.name}</b><small>{amc.adapter.note || amc.adapter.reason || 'Listed in AMFI central directory'}</small></td>
                     <td>{amc.amfiFundId}</td>
-                    <td><span className={'coverage-status ' + amc.status.replaceAll(' ', '-')}>{amc.status}</span></td>
+                    <td><span className={'coverage-status ' + amc.status.replace(/\\s+/g, '-')}>{amc.status}</span></td>
                     <td>{amc.portfolio ? fmt(amc.portfolio.schemeCount) : '—'}</td>
                     <td>{amc.portfolio ? dateLabel(amc.portfolio.asOf) : '—'}</td>
                     <td><a href={amc.monthlyPortfolioDisclosureUrl} target="_blank" rel="noreferrer">Disclosure ↗</a></td>
