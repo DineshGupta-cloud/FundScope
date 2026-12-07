@@ -14,7 +14,7 @@ MONTHS = {m.lower(): i for i, m in enumerate(
  ["January","February","March","April","May","June","July","August","September","October","November","December"], 1)}
 
 def month_key(text):
-    m = re.search(r"(January|February|March|April|May|June|July|August|September|October|November|December)[ _-]+(\\d{4})", text, re.I)
+    m = re.search(r"(January|February|March|April|May|June|July|August|September|October|November|December)[ _-]+(\d{4})", text, re.I)
     return (int(m.group(2)), MONTHS[m.group(1).lower()]) if m else None
 
 def discover(session):
@@ -23,7 +23,7 @@ def discover(session):
     links = []
     for a in soup.find_all("a", href=True):
         url = urljoin(PAGE, a["href"])
-        if not re.search(r"\\.xlsx?(?:$|\\?)", url, re.I): continue
+        if not re.search(r"\.xlsx?(?:$|\?)", url, re.I): continue
         context = " ".join([a.get_text(" ", strip=True), a.parent.get_text(" ", strip=True) if a.parent else "", url])
         key = month_key(context) or month_key(url)
         if key: links.append((key, url))
@@ -53,7 +53,7 @@ def parse(path, source):
         if not isin or not name: continue
         for _, r in frame.iterrows():
             code = str(r.get(isin,"")).strip().upper(); security = str(r.get(name,"")).strip()
-            if not re.fullmatch(r"[A-Z]{2}[A-Z0-9]{9}\\d", code) or not security or security.lower()=="nan": continue
+            if not re.fullmatch(r"[A-Z]{2}[A-Z0-9]{9}\d", code) or not security or security.lower()=="nan": continue
             def num(c):
                 if not c or pd.isna(r.get(c)): return None
                 n = pd.to_numeric(str(r.get(c)).replace(",","").replace("%",""), errors="coerce")
@@ -73,7 +73,7 @@ def main():
         suffix=".xlsx" if ".xlsx" in url.lower() else ".xls"
         temp=Path("ppfas-source"+suffix); temp.write_bytes(r.content)
         rows=parse(temp,url)
-        m=re.search(r"(January|February|March|April|May|June|July|August|September|October|November|December)[ _-]+(\\d{1,2})[, _-]+(\\d{4})",url,re.I)
+        m=re.search(r"(January|February|March|April|May|June|July|August|September|October|November|December)[ _-]+(\d{1,2})[, _-]+(\d{4})",url,re.I)
         asof=datetime.strptime(" ".join(m.groups()),"%B %d %Y").date().isoformat() if m else None
         for x in rows: x["asOf"]=asof
         payload={"schemaVersion":1,"amc":"PPFAS Mutual Fund","asOf":asof,"sourcePage":PAGE,
