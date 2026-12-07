@@ -228,65 +228,69 @@ def parse_workbook(path: Path, source_url: str, expected_date: date) -> dict:
                 if {"isin code", "security name", "yield to call"}.issubset(labels):
                     break
 
-                joined = " ".join(labels)
-                if "equity equity related" in joined:
-                    asset_class, listing_status = "EQUITY", "UNKNOWN"
-                    continue
-                if "debt instruments" in joined:
-                    asset_class, listing_status = "DEBT", "UNKNOWN"
-                    continue
-                if "money market instruments" in joined or "triparty repo" in joined:
-                    asset_class, listing_status = "MONEY_MARKET", "UNKNOWN"
-                    continue
-                if "gold" in joined or "silver" in joined:
-                    asset_class, listing_status = "COMMODITY", "UNKNOWN"
-                    continue
-                if "others" in joined:
-                    asset_class, listing_status = "OTHER", "UNKNOWN"
-                    continue
-                if "privately placed unlisted" in joined:
-                    listing_status = "UNLISTED"
-                    continue
-                if "listed awaiting listing" in joined:
-                    listing_status = "LISTED"
-                    continue
-                if any(term in joined for term in ("subtotal", "grand total", "net current assets")):
-                    continue
-
                 raw_isin = sheet.cell(row_index, isin_col + 1).value
-                if not isinstance(raw_isin, str):
-                    continue
-                isin = raw_isin.strip().upper()
-                if not re.fullmatch(r"[A-Z]{2}[A-Z0-9]{9}\d", isin):
-                    continue
-                if not is_valid_isin(isin):
-                    raise RuntimeError(f"Nippon/{scheme_code}: invalid ISIN check digit {isin} at row {row_index}")
+                isin = raw_isin.strip().upper() if isinstance(raw_isin, str) else ""
+                if re.fullmatch(r"[A-Z]{2}[A-Z0-9]{9}\\d", isin):
+                    if not is_valid_isin(isin):
+                        raise RuntimeError(f"Nippon/{scheme_code}: invalid ISIN check digit {isin} at row {row_index}")
 
-                security = sheet.cell(row_index, name_col + 1).value
-                if not isinstance(security, str) or not security.strip():
-                    raise RuntimeError(f"Nippon/{scheme_code}: valid ISIN {isin} has no security name.")
-                quantity = parse_number(sheet.cell(row_index, quantity_col + 1).value)
-                market_value_lakhs = parse_number(sheet.cell(row_index, value_col + 1).value)
-                weight_cell = sheet.cell(row_index, weight_col + 1)
-                raw_weight = parse_number(weight_cell.value)
-                if quantity is None or market_value_lakhs is None or raw_weight is None:
-                    raise RuntimeError(f"Nippon/{scheme_code}: incomplete financial fields for {isin}.")
-                if quantity < 0 or market_value_lakhs < 0 or raw_weight < 0:
-                    raise RuntimeError(f"Nippon/{scheme_code}: negative financial field for {isin}.")
-                text_percent = isinstance(weight_cell.value, str) and "%" in weight_cell.value
-                scale = 1.0 if text_percent else (100.0 if "%" in str(weight_cell.number_format) else 1.0)
-                weight_percent = raw_weight * scale
-                if weight_percent > 100:
-                    raise RuntimeError(f"Nippon/{scheme_code}: weight exceeds 100% for {isin}: {weight_percent}")
-                key = (scheme_code, isin)
-                if key in seen:
-                    raise RuntimeError(f"Nippon/{scheme_code}: duplicate scheme/ISIN {key}.")
-                seen.add(key)
+                    security = sheet.cell(row_index, name_col + 1).value
+                    if not isinstance(security, str) or not security.strip():
+                        raise RuntimeError(f"Nippon/{scheme_code}: valid ISIN {isin} has no security name.")
+                    quantity = parse_number(sheet.cell(row_index, quantity_col + 1).value)
+                    market_value_lakhs = parse_number(sheet.cell(row_index, value_col + 1).value)
+                    weight_cell = sheet.cell(row_index, weight_col + 1)
+                    raw_weight = parse_number(weight_cell.value)
+                    if quantity is None or market_value_lakhs is None or raw_weight is None:
+                        raise RuntimeError(f"Nippon/{scheme_code}: incomplete financial fields for {isin}.")
+                    if quantity < 0 or market_value_lakhs < 0 or raw_weight < 0:
+                        raise RuntimeError(f"Nippon/{scheme_code}: negative financial field for {isin}.")
+                    text_percent = isinstance(weight_cell.value, str) and "%" in weight_cell.value
+                    scale = 1.0 if text_percent else (100.0 if "%" in str(weight_cell.number_format) else 1.0)
+                    weight_percent = raw_weight * scale
+                    if weight_percent > 100:
+                        raise RuntimeError(f"Nippon/{scheme_code}: weight exceeds 100% for {isin}: {weight_percent}")
+                    key = (scheme_code, isin)
+                    if key in seen:
+                        raise RuntimeError(f"Nippon/{scheme_code}: duplicate scheme/ISIN {key}.")
+                    seen.add(key)
 
-                industry_rating = str(sheet.cell(row_index, industry_col + 1).value or "").strip() if industry_col is not None else ""
-                if asset_class == "UNKNOWN":
-                    rating_prefixes = ("CRISIL", "ICRA", "CARE", "FITCH", "IND", "SOVEREIGN")
-                    asset_class = "DEBT" if industry_rating.upper().startswith(rating_prefixes) else "EQUITY"
+                    industry_rating = str(sheet.cell(row_index, industry_col + 1).value or "").strip() if industry_col is not None else ""
+                    if asset_class == "UNKNOWN":
+                        rating_prefixes = ("CRISIL", "ICRA", "CARE", "FITCH", "IND", "SOVEREIGN")
+                        asset_class = "DEBT" if industry_rating.upper().startswith(rating_prefixes) else "EQUITY"
+                    if asset_class == "EQUITY" and listing_status == "UNKNOWN":
+                        listing_status = "LISTED"
+                else:
+                    joined = " ".join(labels)
+                    if "equity equity related" in joined:
+                        asset_class, listing_status = "EQUITY", "UNKNOWN"
+                        continue
+                    if "debt instruments" in joined:
+                        asset_class, listing_status = "DEBT", "UNKNOWN"
+                        continue
+                    if "money market instruments" in joined or "triparty repo" in joined:
+                        asset_class, listing_status = "MONEY_MARKET", "UNKNOWN"
+                        continue
+                    if "exchange traded funds" in joined:
+                        asset_class, listing_status = "FUND_UNITS", "UNKNOWN"
+                        continue
+                    if "gold" in joined or "silver" in joined:
+                        asset_class, listing_status = "COMMODITY", "UNKNOWN"
+                        continue
+                    if "others" in joined:
+                        asset_class, listing_status = "OTHER", "UNKNOWN"
+                        continue
+                    if "privately placed unlisted" in joined:
+                        listing_status = "UNLISTED"
+                        continue
+                    if "listed awaiting listing" in joined:
+                        listing_status = "LISTED"
+                        continue
+                    if any(term in joined for term in ("subtotal", "grand total", "net current assets")):
+                        continue
+                    continue
+
                 records.append({
                     "amc": AMC,
                     "schemeCode": scheme_code,
