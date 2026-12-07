@@ -2,6 +2,10 @@ name: Refresh HDFC portfolio holdings
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "data-ingestion/fetch_hdfc_portfolio.py"
+      - ".github/workflows/refresh-hdfc-portfolio.yml"
   schedule:
     - cron: "45 3 16 * *"
 
