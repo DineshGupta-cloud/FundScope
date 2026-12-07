@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "data-ingestion/fetch_nippon_portfolio.py"
+      - "data-ingestion/NIPPON.md"
       - "data-ingestion/isin_utils.py"
       - "data-ingestion/test_nippon_portfolio.py"
       - "data-ingestion/publish_validated_portfolios.py"
@@ -33,6 +34,13 @@ jobs:
         run: python -m unittest discover -s data-ingestion -p "test_*.py"
       - name: Fetch and validate current official Nippon workbook
         run: python data-ingestion/fetch_nippon_portfolio.py
+      - name: Validate actual Nippon snapshot through guarded publisher
+        run: |
+          python -c "import sys; sys.path.insert(0, 'data-ingestion'); from pathlib import Path; from publish_validated_portfolios import promote; promote(Path('data-ingestion/staging'), Path('frontend/public/data'), ('Nippon India Mutual Fund',))"
+      - name: Rebuild manifest and stock reverse index in the PR workspace
+        run: |
+          python data-ingestion/build_portfolio_manifest.py
+          python data-ingestion/build_reverse_index.py
       - name: Upload raw workbook and normalized validation output
         if: always()
         uses: actions/upload-artifact@v4
