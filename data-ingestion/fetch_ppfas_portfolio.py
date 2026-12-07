@@ -97,7 +97,11 @@ def parse(path, source, asof):
         if not isin or not name:
             continue
         scheme_code = str(sheet).strip().upper()
-        scheme_name = SCHEME_NAMES.get(scheme_code, scheme_code)
+        scheme_name = SCHEME_NAMES.get(scheme_code)
+        if not scheme_name:
+            raise RuntimeError(
+                f"Unmapped PPFAS scheme worksheet {sheet!r}; update SCHEME_NAMES before publishing."
+            )
         for _, r in frame.iterrows():
             code = str(r.get(isin, "")).strip().upper()
             security = str(r.get(name, "")).strip()
