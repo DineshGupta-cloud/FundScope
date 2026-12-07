@@ -11,6 +11,7 @@ import pandas as pd
 import requests
 from bs4 import BeautifulSoup
 
+PARSER_VERSION = "1.0.1"
 PAGE = "https://www.abakkusmf.com/statutory-disclosures.html"
 OUT = Path("frontend/public/data/abakkus-holdings.json")
 MONTHS = {m.lower(): i for i, m in enumerate(
@@ -55,6 +56,7 @@ def discover(session):
         raise RuntimeError("No dated Abakkus_MF monthly Excel workbook found on the official disclosure page.")
     candidates.sort(reverse=True)
     key, url = candidates[0]
+    print("Abakkus parser version:", PARSER_VERSION)
     print("Newest Abakkus monthly workbook:", key, url)
     return url, key
 
