@@ -78,6 +78,7 @@ def build_coverage_report(registry, validation, overrides, today=None, stale_day
             "monthlyDisclosureUrl": amc.get("monthlyPortfolioDisclosureUrl"),
             "latestReportingDate": as_of,
             "schemeCount": result.get("schemeCount", 0) if result else 0,
+            "disclosedSchemeCount": result.get("disclosedSchemeCount", result.get("schemeCount", 0)) if result else 0,
             "holdingCount": result.get("recordCount", 0) if result else 0,
         })
 
