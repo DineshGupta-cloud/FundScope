@@ -19,5 +19,12 @@
     "handler": null,
     "sourcePage": "https://www.hdfcfund.com/statutory-disclosure/portfolio/monthly-portfolio",
     "note": "Automated access returned HTTP 403. Respect the restriction; do not retry with bypass techniques."
+  },
+  "Nippon India Mutual Fund": {
+    "status": "active",
+    "type": "python-script",
+    "handler": "data-ingestion/fetch_nippon_portfolio.py",
+    "sourcePage": "https://mf.nipponindiaim.com/investor-service/downloads/factsheet-portfolio-and-other-disclosures",
+    "note": "Official consolidated monthly workbook; 108 scheme disclosures, with 104 base schemes plus five segregated portfolios carrying ISIN holdings. Non-ISIN commodity/cash ETFs are reported separately."
   }
 }
