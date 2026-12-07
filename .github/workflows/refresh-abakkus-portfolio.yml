@@ -5,6 +5,7 @@ on:
   schedule:
     - cron: "15 4 15 * *"
   push:
+    branches: [main]
     paths:
       - "data-ingestion/fetch_abakkus_portfolio.py"
       - "data-ingestion/build_reverse_index.py"
@@ -21,6 +22,7 @@ concurrency:
 
 jobs:
   refresh-abakkus:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
