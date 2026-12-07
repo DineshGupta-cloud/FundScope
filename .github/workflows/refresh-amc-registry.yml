@@ -2,7 +2,7 @@ name: Refresh AMFI AMC registry
 
 on:
   push:
-    branches: [main]
+    branches: [main, feat/amfi-amc-adapter-registry]
     paths:
       - 'data-ingestion/**'
       - '.github/workflows/refresh-amc-registry.yml'
