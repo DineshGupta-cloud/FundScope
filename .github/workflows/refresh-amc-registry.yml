@@ -1,6 +1,11 @@
 name: Refresh AMFI AMC registry
 
 on:
+  push:
+    branches: [feat/amfi-amc-adapter-registry]
+    paths:
+      - 'data-ingestion/**'
+      - '.github/workflows/refresh-amc-registry.yml'
   workflow_dispatch:
   schedule:
     - cron: "20 2 * * 1"
