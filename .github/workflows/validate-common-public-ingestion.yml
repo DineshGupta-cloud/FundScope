@@ -19,7 +19,7 @@ on:
       - ".github/workflows/validate-common-public-ingestion.yml"
 
 concurrency:
-  group: fundscope-portfolio-publish
+  group: fundscope-data-refresh
   cancel-in-progress: false
 
 permissions:
@@ -30,6 +30,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: Use latest main before data refresh
+        run: |
+          git fetch origin main
+          git reset --hard origin/main
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
