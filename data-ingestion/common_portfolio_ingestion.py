@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Shared public AMC portfolio workbook discovery, download and normalization.
 
-This is a staging pipeline: it never writes frontend/public/data or changes
-existing production ingestion outputs.
+Parallel staging only: never writes frontend/public/data or changes production data.
 """
 from __future__ import annotations
 
@@ -22,7 +21,7 @@ MONTHS = {name.lower(): index for index, name in enumerate(
     ("January", "February", "March", "April", "May", "June",
      "July", "August", "September", "October", "November", "December"), 1)}
 ISIN_RE = re.compile(r"^[A-Z]{2}[A-Z0-9]{9}\d$")
-USER_AGENT = "FundScopeIndia/0.2 (public portfolio disclosure research)"
+USER_AGENT = "FundScopeIndia/0.3 (public portfolio disclosure research)"
 
 
 @dataclass(frozen=True)
@@ -30,12 +29,10 @@ class Source:
     slug: str
     amc: str
     page: str
-    # Official worksheet/scheme-code to verified display-name mapping.
     scheme_names: dict[str, str]
-    # Explicit source-specific unit conversion. INR lakh -> INR = 100000.
     market_value_multiplier: float = 1.0
-    # Optional filename hint to distinguish consolidated monthly workbooks.
     filename_prefix: str = ""
+    per_scheme_files: bool = False
 
 
 def normalize_label(value: Any) -> str:
@@ -46,14 +43,14 @@ def parse_month_key(value: str):
     value = unquote(value)
     match = re.search(
         r"(January|February|March|April|May|June|July|August|September|October|November|December)"
-        r"[_ -]+(?:(\d{1,2})[_ , -]+)?(20\d{2})", value, re.I)
+        r"[_ -]+(?:(\d{1,2})[_ ,.-]+)?(20\d{2})", value, re.I)
     if not match:
         return None
     return (int(match.group(3)), MONTHS[match.group(1).lower()],
             int(match.group(2) or 1))
 
 
-def discover_latest_workbook(session: requests.Session, source: Source):
+def discover_latest_workbooks(session: requests.Session, source: Source):
     response = session.get(source.page, timeout=45)
     response.raise_for_status()
     soup = BeautifulSoup(response.text, "html.parser")
@@ -66,17 +63,46 @@ def discover_latest_workbook(session: requests.Session, source: Source):
         filename = Path(path).name
         if source.filename_prefix and not filename.lower().startswith(source.filename_prefix.lower()):
             continue
+        if source.per_scheme_files:
+            # PPFAS exposes one XLSX per scheme plus a consolidated legacy XLS.
+            if not path.lower().endswith(".xlsx"):
+                continue
+            code_match = re.match(r"([A-Z0-9]+)_PPFAS_Monthly_Portfolio_Report_", filename, re.I)
+            if not code_match:
+                continue
+            scheme_code = code_match.group(1).upper()
+            if scheme_code not in source.scheme_names:
+                continue
+        else:
+            scheme_code = None
         key = parse_month_key(" ".join((anchor.get_text(" ", strip=True), filename)))
         if key:
-            candidates.append((key, url))
+            candidates.append((key, url, scheme_code, filename))
+
     if not candidates:
         raise RuntimeError(f"{source.amc}: no dated Excel portfolio workbook found on official page")
-    candidates.sort(reverse=True)
-    key, url = candidates[0]
-    as_of = date(*key).isoformat()
-    if date.today().toordinal() - date.fromisoformat(as_of).toordinal() > 120:
-        raise RuntimeError(f"{source.amc}: latest discovered workbook is stale ({as_of})")
-    return url, as_of
+
+    latest_key = max(item[0] for item in candidates)
+    latest = [item for item in candidates if item[0] == latest_key]
+    if source.per_scheme_files:
+        # Keep one file per scheme for the latest month; never silently choose only one AMC scheme.
+        by_scheme = {}
+        for item in latest:
+            by_scheme[item[2]] = item
+        missing = sorted(set(source.scheme_names) - set(by_scheme))
+        if missing:
+            raise RuntimeError(
+                f"{source.amc}: latest month has {len(by_scheme)}/{len(source.scheme_names)} "
+                f"scheme workbooks; missing: {', '.join(missing)}")
+        selected = [by_scheme[code] for code in sorted(by_scheme)]
+    else:
+        selected = [sorted(latest, key=lambda item: item[3])[0]]
+
+    as_of = date(*latest_key).isoformat()
+    age_days = (date.today() - date.fromisoformat(as_of)).days
+    if age_days < 0 or age_days > 120:
+        raise RuntimeError(f"{source.amc}: latest discovered workbook is stale or future-dated ({as_of})")
+    return [(item[1], as_of, item[2], item[3]) for item in selected]
 
 
 def find_column(columns, aliases):
@@ -102,12 +128,11 @@ def resolve_scheme(source: Source, sheet_name: str):
     key = str(sheet_name).strip().upper()
     if key in source.scheme_names:
         return key, source.scheme_names[key]
-    # Also allow a workbook tab named exactly as a verified display name.
     for code, name in source.scheme_names.items():
         if key == name.strip().upper():
             return code, name
     raise RuntimeError(
-        f"{source.amc}: unmapped worksheet {sheet_name!r}; add a verified scheme mapping before staging"
+        f"{source.amc}: unmapped worksheet {sheet_name!r}; add a verified scheme mapping"
     )
 
 
@@ -119,10 +144,8 @@ def parse_workbook(path: Path, source: Source, source_url: str, as_of: str):
         header_row = None
         for index in range(min(len(raw), 100)):
             cells = " ".join(normalize_label(v) for v in raw.iloc[index].tolist())
-            has_isin = "isin" in cells
-            has_security = any(term in cells for term in
-                               ("instrument", "security", "company name", "issuer"))
-            if has_isin and has_security:
+            if "isin" in cells and any(term in cells for term in
+                    ("instrument", "security", "company name", "issuer")):
                 header_row = index
                 break
         if header_row is None:
@@ -169,12 +192,9 @@ def parse_workbook(path: Path, source: Source, source_url: str, as_of: str):
                 "marketValueUnit": "INR",
             })
 
-    unique = {}
-    for record in records:
-        unique[(record["schemeCode"], record["isin"])] = record
-    if not unique:
-        raise RuntimeError(f"{source.amc}: workbook parsed but yielded no valid ISIN holdings")
-    return list(unique.values())
+    if not records:
+        raise RuntimeError(f"{source.amc}: workbook {path.name} yielded no valid ISIN holdings")
+    return records
 
 
 def stage_source(source: Source, root: Path):
@@ -184,23 +204,35 @@ def stage_source(source: Source, root: Path):
         "Accept": "text/html,application/xhtml+xml,application/vnd.ms-excel,"
                   "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,*/*",
     })
-    url, as_of = discover_latest_workbook(session, source)
-    response = session.get(url, timeout=120)
-    response.raise_for_status()
-    suffix = ".xlsx" if urlparse(url).path.lower().endswith(".xlsx") else ".xls"
+    workbooks = discover_latest_workbooks(session, source)
+    all_rows, source_files = [], []
+    month_dir = workbooks[0][1][:7]
 
-    archive = root / "raw" / source.slug / f"{as_of[:7]}{suffix}"
-    archive.parent.mkdir(parents=True, exist_ok=True)
-    archive.write_bytes(response.content)
+    for url, as_of, scheme_code, filename in workbooks:
+        response = session.get(url, timeout=120)
+        response.raise_for_status()
+        suffix = ".xlsx" if urlparse(url).path.lower().endswith(".xlsx") else ".xls"
+        archive = root / "raw" / source.slug / month_dir / filename
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        archive.write_bytes(response.content)
+        rows = parse_workbook(archive, source, url, as_of)
+        all_rows.extend(rows)
+        source_files.append({"url": url, "file": str(archive), "schemeCode": scheme_code})
 
-    rows = parse_workbook(archive, source, url, as_of)
+    unique = {}
+    for row in all_rows:
+        unique[(row["schemeCode"], row["isin"])] = row
+    rows = list(unique.values())
+    if not rows:
+        raise RuntimeError(f"{source.amc}: no normalized holdings after combining workbooks")
+
     payload = {
         "schemaVersion": 1,
         "pipeline": "common-public-portfolio-staging",
         "amc": source.amc,
-        "asOf": as_of,
+        "asOf": workbooks[0][1],
         "sourcePage": source.page,
-        "sourceFile": url,
+        "sourceFiles": source_files,
         "fetchedAt": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
         "recordCount": len(rows),
         "schemeCount": len({row["schemeCode"] for row in rows}),
@@ -234,7 +266,8 @@ def main():
             slug="ppfas-mutual-fund",
             amc="PPFAS Mutual Fund",
             page="https://amc.ppfas.com/downloads/portfolio-disclosure/",
-            market_value_multiplier=1,
+            market_value_multiplier=100000,
+            per_scheme_files=True,
             scheme_names={
                 "PPFCF": "Parag Parikh Flexi Cap Fund",
                 "PPLF": "Parag Parikh Liquid Fund",
@@ -272,9 +305,9 @@ def main():
     root.mkdir(parents=True, exist_ok=True)
     (root / "validation-report.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    # Staging is useful even when one AMC is unavailable; do not touch production.
     print(f"Staging summary: {len(successes)} succeeded, {len(failures)} failed.")
-    return 0 if successes else 1
+    # Exit nonzero unless every configured AMC succeeded.
+    return 0 if not failures and successes else 1
 
 
 if __name__ == "__main__":
