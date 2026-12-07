@@ -7,6 +7,8 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+from isin_utils import is_valid_isin
+
 DATA_DIR = Path("frontend/public/data")
 OUTPUT = DATA_DIR / "stock-fund-index.json"
 INPUT_PATTERN = "*-holdings.json"
@@ -20,7 +22,7 @@ NON_EQUITY_TERMS = (
 
 def is_listed_equity(isin, name):
     """Keep Indian listed equity securities; exclude debt, cash and fund units."""
-    if not isin.startswith("INE"):
+    if not isin.startswith("INE") or not is_valid_isin(isin):
         return False
     normalized = re.sub(r"\s+", " ", name.lower()).strip()
     return not any(term in normalized for term in NON_EQUITY_TERMS)
