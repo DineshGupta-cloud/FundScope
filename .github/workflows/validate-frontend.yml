@@ -6,6 +6,11 @@ on:
     paths:
       - "frontend/**"
       - ".github/workflows/validate-frontend.yml"
+  pull_request:
+    paths:
+      - "frontend/**"
+      - ".github/workflows/validate-frontend.yml"
+      - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -27,4 +32,4 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Type-check and build
-        run: npm run build
+        run: npm run build -- --base=/FundScope/
