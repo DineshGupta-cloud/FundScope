@@ -1,24 +1,28 @@
-name: Validate AMFI central portfolio source discovery
+name: Refresh validated AMC portfolio holdings
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 5 15 * *"
   push:
     branches:
-      - feature/common-public-portfolio-ingestion
+      - main
     paths:
       - "data-ingestion/amfi_portfolio_catalog.py"
       - "data-ingestion/common_portfolio_ingestion.py"
-      - "data-ingestion/COMMON-INGESTION.md"
-      - "data-ingestion/build_coverage_report.py"
-      - "data-ingestion/coverage-status-overrides.json"
+      - "data-ingestion/publish_validated_portfolios.py"
+      - "data-ingestion/build_portfolio_manifest.py"
+      - "data-ingestion/build_reverse_index.py"
+      - "data-ingestion/build_historical_changes.py"
       - "data-ingestion/test_common_portfolio_ingestion.py"
+      - "data-ingestion/test_publish_validated_portfolios.py"
       - ".github/workflows/validate-common-public-ingestion.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  discover-and-stage:
+  validate-and-publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -28,22 +32,45 @@ jobs:
           cache: "pip"
       - name: Install portfolio ingestion dependencies
         run: pip install -r data-ingestion/requirements-portfolio.txt
-      - name: Run ingestion and coverage unit tests
-        run: python -m unittest discover -s data-ingestion -p "test_common_portfolio_ingestion.py"
+      - name: Run ingestion and publication safety tests
+        run: |
+          python -m unittest discover -s data-ingestion -p "test_common_portfolio_ingestion.py"
+          python -m unittest discover -s data-ingestion -p "test_publish_validated_portfolios.py"
       - name: Discover AMC disclosure destinations from AMFI
         id: catalog
         run: python data-ingestion/amfi_portfolio_catalog.py
-      - name: Run existing AMC-specific adapters for comparison only
+      - name: Discover, download and validate configured public AMC workbooks
+        if: steps.catalog.outcome == 'success'
         continue-on-error: true
         run: python data-ingestion/common_portfolio_ingestion.py
-      - name: Build AMC coverage report
+      - name: Build AMC source coverage report
         if: always() && steps.catalog.outcome == 'success'
         run: python data-ingestion/build_coverage_report.py
-      - name: Upload central catalog and staging output
+      - name: Promote only allowlisted, fully validated portfolios
+        if: steps.catalog.outcome == 'success'
+        run: python data-ingestion/publish_validated_portfolios.py
+      - name: Rebuild portfolio manifest and monthly archive
+        run: python data-ingestion/build_portfolio_manifest.py
+      - name: Rebuild stock-to-fund reverse index
+        run: python data-ingestion/build_reverse_index.py
+      - name: Rebuild consecutive-month stock changes
+        run: python data-ingestion/build_historical_changes.py
+      - name: Commit validated public datasets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add frontend/public/data
+          if git diff --cached --quiet; then
+            echo "No published dataset changes."
+          else
+            git commit -m "data: refresh validated AMC portfolio holdings"
+            git push
+          fi
+      - name: Upload staging evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: fundscope-amfi-central-catalog
+          name: fundscope-portfolio-validation
           path: data-ingestion/staging/
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 30
