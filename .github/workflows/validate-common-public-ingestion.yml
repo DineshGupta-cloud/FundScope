@@ -48,7 +48,11 @@ jobs:
         id: common
         continue-on-error: true
         run: python data-ingestion/common_portfolio_ingestion.py
-      - name: Promote PPFAS only after complete validation
+      - name: Discover and validate Nippon monthly workbook
+        id: nippon
+        continue-on-error: true
+        run: python data-ingestion/fetch_nippon_portfolio.py
+      - name: Promote allowlisted AMC datasets independently after complete validation
         id: ppfas_publish
         continue-on-error: true
         run: python data-ingestion/publish_validated_portfolios.py
