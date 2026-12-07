@@ -1,9 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T08:35:37+00:00",
-  "stockCount": 235,
-  "fundHoldingCount": 406,
+  "generatedAt": "2026-12-07T08:51:31+00:00",
+  "stockCount": 345,
+  "fundHoldingCount": 595,
   "sources": [
+    {
+      "file": "abakkus-holdings.json",
+      "amc": "Abakkus Mutual Fund",
+      "asOf": "2026-10-31",
+      "recordCount": 195
+    },
     {
       "file": "ppfas-holdings.json",
       "amc": "PPFAS Mutual Fund",
@@ -12,6 +18,93 @@
     }
   ],
   "stocks": [
+    {
+      "isin": "INE040A01034",
+      "securityName": "HDFC Bank Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 5400000.0,
+          "marketValue": 3741119999.9999995,
+          "weightPercent": 4.59,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 150000.0,
+          "marketValue": 103920000.0,
+          "weightPercent": 1.98,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 800000.0,
+          "marketValue": 554240000.0,
+          "weightPercent": 1.65,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPAF",
+          "schemeName": "Parag Parikh Arbitrage Fund",
+          "quantity": 2470650.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPDAAF",
+          "schemeName": "Parag Parikh Dynamic Asset Allocation Fund",
+          "quantity": 628550.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPTSF",
+          "schemeName": "Parag Parikh ELSS Tax Saver Fund",
+          "quantity": 5771785.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPFCF",
+          "schemeName": "Parag Parikh Flexi Cap Fund",
+          "quantity": 158729224.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPLCF",
+          "schemeName": "Parag Parikh Large Cap Fund",
+          "quantity": 1088879.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 8
+    },
     {
       "isin": "INE522F01014",
       "securityName": "Coal India Limited",
@@ -71,6 +164,140 @@
           "schemeCode": "PPLCF",
           "schemeName": "Parag Parikh Large Cap Fund",
           "quantity": 170180.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 6
+    },
+    {
+      "isin": "INE090A01021",
+      "securityName": "ICICI Bank Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 3100000.0,
+          "marketValue": 4333800000.0,
+          "weightPercent": 5.31,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 136593.0,
+          "marketValue": 190957000.0,
+          "weightPercent": 3.64,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPAF",
+          "schemeName": "Parag Parikh Arbitrage Fund",
+          "quantity": 1283800.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPTSF",
+          "schemeName": "Parag Parikh ELSS Tax Saver Fund",
+          "quantity": 1985120.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPFCF",
+          "schemeName": "Parag Parikh Flexi Cap Fund",
+          "quantity": 57517280.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPLCF",
+          "schemeName": "Parag Parikh Large Cap Fund",
+          "quantity": 509401.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 6
+    },
+    {
+      "isin": "INE121J01017",
+      "securityName": "Indus Towers Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 6200000.0,
+          "marketValue": 2345460000.0,
+          "weightPercent": 2.87,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPAF",
+          "schemeName": "Parag Parikh Arbitrage Fund",
+          "quantity": 300900.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPCHF",
+          "schemeName": "Parag Parikh Conservative Hybrid Fund",
+          "quantity": 60870.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPDAAF",
+          "schemeName": "Parag Parikh Dynamic Asset Allocation Fund",
+          "quantity": 37238.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPTSF",
+          "schemeName": "Parag Parikh ELSS Tax Saver Fund",
+          "quantity": 150000.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPFCF",
+          "schemeName": "Parag Parikh Flexi Cap Fund",
+          "quantity": 16518265.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -147,6 +374,73 @@
       "fundCount": 6
     },
     {
+      "isin": "INE101A01026",
+      "securityName": "Mahindra & Mahindra Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 550000.0,
+          "marketValue": 1562165000.0,
+          "weightPercent": 1.91,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPAF",
+          "schemeName": "Parag Parikh Arbitrage Fund",
+          "quantity": 50000.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPDAAF",
+          "schemeName": "Parag Parikh Dynamic Asset Allocation Fund",
+          "quantity": 27400.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPTSF",
+          "schemeName": "Parag Parikh ELSS Tax Saver Fund",
+          "quantity": 641849.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPFCF",
+          "schemeName": "Parag Parikh Flexi Cap Fund",
+          "quantity": 20410025.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPLCF",
+          "schemeName": "Parag Parikh Large Cap Fund",
+          "quantity": 63468.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 6
+    },
+    {
       "isin": "INE752E01010",
       "securityName": "Power Grid Corporation of India Limited",
       "funds": [
@@ -214,6 +508,63 @@
       "fundCount": 6
     },
     {
+      "isin": "INE238A01034",
+      "securityName": "Axis Bank Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 93103.0,
+          "marketValue": 113306000.0,
+          "weightPercent": 2.16,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPAF",
+          "schemeName": "Parag Parikh Arbitrage Fund",
+          "quantity": 1012500.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPTSF",
+          "schemeName": "Parag Parikh ELSS Tax Saver Fund",
+          "quantity": 1598937.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPFCF",
+          "schemeName": "Parag Parikh Flexi Cap Fund",
+          "quantity": 33672018.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPLCF",
+          "schemeName": "Parag Parikh Large Cap Fund",
+          "quantity": 204228.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 5
+    },
+    {
       "isin": "INE397D01024",
       "securityName": "Bharti Airtel Limited",
       "funds": [
@@ -271,24 +622,24 @@
       "fundCount": 5
     },
     {
-      "isin": "INE040A01034",
-      "securityName": "HDFC Bank Limited",
+      "isin": "INE059A01026",
+      "securityName": "Cipla Limited",
       "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 63228.0,
+          "marketValue": 87185000.0,
+          "weightPercent": 1.66,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
         {
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPAF",
           "schemeName": "Parag Parikh Arbitrage Fund",
-          "quantity": 2470650.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        },
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPDAAF",
-          "schemeName": "Parag Parikh Dynamic Asset Allocation Fund",
-          "quantity": 628550.0,
+          "quantity": 43350.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -298,7 +649,7 @@
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPTSF",
           "schemeName": "Parag Parikh ELSS Tax Saver Fund",
-          "quantity": 5771785.0,
+          "quantity": 549910.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -308,7 +659,7 @@
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPFCF",
           "schemeName": "Parag Parikh Flexi Cap Fund",
-          "quantity": 158729224.0,
+          "quantity": 14351629.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -318,7 +669,7 @@
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPLCF",
           "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 1088879.0,
+          "quantity": 39979.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -328,44 +679,34 @@
       "fundCount": 5
     },
     {
-      "isin": "INE121J01017",
-      "securityName": "Indus Towers Limited",
+      "isin": "INE361B01024",
+      "securityName": "Divi's Laboratories Limited",
       "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 160000.0,
+          "marketValue": 1564800000.0,
+          "weightPercent": 1.92,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 15449.0,
+          "marketValue": 151091000.0,
+          "weightPercent": 2.88,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
         {
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPAF",
           "schemeName": "Parag Parikh Arbitrage Fund",
-          "quantity": 300900.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        },
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPCHF",
-          "schemeName": "Parag Parikh Conservative Hybrid Fund",
-          "quantity": 60870.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        },
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPDAAF",
-          "schemeName": "Parag Parikh Dynamic Asset Allocation Fund",
-          "quantity": 37238.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        },
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPTSF",
-          "schemeName": "Parag Parikh ELSS Tax Saver Fund",
-          "quantity": 150000.0,
+          "quantity": 6800.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -375,54 +716,7 @@
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPFCF",
           "schemeName": "Parag Parikh Flexi Cap Fund",
-          "quantity": 16518265.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        }
-      ],
-      "fundCount": 5
-    },
-    {
-      "isin": "INE101A01026",
-      "securityName": "Mahindra & Mahindra Limited",
-      "funds": [
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPAF",
-          "schemeName": "Parag Parikh Arbitrage Fund",
-          "quantity": 50000.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        },
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPDAAF",
-          "schemeName": "Parag Parikh Dynamic Asset Allocation Fund",
-          "quantity": 27400.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        },
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPTSF",
-          "schemeName": "Parag Parikh ELSS Tax Saver Fund",
-          "quantity": 641849.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        },
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPFCF",
-          "schemeName": "Parag Parikh Flexi Cap Fund",
-          "quantity": 20410025.0,
+          "quantity": 135900.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -432,7 +726,7 @@
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPLCF",
           "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 63468.0,
+          "quantity": 9027.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -442,14 +736,24 @@
       "fundCount": 5
     },
     {
-      "isin": "INE238A01034",
-      "securityName": "Axis Bank Limited",
+      "isin": "INE271C01023",
+      "securityName": "DLF Limited",
       "funds": [
         {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 2382940.0,
+          "marketValue": 1647922000.0,
+          "weightPercent": 2.02,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
           "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPAF",
-          "schemeName": "Parag Parikh Arbitrage Fund",
-          "quantity": 1012500.0,
+          "schemeCode": "PPDAAF",
+          "schemeName": "Parag Parikh Dynamic Asset Allocation Fund",
+          "quantity": 19000.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -459,7 +763,7 @@
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPTSF",
           "schemeName": "Parag Parikh ELSS Tax Saver Fund",
-          "quantity": 1598937.0,
+          "quantity": 698272.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -469,7 +773,7 @@
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPFCF",
           "schemeName": "Parag Parikh Flexi Cap Fund",
-          "quantity": 33672018.0,
+          "quantity": 71346609.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -479,14 +783,242 @@
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPLCF",
           "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 204228.0,
+          "quantity": 45544.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
           "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
         }
       ],
-      "fundCount": 4
+      "fundCount": 5
+    },
+    {
+      "isin": "INE002A01018",
+      "securityName": "Reliance Industries Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 2000000.0,
+          "marketValue": 2329800000.0,
+          "weightPercent": 2.86,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPAF",
+          "schemeName": "Parag Parikh Arbitrage Fund",
+          "quantity": 1189000.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPDAAF",
+          "schemeName": "Parag Parikh Dynamic Asset Allocation Fund",
+          "quantity": 325000.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPFCF",
+          "schemeName": "Parag Parikh Flexi Cap Fund",
+          "quantity": 3501000.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPLCF",
+          "schemeName": "Parag Parikh Large Cap Fund",
+          "quantity": 474996.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 5
+    },
+    {
+      "isin": "INE062A01020",
+      "securityName": "State Bank of India",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 3100000.0,
+          "marketValue": 2981735000.0,
+          "weightPercent": 3.65,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 550000.0,
+          "marketValue": 529018000.0,
+          "weightPercent": 1.58,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPAF",
+          "schemeName": "Parag Parikh Arbitrage Fund",
+          "quantity": 950250.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPFCF",
+          "schemeName": "Parag Parikh Flexi Cap Fund",
+          "quantity": 1233000.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPLCF",
+          "schemeName": "Parag Parikh Large Cap Fund",
+          "quantity": 293591.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 5
+    },
+    {
+      "isin": "INE081A01020",
+      "securityName": "Tata Steel Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 10500000.0,
+          "marketValue": 1759800000.0,
+          "weightPercent": 2.16,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPAF",
+          "schemeName": "Parag Parikh Arbitrage Fund",
+          "quantity": 3110250.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPDAAF",
+          "schemeName": "Parag Parikh Dynamic Asset Allocation Fund",
+          "quantity": 761750.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPFCF",
+          "schemeName": "Parag Parikh Flexi Cap Fund",
+          "quantity": 3660250.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPLCF",
+          "schemeName": "Parag Parikh Large Cap Fund",
+          "quantity": 589426.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 5
+    },
+    {
+      "isin": "INE481G01011",
+      "securityName": "UltraTech Cement Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 10244.0,
+          "marketValue": 113145000.0,
+          "weightPercent": 2.16,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPAF",
+          "schemeName": "Parag Parikh Arbitrage Fund",
+          "quantity": 36200.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPDAAF",
+          "schemeName": "Parag Parikh Dynamic Asset Allocation Fund",
+          "quantity": 8050.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPFCF",
+          "schemeName": "Parag Parikh Flexi Cap Fund",
+          "quantity": 79200.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPLCF",
+          "schemeName": "Parag Parikh Large Cap Fund",
+          "quantity": 8407.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 5
     },
     {
       "isin": "INE918I01026",
@@ -527,6 +1059,53 @@
           "schemeCode": "PPLCF",
           "schemeName": "Parag Parikh Large Cap Fund",
           "quantity": 41294.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 4
+    },
+    {
+      "isin": "INE263A01024",
+      "securityName": "Bharat Electronics Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 266834.0,
+          "marketValue": 98702000.0,
+          "weightPercent": 1.88,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPAF",
+          "schemeName": "Parag Parikh Arbitrage Fund",
+          "quantity": 1216950.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPFCF",
+          "schemeName": "Parag Parikh Flexi Cap Fund",
+          "quantity": 119700.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPLCF",
+          "schemeName": "Parag Parikh Large Cap Fund",
+          "quantity": 254420.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -583,24 +1162,24 @@
       "fundCount": 4
     },
     {
-      "isin": "INE059A01026",
-      "securityName": "Cipla Limited",
+      "isin": "INE066A01021",
+      "securityName": "Eicher Motors Limited",
       "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 12864.0,
+          "marketValue": 92878000.0,
+          "weightPercent": 1.77,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
         {
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPAF",
           "schemeName": "Parag Parikh Arbitrage Fund",
-          "quantity": 43350.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        },
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPTSF",
-          "schemeName": "Parag Parikh ELSS Tax Saver Fund",
-          "quantity": 549910.0,
+          "quantity": 43900.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -610,7 +1189,7 @@
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPFCF",
           "schemeName": "Parag Parikh Flexi Cap Fund",
-          "quantity": 14351629.0,
+          "quantity": 33600.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -620,54 +1199,7 @@
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPLCF",
           "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 39979.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        }
-      ],
-      "fundCount": 4
-    },
-    {
-      "isin": "INE271C01023",
-      "securityName": "DLF Limited",
-      "funds": [
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPDAAF",
-          "schemeName": "Parag Parikh Dynamic Asset Allocation Fund",
-          "quantity": 19000.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        },
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPTSF",
-          "schemeName": "Parag Parikh ELSS Tax Saver Fund",
-          "quantity": 698272.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        },
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPFCF",
-          "schemeName": "Parag Parikh Flexi Cap Fund",
-          "quantity": 71346609.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        },
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPLCF",
-          "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 45544.0,
+          "quantity": 9799.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -715,53 +1247,6 @@
           "schemeCode": "PPFCF",
           "schemeName": "Parag Parikh Flexi Cap Fund",
           "quantity": 83312247.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        }
-      ],
-      "fundCount": 4
-    },
-    {
-      "isin": "INE090A01021",
-      "securityName": "ICICI Bank Limited",
-      "funds": [
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPAF",
-          "schemeName": "Parag Parikh Arbitrage Fund",
-          "quantity": 1283800.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        },
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPTSF",
-          "schemeName": "Parag Parikh ELSS Tax Saver Fund",
-          "quantity": 1985120.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        },
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPFCF",
-          "schemeName": "Parag Parikh Flexi Cap Fund",
-          "quantity": 57517280.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        },
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPLCF",
-          "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 509401.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -865,6 +1350,100 @@
       "fundCount": 4
     },
     {
+      "isin": "INE237A01036",
+      "securityName": "Kotak Mahindra Bank Ltd",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 411050.0,
+          "marketValue": 189741000.0,
+          "weightPercent": 3.62,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPTSF",
+          "schemeName": "Parag Parikh ELSS Tax Saver Fund",
+          "quantity": 6089925.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPFCF",
+          "schemeName": "Parag Parikh Flexi Cap Fund",
+          "quantity": 154614519.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPLCF",
+          "schemeName": "Parag Parikh Large Cap Fund",
+          "quantity": 523738.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 4
+    },
+    {
+      "isin": "INE733E01010",
+      "securityName": "NTPC Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 8500000.0,
+          "marketValue": 2688125000.0,
+          "weightPercent": 3.29,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 1780000.0,
+          "marketValue": 562925000.0,
+          "weightPercent": 1.68,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPAF",
+          "schemeName": "Parag Parikh Arbitrage Fund",
+          "quantity": 286500.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPLCF",
+          "schemeName": "Parag Parikh Large Cap Fund",
+          "quantity": 337587.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 4
+    },
+    {
       "isin": "INE347G01014",
       "securityName": "Petronet LNG Limited",
       "funds": [
@@ -959,14 +1538,24 @@
       "fundCount": 4
     },
     {
-      "isin": "INE002A01018",
-      "securityName": "Reliance Industries Limited",
+      "isin": "INE123W01016",
+      "securityName": "SBI Life Insurance Company Limited",
       "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 54196.0,
+          "marketValue": 89889000.0,
+          "weightPercent": 1.71,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
         {
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPAF",
           "schemeName": "Parag Parikh Arbitrage Fund",
-          "quantity": 1189000.0,
+          "quantity": 750.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -976,17 +1565,7 @@
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPDAAF",
           "schemeName": "Parag Parikh Dynamic Asset Allocation Fund",
-          "quantity": 325000.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        },
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPFCF",
-          "schemeName": "Parag Parikh Flexi Cap Fund",
-          "quantity": 3501000.0,
+          "quantity": 6375.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -996,7 +1575,7 @@
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPLCF",
           "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 474996.0,
+          "quantity": 31928.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -1100,44 +1679,44 @@
       "fundCount": 4
     },
     {
-      "isin": "INE081A01020",
-      "securityName": "Tata Steel Limited",
+      "isin": "INE1CDF01017",
+      "securityName": "Vedanta Aluminium Metal Limited",
       "funds": [
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPAF",
-          "schemeName": "Parag Parikh Arbitrage Fund",
-          "quantity": 3110250.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 4950000.0,
+          "marketValue": 1764428000.0,
+          "weightPercent": 2.16,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         },
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPDAAF",
-          "schemeName": "Parag Parikh Dynamic Asset Allocation Fund",
-          "quantity": 761750.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 174135.0,
+          "marketValue": 62070000.00000001,
+          "weightPercent": 1.18,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         },
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPFCF",
-          "schemeName": "Parag Parikh Flexi Cap Fund",
-          "quantity": 3660250.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 1400000.0,
+          "marketValue": 499030000.0,
+          "weightPercent": 1.49,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         },
         {
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPLCF",
           "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 589426.0,
+          "quantity": 120537.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -1147,24 +1726,24 @@
       "fundCount": 4
     },
     {
-      "isin": "INE481G01011",
-      "securityName": "UltraTech Cement Limited",
+      "isin": "INE010B01027",
+      "securityName": "Zydus Lifesciences Limited",
       "funds": [
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPAF",
-          "schemeName": "Parag Parikh Arbitrage Fund",
-          "quantity": 36200.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 1175000.0,
+          "marketValue": 1463463000.0,
+          "weightPercent": 1.79,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         },
         {
           "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPDAAF",
-          "schemeName": "Parag Parikh Dynamic Asset Allocation Fund",
-          "quantity": 8050.0,
+          "schemeCode": "PPTSF",
+          "schemeName": "Parag Parikh ELSS Tax Saver Fund",
+          "quantity": 812832.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -1174,7 +1753,7 @@
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPFCF",
           "schemeName": "Parag Parikh Flexi Cap Fund",
-          "quantity": 79200.0,
+          "quantity": 19262784.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -1184,7 +1763,7 @@
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPLCF",
           "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 8407.0,
+          "quantity": 17602.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -1192,6 +1771,80 @@
         }
       ],
       "fundCount": 4
+    },
+    {
+      "isin": "INE674K01013",
+      "securityName": "Aditya Birla Capital Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 301172.0,
+          "marketValue": 111268000.0,
+          "weightPercent": 2.12,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPAF",
+          "schemeName": "Parag Parikh Arbitrage Fund",
+          "quantity": 213900.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPDAAF",
+          "schemeName": "Parag Parikh Dynamic Asset Allocation Fund",
+          "quantity": 62000.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 3
+    },
+    {
+      "isin": "INE917I01010",
+      "securityName": "Bajaj Auto Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 86886.0,
+          "marketValue": 899270000.0000001,
+          "weightPercent": 1.1,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 7754.0,
+          "marketValue": 80254000.0,
+          "weightPercent": 1.53,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPLCF",
+          "schemeName": "Parag Parikh Large Cap Fund",
+          "quantity": 7750.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 3
     },
     {
       "isin": "INE296A01032",
@@ -1268,38 +1921,38 @@
       "fundCount": 3
     },
     {
-      "isin": "INE263A01024",
-      "securityName": "Bharat Electronics Limited",
+      "isin": "INE258A01024",
+      "securityName": "BEML Limited",
       "funds": [
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPAF",
-          "schemeName": "Parag Parikh Arbitrage Fund",
-          "quantity": 1216950.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 695886.0,
+          "marketValue": 1383839000.0,
+          "weightPercent": 1.7,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         },
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPFCF",
-          "schemeName": "Parag Parikh Flexi Cap Fund",
-          "quantity": 119700.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 47153.0,
+          "marketValue": 93768000.0,
+          "weightPercent": 1.79,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         },
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPLCF",
-          "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 254420.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 265247.0,
+          "marketValue": 527470000.0,
+          "weightPercent": 1.57,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 3
@@ -1342,14 +1995,24 @@
       "fundCount": 3
     },
     {
-      "isin": "INE361B01024",
-      "securityName": "Divi's Laboratories Limited",
+      "isin": "INE736A01011",
+      "securityName": "Central Depository Services (India) Limited",
       "funds": [
         {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 575000.0,
+          "marketValue": 726225000.0,
+          "weightPercent": 2.17,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
           "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPAF",
-          "schemeName": "Parag Parikh Arbitrage Fund",
-          "quantity": 6800.0,
+          "schemeCode": "PPTSF",
+          "schemeName": "Parag Parikh ELSS Tax Saver Fund",
+          "quantity": 103262.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -1359,17 +2022,7 @@
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPFCF",
           "schemeName": "Parag Parikh Flexi Cap Fund",
-          "quantity": 135900.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        },
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPLCF",
-          "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 9027.0,
+          "quantity": 2264603.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -1416,24 +2069,24 @@
       "fundCount": 3
     },
     {
-      "isin": "INE066A01021",
-      "securityName": "Eicher Motors Limited",
+      "isin": "INE758T01015",
+      "securityName": "Eternal Limited",
       "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 210000.0,
+          "marketValue": 72167000.0,
+          "weightPercent": 1.38,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
         {
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPAF",
           "schemeName": "Parag Parikh Arbitrage Fund",
-          "quantity": 43900.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        },
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPFCF",
-          "schemeName": "Parag Parikh Flexi Cap Fund",
-          "quantity": 33600.0,
+          "quantity": 36375.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -1443,7 +2096,7 @@
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPLCF",
           "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 9799.0,
+          "quantity": 514764.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -1601,6 +2254,43 @@
       "fundCount": 3
     },
     {
+      "isin": "INE092T01019",
+      "securityName": "IDFC First Bank Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 899844.0,
+          "marketValue": 64789000.0,
+          "weightPercent": 1.24,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPAF",
+          "schemeName": "Parag Parikh Arbitrage Fund",
+          "quantity": 7577675.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPFCF",
+          "schemeName": "Parag Parikh Flexi Cap Fund",
+          "quantity": 677075.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 3
+    },
+    {
       "isin": "INE019A01038",
       "securityName": "JSW Steel Limited",
       "funds": [
@@ -1638,24 +2328,61 @@
       "fundCount": 3
     },
     {
-      "isin": "INE237A01036",
-      "securityName": "Kotak Mahindra Bank Limited",
+      "isin": "INE700A01033",
+      "securityName": "Jubilant Pharmova Limited",
       "funds": [
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPTSF",
-          "schemeName": "Parag Parikh ELSS Tax Saver Fund",
-          "quantity": 6089925.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 613923.0,
+          "marketValue": 567142000.0,
+          "weightPercent": 0.7,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 72713.0,
+          "marketValue": 67172000.0,
+          "weightPercent": 1.28,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 469188.0,
+          "marketValue": 433435999.99999994,
+          "weightPercent": 1.29,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 3
+    },
+    {
+      "isin": "INE018A01030",
+      "securityName": "Larsen & Toubro Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 625000.0,
+          "marketValue": 2419813000.0,
+          "weightPercent": 2.97,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         },
         {
           "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPFCF",
-          "schemeName": "Parag Parikh Flexi Cap Fund",
-          "quantity": 154614519.0,
+          "schemeCode": "PPAF",
+          "schemeName": "Parag Parikh Arbitrage Fund",
+          "quantity": 29575.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -1665,7 +2392,7 @@
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPLCF",
           "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 523738.0,
+          "quantity": 83148.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -1749,6 +2476,43 @@
       "fundCount": 3
     },
     {
+      "isin": "INE733E14CH4",
+      "securityName": "NTPC Limited (06/11/2026)",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 1000000.0,
+          "marketValue": 99904000.0,
+          "weightPercent": 0.12,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALI",
+          "schemeName": "Abakkus Liquid Fund",
+          "quantity": 1500000.0,
+          "marketValue": 149855000.0,
+          "weightPercent": 2.19,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPFCF",
+          "schemeName": "Parag Parikh Flexi Cap Fund",
+          "quantity": 5500.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 3
+    },
+    {
       "isin": "INE213A01029",
       "securityName": "Oil & Natural Gas Corporation Limited",
       "funds": [
@@ -1786,34 +2550,34 @@
       "fundCount": 3
     },
     {
-      "isin": "INE123W01016",
-      "securityName": "SBI Life Insurance Company Limited",
+      "isin": "INE572E01012",
+      "securityName": "PNB Housing Finance Limited",
       "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 1290000.0,
+          "marketValue": 1367400000.0,
+          "weightPercent": 1.68,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 540000.0,
+          "marketValue": 572400000.0,
+          "weightPercent": 1.71,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
         {
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPAF",
           "schemeName": "Parag Parikh Arbitrage Fund",
-          "quantity": 750.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        },
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPDAAF",
-          "schemeName": "Parag Parikh Dynamic Asset Allocation Fund",
-          "quantity": 6375.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        },
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPLCF",
-          "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 31928.0,
+          "quantity": 15600.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -1823,24 +2587,24 @@
       "fundCount": 3
     },
     {
-      "isin": "INE062A01020",
-      "securityName": "State Bank of India",
+      "isin": "INE721A01047",
+      "securityName": "Shriram Finance Limited",
       "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 94223.0,
+          "marketValue": 77560000.0,
+          "weightPercent": 1.48,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
         {
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPAF",
           "schemeName": "Parag Parikh Arbitrage Fund",
-          "quantity": 950250.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        },
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPFCF",
-          "schemeName": "Parag Parikh Flexi Cap Fund",
-          "quantity": 1233000.0,
+          "quantity": 2475.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -1850,7 +2614,7 @@
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPLCF",
           "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 293591.0,
+          "quantity": 99510.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -1971,65 +2735,55 @@
       "fundCount": 3
     },
     {
-      "isin": "INE010B01027",
-      "securityName": "Zydus Lifesciences Limited",
+      "isin": "INE466L01038",
+      "securityName": "360 One WAM Limited",
       "funds": [
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPTSF",
-          "schemeName": "Parag Parikh ELSS Tax Saver Fund",
-          "quantity": 812832.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 1963161.0,
+          "marketValue": 1933714000.0,
+          "weightPercent": 2.37,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         },
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPFCF",
-          "schemeName": "Parag Parikh Flexi Cap Fund",
-          "quantity": 19262784.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 74661.0,
+          "marketValue": 73541000.0,
+          "weightPercent": 1.4,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        },
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPLCF",
-          "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 17602.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
-      "fundCount": 3
+      "fundCount": 2
     },
     {
-      "isin": "INE674K01013",
-      "securityName": "Aditya Birla Capital Limited",
+      "isin": "INE0BWX01014",
+      "securityName": "Aether Industries Limited",
       "funds": [
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPAF",
-          "schemeName": "Parag Parikh Arbitrage Fund",
-          "quantity": 213900.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 1400000.0,
+          "marketValue": 2262680000.0,
+          "weightPercent": 2.77,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         },
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPDAAF",
-          "schemeName": "Parag Parikh Dynamic Asset Allocation Fund",
-          "quantity": 62000.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 500000.0,
+          "marketValue": 808100000.0,
+          "weightPercent": 2.41,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 2
@@ -2057,6 +2811,33 @@
           "weightPercent": null,
           "asOf": "2026-10-31",
           "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
+      "isin": "INE955V01021",
+      "securityName": "Arvind Fashions Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 3200000.0,
+          "marketValue": 1119040000.0,
+          "weightPercent": 1.37,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 1050000.0,
+          "marketValue": 367185000.0,
+          "weightPercent": 1.1,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 2
@@ -2305,6 +3086,33 @@
       "fundCount": 2
     },
     {
+      "isin": "INE0HOQ01053",
+      "securityName": "Billionbrains Garage Ventures Ltd",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 11000000.0,
+          "marketValue": 2106720000.0,
+          "weightPercent": 2.58,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 600921.0,
+          "marketValue": 115088000.00000001,
+          "weightPercent": 2.19,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
       "isin": "INE118H01025",
       "securityName": "BSE Limited",
       "funds": [
@@ -2413,24 +3221,24 @@
       "fundCount": 2
     },
     {
-      "isin": "INE736A01011",
-      "securityName": "Central Depository Services (India) Limited",
+      "isin": "INE067A01029",
+      "securityName": "CG Power and Industrial Solutions Limited",
       "funds": [
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPTSF",
-          "schemeName": "Parag Parikh ELSS Tax Saver Fund",
-          "quantity": 103262.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 1850000.0,
+          "marketValue": 1487400000.0,
+          "weightPercent": 1.82,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         },
         {
           "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPFCF",
-          "schemeName": "Parag Parikh Flexi Cap Fund",
-          "quantity": 2264603.0,
+          "schemeCode": "PPLCF",
+          "schemeName": "Parag Parikh Large Cap Fund",
+          "quantity": 48727.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -2467,6 +3275,33 @@
       "fundCount": 2
     },
     {
+      "isin": "INE227W01023",
+      "securityName": "Clean Science and Technology Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 104020.0,
+          "marketValue": 74437000.0,
+          "weightPercent": 1.42,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 412332.0,
+          "marketValue": 295065000.0,
+          "weightPercent": 0.88,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
       "isin": "INE925R01014",
       "securityName": "CMS Info System Limited",
       "funds": [
@@ -2489,6 +3324,60 @@
           "weightPercent": null,
           "asOf": "2026-10-31",
           "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
+      "isin": "INE298A01020",
+      "securityName": "Cummins India Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 24533.0,
+          "marketValue": 109235999.99999999,
+          "weightPercent": 2.08,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPLCF",
+          "schemeName": "Parag Parikh Large Cap Fund",
+          "quantity": 9595.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
+      "isin": "INE532F01054",
+      "securityName": "Edelweiss Financial Services Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 9400000.0,
+          "marketValue": 1138904000.0,
+          "weightPercent": 1.4,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 3700000.0,
+          "marketValue": 448292000.0,
+          "weightPercent": 1.34,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 2
@@ -2521,28 +3410,55 @@
       "fundCount": 2
     },
     {
-      "isin": "INE758T01015",
-      "securityName": "Eternal Limited",
+      "isin": "INE1C6T01020",
+      "securityName": "Emmvee Photovoltaic Power Limited",
       "funds": [
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPAF",
-          "schemeName": "Parag Parikh Arbitrage Fund",
-          "quantity": 36375.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 6000000.0,
+          "marketValue": 1374000000.0,
+          "weightPercent": 1.68,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         },
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPLCF",
-          "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 514764.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 2400000.0,
+          "marketValue": 549600000.0,
+          "weightPercent": 1.64,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
+      "isin": "INE063P01018",
+      "securityName": "Equitas Small Finance Bank Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 1252963.0,
+          "marketValue": 67146000.0,
+          "weightPercent": 1.28,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 7649392.0,
+          "marketValue": 409931000.00000006,
+          "weightPercent": 1.22,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 2
@@ -2566,6 +3482,60 @@
           "schemeCode": "PPLCF",
           "schemeName": "Parag Parikh Large Cap Fund",
           "quantity": 26808.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
+      "isin": "INE040A16II2",
+      "securityName": "HDFC Bank Limited (21/12/2026) ** #",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALI",
+          "schemeName": "Abakkus Liquid Fund",
+          "quantity": 2500000.0,
+          "marketValue": 247559000.0,
+          "weightPercent": 3.61,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPAF",
+          "schemeName": "Parag Parikh Arbitrage Fund",
+          "quantity": 1000.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
+      "isin": "INE0V6F01027",
+      "securityName": "Hyundai Motor India Ltd",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 39555.0,
+          "marketValue": 75590000.0,
+          "weightPercent": 1.44,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPLCF",
+          "schemeName": "Parag Parikh Large Cap Fund",
+          "quantity": 10105.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -2602,28 +3572,28 @@
       "fundCount": 2
     },
     {
-      "isin": "INE092T01019",
-      "securityName": "IDFC First Bank Limited",
+      "isin": "INE530B01024",
+      "securityName": "IIFL Finance Limited",
       "funds": [
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPAF",
-          "schemeName": "Parag Parikh Arbitrage Fund",
-          "quantity": 7577675.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 3000000.0,
+          "marketValue": 1582950000.0,
+          "weightPercent": 1.94,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         },
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPFCF",
-          "schemeName": "Parag Parikh Flexi Cap Fund",
-          "quantity": 677075.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 1240000.0,
+          "marketValue": 654286000.0,
+          "weightPercent": 1.95,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 2
@@ -2674,6 +3644,33 @@
           "schemeCode": "PPLCF",
           "schemeName": "Parag Parikh Large Cap Fund",
           "quantity": 265414.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
+      "isin": "INE242A14ZC6",
+      "securityName": "Indian Oil Corporation Limited (08/12/2026) **",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALI",
+          "schemeName": "Abakkus Liquid Fund",
+          "quantity": 2500000.0,
+          "marketValue": 248173000.0,
+          "weightPercent": 3.62,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPFCF",
+          "schemeName": "Parag Parikh Flexi Cap Fund",
+          "quantity": 2000.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -2737,6 +3734,33 @@
       "fundCount": 2
     },
     {
+      "isin": "INE616N01034",
+      "securityName": "Inox India Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 1136283.0,
+          "marketValue": 2113714000.0,
+          "weightPercent": 2.59,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 374392.0,
+          "marketValue": 696444000.0,
+          "weightPercent": 2.08,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
       "isin": "INE646L01027",
       "securityName": "InterGlobe Aviation Limited",
       "funds": [
@@ -2759,6 +3783,33 @@
           "weightPercent": null,
           "asOf": "2026-10-31",
           "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
+      "isin": "INE0Q9301021",
+      "securityName": "International Gemological Institute Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 2534466.0,
+          "marketValue": 1008084000.0,
+          "weightPercent": 1.24,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 1092782.0,
+          "marketValue": 434654000.0,
+          "weightPercent": 1.3,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 2
@@ -2791,24 +3842,159 @@
       "fundCount": 2
     },
     {
-      "isin": "INE018A01030",
-      "securityName": "Larsen & Toubro Limited",
+      "isin": "INE217B01036",
+      "securityName": "Kajaria Ceramics Limited",
       "funds": [
         {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 1070149.0,
+          "marketValue": 1187009000.0,
+          "weightPercent": 1.45,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 450392.0,
+          "marketValue": 499575000.0,
+          "weightPercent": 1.49,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
+      "isin": "INE036D01028",
+      "securityName": "Karur Vysya Bank Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 290306.0,
+          "marketValue": 103378000.0,
+          "weightPercent": 1.97,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 2000000.0,
+          "marketValue": 712200000.0,
+          "weightPercent": 2.13,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
+      "isin": "INE811A01038",
+      "securityName": "Kirloskar Pneumatic Company Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 1734792.0,
+          "marketValue": 934099000.0,
+          "weightPercent": 1.14,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 719419.0,
+          "marketValue": 387371000.0,
+          "weightPercent": 1.16,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
+      "isin": "INE237AD6158",
+      "securityName": "Kotak Mahindra Bank Limited (21/12/2026) ** #",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALI",
+          "schemeName": "Abakkus Liquid Fund",
+          "quantity": 2500000.0,
+          "marketValue": 247585000.0,
+          "weightPercent": 3.61,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
           "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPAF",
-          "schemeName": "Parag Parikh Arbitrage Fund",
-          "quantity": 29575.0,
+          "schemeCode": "PPLF",
+          "schemeName": "Parag Parikh Liquid Fund",
+          "quantity": 1800.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
           "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
+      "isin": "INE0AQ201015",
+      "securityName": "Leela Palaces Hotels & Resorts Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 3763800.0,
+          "marketValue": 2387190000.0,
+          "weightPercent": 2.93,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 1364550.0,
+          "marketValue": 865466000.0,
+          "weightPercent": 2.58,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
+      "isin": "INE115A14FY0",
+      "securityName": "LIC Housing Finance Limited (26/11/2026) **",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALI",
+          "schemeName": "Abakkus Liquid Fund",
+          "quantity": 2500000.0,
+          "marketValue": 248765000.0,
+          "weightPercent": 3.63,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         },
         {
           "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPLCF",
-          "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 83148.0,
+          "schemeCode": "PPLF",
+          "schemeName": "Parag Parikh Liquid Fund",
+          "quantity": 4000.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -2872,6 +4058,60 @@
       "fundCount": 2
     },
     {
+      "isin": "INE338I14NH0",
+      "securityName": "Motilal Oswal Financial Services Limited (20/11/2026) **",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALI",
+          "schemeName": "Abakkus Liquid Fund",
+          "quantity": 1500000.0,
+          "marketValue": 149380000.0,
+          "weightPercent": 2.18,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 1000000.0,
+          "marketValue": 99587000.0,
+          "weightPercent": 0.3,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
+      "isin": "INE745G01043",
+      "securityName": "Multi Commodity Exchange of India Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 44393.0,
+          "marketValue": 141560000.0,
+          "weightPercent": 2.7,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPAF",
+          "schemeName": "Parag Parikh Arbitrage Fund",
+          "quantity": 9000.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
       "isin": "INE410P01011",
       "securityName": "Narayana Hrudayalaya Limited",
       "funds": [
@@ -2926,28 +4166,28 @@
       "fundCount": 2
     },
     {
-      "isin": "INE733E01010",
-      "securityName": "NTPC Limited",
+      "isin": "INE881D01027",
+      "securityName": "Oracle Financial Services Software Limited",
       "funds": [
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPAF",
-          "schemeName": "Parag Parikh Arbitrage Fund",
-          "quantity": 286500.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 119574.0,
+          "marketValue": 1195142000.0,
+          "weightPercent": 1.46,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         },
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPLCF",
-          "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 337587.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 6861.0,
+          "marketValue": 68576000.0,
+          "weightPercent": 1.31,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 2
@@ -2980,6 +4220,33 @@
       "fundCount": 2
     },
     {
+      "isin": "INE417T01026",
+      "securityName": "PB Fintech Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 1099447.0,
+          "marketValue": 1099557000.0,
+          "weightPercent": 1.35,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 54255.0,
+          "marketValue": 54260000.0,
+          "weightPercent": 1.03,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
       "isin": "INE160A01022",
       "securityName": "Punjab National Bank",
       "funds": [
@@ -3007,28 +4274,109 @@
       "fundCount": 2
     },
     {
-      "isin": "INE721A01047",
-      "securityName": "Shriram Finance Limited",
+      "isin": "INE160A16TZ9",
+      "securityName": "Punjab National Bank (15/12/2026) ** #",
       "funds": [
         {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALI",
+          "schemeName": "Abakkus Liquid Fund",
+          "quantity": 500000.0,
+          "marketValue": 49573000.0,
+          "weightPercent": 0.72,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
           "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPAF",
-          "schemeName": "Parag Parikh Arbitrage Fund",
-          "quantity": 2475.0,
+          "schemeCode": "PPLF",
+          "schemeName": "Parag Parikh Liquid Fund",
+          "quantity": 500.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
           "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
+      "isin": "INE961O01016",
+      "securityName": "Rainbow Childrens Medicare Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 72389.0,
+          "marketValue": 88220000.0,
+          "weightPercent": 1.68,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 426947.0,
+          "marketValue": 520320000.0,
+          "weightPercent": 1.55,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
+      "isin": "INE775A01035",
+      "securityName": "Samvardhana Motherson International Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 456585.0,
+          "marketValue": 71456000.0,
+          "weightPercent": 1.36,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         },
         {
           "amc": "PPFAS Mutual Fund",
           "schemeCode": "PPLCF",
           "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 99510.0,
+          "quantity": 313822.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
           "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
+      "isin": "INE556F16BQ4",
+      "securityName": "Small Industries Dev Bank of India (06/11/2026)  #",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 500000.0,
+          "marketValue": 49950000.0,
+          "weightPercent": 0.06,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALI",
+          "schemeName": "Abakkus Liquid Fund",
+          "quantity": 1500000.0,
+          "marketValue": 149850000.0,
+          "weightPercent": 2.19,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 2
@@ -3079,6 +4427,33 @@
           "schemeCode": "PPFCF",
           "schemeName": "Parag Parikh Flexi Cap Fund",
           "quantity": 1000.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
+      "isin": "INE1TAE01010",
+      "securityName": "Tata Motors Ltd",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 4000000.0,
+          "marketValue": 1585400000.0,
+          "weightPercent": 1.94,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPLCF",
+          "schemeName": "Parag Parikh Large Cap Fund",
+          "quantity": 148717.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -3142,6 +4517,33 @@
       "fundCount": 2
     },
     {
+      "isin": "INE171A01029",
+      "securityName": "The Federal Bank  Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 7000000.0,
+          "marketValue": 2377900000.0,
+          "weightPercent": 2.91,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "PPFAS Mutual Fund",
+          "schemeCode": "PPAF",
+          "schemeName": "Parag Parikh Arbitrage Fund",
+          "quantity": 77500.0,
+          "marketValue": null,
+          "weightPercent": null,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
       "isin": "INE685A01028",
       "securityName": "Torrent Pharmaceuticals Limited",
       "funds": [
@@ -3196,6 +4598,60 @@
       "fundCount": 2
     },
     {
+      "isin": "INE854D01024",
+      "securityName": "United Spirits Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 1170000.0,
+          "marketValue": 1560429000.0,
+          "weightPercent": 1.91,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 48859.0,
+          "marketValue": 65163000.0,
+          "weightPercent": 1.24,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
+      "isin": "INE0CAZ01013",
+      "securityName": "Urban Company Ltd",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 7289363.0,
+          "marketValue": 1113888000.0,
+          "weightPercent": 1.37,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 2380024.0,
+          "marketValue": 363691000.0,
+          "weightPercent": 1.09,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
       "isin": "INE200M01039",
       "securityName": "Varun Beverages Limited",
       "funds": [
@@ -3218,6 +4674,33 @@
           "weightPercent": null,
           "asOf": "2026-10-31",
           "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
+      "isin": "INE694L01019",
+      "securityName": "Vedanta Power Ltd",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 22377615.0,
+          "marketValue": 741370000.0,
+          "weightPercent": 0.91,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 7928321.0,
+          "marketValue": 262665000.0,
+          "weightPercent": 0.78,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 2
@@ -3277,6 +4760,33 @@
       "fundCount": 2
     },
     {
+      "isin": "INE342J01019",
+      "securityName": "ZF Commercial Vehicle Control Systems India Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 1033168.0,
+          "marketValue": 2171203000.0,
+          "weightPercent": 2.66,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        },
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 366584.0,
+          "marketValue": 770376000.0,
+          "weightPercent": 2.3,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 2
+    },
+    {
       "isin": "INE768C01028",
       "securityName": "Zydus Wellness Limited",
       "funds": [
@@ -3321,6 +4831,23 @@
       "fundCount": 1
     },
     {
+      "isin": "INE053F08338",
+      "securityName": "7.68% Indian Railway Finance Corporation Limited (24/11/2026)",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALI",
+          "schemeName": "Abakkus Liquid Fund",
+          "quantity": 2500000.0,
+          "marketValue": 250051000.00000003,
+          "weightPercent": 3.65,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
       "isin": "INE219X07215",
       "securityName": "7.7% IndiGRID Infra Trust Ser 3 (MD 06/05/2028)",
       "funds": [
@@ -3338,6 +4865,23 @@
       "fundCount": 1
     },
     {
+      "isin": "INE261F08ED0",
+      "securityName": "7.83% National Bank For Agriculture and Rural Development (30/12/2026) **",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALI",
+          "schemeName": "Abakkus Liquid Fund",
+          "quantity": 1700000.0,
+          "marketValue": 169992000.0,
+          "weightPercent": 2.48,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
       "isin": "INE117A01022",
       "securityName": "ABB India Limited",
       "funds": [
@@ -3350,6 +4894,23 @@
           "weightPercent": null,
           "asOf": "2026-10-31",
           "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE731H01025",
+      "securityName": "Action Construction Equipment Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 466328.0,
+          "marketValue": 463856000.00000006,
+          "weightPercent": 1.38,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 1
@@ -3440,6 +5001,108 @@
       "fundCount": 1
     },
     {
+      "isin": "INE674K14CW6",
+      "securityName": "Aditya Birla Capital Limited (17/11/2026) **",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALI",
+          "schemeName": "Abakkus Liquid Fund",
+          "quantity": 1500000.0,
+          "marketValue": 149505000.0,
+          "weightPercent": 2.18,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE674K14DM5",
+      "securityName": "Aditya Birla Capital Limited (27/01/2027) **",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALI",
+          "schemeName": "Abakkus Liquid Fund",
+          "quantity": 2500000.0,
+          "marketValue": 245294000.0,
+          "weightPercent": 3.58,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE031B01049",
+      "securityName": "Ajanta Pharma Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 500000.0,
+          "marketValue": 1754400000.0,
+          "weightPercent": 2.15,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE901L01018",
+      "securityName": "Alembic Pharmaceuticals Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 632948.0,
+          "marketValue": 504997999.99999994,
+          "weightPercent": 1.51,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE540L01014",
+      "securityName": "Alkem Laboratories Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 17699.0,
+          "marketValue": 90504000.0,
+          "weightPercent": 1.73,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE371P01015",
+      "securityName": "Amber Enterprises India Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 13240.0,
+          "marketValue": 77653000.0,
+          "weightPercent": 1.48,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
       "isin": "INE437A01024",
       "securityName": "Apollo Hospitals Enterprise Limited",
       "funds": [
@@ -3525,6 +5188,23 @@
       "fundCount": 1
     },
     {
+      "isin": "INE238AD6CN6",
+      "securityName": "Axis Bank Limited (07/12/2026) ** #",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALI",
+          "schemeName": "Abakkus Liquid Fund",
+          "quantity": 1500000.0,
+          "marketValue": 148941000.0,
+          "weightPercent": 2.17,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
       "isin": "INE238AD6BW9",
       "securityName": "Axis Bank Limited (14/01/2027)",
       "funds": [
@@ -3559,6 +5239,23 @@
       "fundCount": 1
     },
     {
+      "isin": "INE238AD6CB1",
+      "securityName": "Axis Bank Limited (17/12/2026) ** #",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALI",
+          "schemeName": "Abakkus Liquid Fund",
+          "quantity": 1000000.0,
+          "marketValue": 99100000.0,
+          "weightPercent": 1.45,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
       "isin": "INE238AD6BO6",
       "securityName": "Axis Bank Limited (26/11/2026)",
       "funds": [
@@ -3576,18 +5273,18 @@
       "fundCount": 1
     },
     {
-      "isin": "INE917I01010",
-      "securityName": "Bajaj Auto Limited",
+      "isin": "INE555B01013",
+      "securityName": "AXISCADES Technologies Limited",
       "funds": [
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPLCF",
-          "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 7750.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 187807.0,
+          "marketValue": 352307000.0,
+          "weightPercent": 1.05,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 1
@@ -3729,6 +5426,23 @@
       "fundCount": 1
     },
     {
+      "isin": "INE028A16KT0",
+      "securityName": "Bank of Baroda (11/12/2026)  #",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALI",
+          "schemeName": "Abakkus Liquid Fund",
+          "quantity": 2500000.0,
+          "marketValue": 248029000.0,
+          "weightPercent": 3.62,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
       "isin": "INE028A16KW4",
       "securityName": "Bank of Baroda (15/12/2026)",
       "funds": [
@@ -3763,6 +5477,23 @@
       "fundCount": 1
     },
     {
+      "isin": "INE343G01021",
+      "securityName": "Bharti Hexacom Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 75274.0,
+          "marketValue": 123163000.00000001,
+          "weightPercent": 2.35,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
       "isin": "INE376G01013",
       "securityName": "Biocon Limited",
       "funds": [
@@ -3780,6 +5511,23 @@
       "fundCount": 1
     },
     {
+      "isin": "INE28SO01013",
+      "securityName": "Bonfiglioli Transmissions Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 85400.0,
+          "marketValue": 53391999.99999999,
+          "weightPercent": 1.02,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
       "isin": "INE323A01026",
       "securityName": "Bosch Limited",
       "funds": [
@@ -3792,6 +5540,23 @@
           "weightPercent": null,
           "asOf": "2026-10-31",
           "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE791I01019",
+      "securityName": "Brigade Enterprises Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 103173.0,
+          "marketValue": 54382000.00000001,
+          "weightPercent": 1.04,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 1
@@ -3882,6 +5647,23 @@
       "fundCount": 1
     },
     {
+      "isin": "INE218I01013",
+      "securityName": "Canara Robeco Asset Management Company Ltd",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 1623436.0,
+          "marketValue": 334980000.0,
+          "weightPercent": 1.0,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
       "isin": "INE421D01022",
       "securityName": "CCL Products (India) Limited",
       "funds": [
@@ -3899,18 +5681,35 @@
       "fundCount": 1
     },
     {
-      "isin": "INE067A01029",
-      "securityName": "CG Power and Industrial Solutions Limited",
+      "isin": "INE686A01026",
+      "securityName": "Cemindia Projects Ltd",
       "funds": [
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPLCF",
-          "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 48727.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 138977.0,
+          "marketValue": 175806000.0,
+          "weightPercent": 0.52,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE348B01021",
+      "securityName": "Century Plyboards (India) Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 611360.0,
+          "marketValue": 388458000.0,
+          "weightPercent": 1.16,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 1
@@ -3950,6 +5749,40 @@
       "fundCount": 1
     },
     {
+      "isin": "INE596I01020",
+      "securityName": "Computer Age Management Services Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 870000.0,
+          "marketValue": 568632000.0,
+          "weightPercent": 1.7,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE111A01025",
+      "securityName": "Container Corporation of India Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 1200000.0,
+          "marketValue": 496620000.0,
+          "weightPercent": 1.48,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
       "isin": "INE299U01018",
       "securityName": "Crompton Greaves Consumer Electricals Limited",
       "funds": [
@@ -3967,18 +5800,120 @@
       "fundCount": 1
     },
     {
-      "isin": "INE298A01020",
-      "securityName": "Cummins India Limited",
+      "isin": "INE501A01019",
+      "securityName": "Deepak Fertilizers and Petrochemicals Corporation Limited",
       "funds": [
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPLCF",
-          "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 9595.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 485071.0,
+          "marketValue": 533675000.0,
+          "weightPercent": 0.65,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE148O01028",
+      "securityName": "Delhivery Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 179631.0,
+          "marketValue": 69338000.0,
+          "weightPercent": 1.32,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE935N01020",
+      "securityName": "Dixon Technologies (India) Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 160000.0,
+          "marketValue": 1760000000.0,
+          "weightPercent": 2.16,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE600L01024",
+      "securityName": "Dr. Lal Path Labs Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 372763.0,
+          "marketValue": 710635000.0,
+          "weightPercent": 2.12,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE528L01027",
+      "securityName": "EAAA India Alternatives Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 96102.0,
+          "marketValue": 160010000.0,
+          "weightPercent": 0.48,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE147X01013",
+      "securityName": "Elevate Campuses Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 1041000.0,
+          "marketValue": 301474000.0,
+          "weightPercent": 0.9,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE913H01037",
+      "securityName": "Endurance Technologies Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 43097.0,
+          "marketValue": 97977000.0,
+          "weightPercent": 1.87,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 1
@@ -4052,6 +5987,23 @@
       "fundCount": 1
     },
     {
+      "isin": "INE524A01029",
+      "securityName": "Gabriel India Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 367556.0,
+          "marketValue": 523767000.0,
+          "weightPercent": 1.56,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
       "isin": "INE129A01019",
       "securityName": "GAIL (India) Limited",
       "funds": [
@@ -4098,6 +6050,23 @@
           "weightPercent": null,
           "asOf": "2026-10-31",
           "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE177H01039",
+      "securityName": "Godawari Power and Ispat Ltd",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 1700000.0,
+          "marketValue": 327811000.0,
+          "weightPercent": 0.98,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 1
@@ -4222,23 +6191,6 @@
       "fundCount": 1
     },
     {
-      "isin": "INE040A16II2",
-      "securityName": "HDFC Bank Limited (21/12/2026)",
-      "funds": [
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPAF",
-          "schemeName": "Parag Parikh Arbitrage Fund",
-          "quantity": 1000.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        }
-      ],
-      "fundCount": 1
-    },
-    {
       "isin": "INE040A16IK8",
       "securityName": "HDFC Bank Limited (22/01/2027)",
       "funds": [
@@ -4285,6 +6237,23 @@
           "weightPercent": null,
           "asOf": "2026-10-31",
           "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE978A01027",
+      "securityName": "Heritage Foods Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 1769064.0,
+          "marketValue": 628637000.0,
+          "weightPercent": 0.77,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 1
@@ -4341,23 +6310,6 @@
       "fundCount": 1
     },
     {
-      "isin": "INE0V6F01027",
-      "securityName": "Hyundai Motor India Ltd",
-      "funds": [
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPLCF",
-          "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 10105.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        }
-      ],
-      "fundCount": 1
-    },
-    {
       "isin": "INE090AD6279",
       "securityName": "ICICI Bank Limited (27/01/2027)",
       "funds": [
@@ -4370,6 +6322,40 @@
           "weightPercent": null,
           "asOf": "2026-10-31",
           "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE726G01019",
+      "securityName": "ICICI Life Insurance Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 3199550.0,
+          "marketValue": 1311816000.0,
+          "weightPercent": 1.61,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE346A01027",
+      "securityName": "ICICI Prudential Asset Management Company Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 750364.0,
+          "marketValue": 2031159999.9999998,
+          "weightPercent": 2.49,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 1
@@ -4392,6 +6378,23 @@
       "fundCount": 1
     },
     {
+      "isin": "INE763G14I65",
+      "securityName": "ICICI Securities Limited (13/11/2026) **",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALI",
+          "schemeName": "Abakkus Liquid Fund",
+          "quantity": 2500000.0,
+          "marketValue": 249377000.0,
+          "weightPercent": 3.64,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
       "isin": "INE763G14O34",
       "securityName": "ICICI Securities Limited (22/12/2026)",
       "funds": [
@@ -4404,6 +6407,40 @@
           "weightPercent": null,
           "asOf": "2026-10-31",
           "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE562A01011",
+      "securityName": "Indian Bank",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 98983.0,
+          "marketValue": 85670000.0,
+          "weightPercent": 1.63,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE562A16PT7",
+      "securityName": "Indian Bank (06/11/2026) ** #",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALI",
+          "schemeName": "Abakkus Liquid Fund",
+          "quantity": 500000.0,
+          "marketValue": 49951000.0,
+          "weightPercent": 0.73,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 1
@@ -4477,23 +6514,6 @@
       "fundCount": 1
     },
     {
-      "isin": "INE242A14ZC6",
-      "securityName": "Indian Oil Corporation Limited (08/12/2026)",
-      "funds": [
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPFCF",
-          "schemeName": "Parag Parikh Flexi Cap Fund",
-          "quantity": 2000.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        }
-      ],
-      "fundCount": 1
-    },
-    {
       "isin": "INE242A14ZD4",
       "securityName": "Indian Oil Corporation Limited (13/11/2026)",
       "funds": [
@@ -4528,6 +6548,23 @@
       "fundCount": 1
     },
     {
+      "isin": "INE663F01032",
+      "securityName": "Info Edge India Ltd",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 66415.0,
+          "marketValue": 79007000.0,
+          "weightPercent": 1.51,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
       "isin": "INE066P01011",
       "securityName": "Inox Wind Limited",
       "funds": [
@@ -4545,6 +6582,57 @@
       "fundCount": 1
     },
     {
+      "isin": "INE306R01017",
+      "securityName": "Intellect Design Arena Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 850000.0,
+          "marketValue": 428868000.0,
+          "weightPercent": 1.28,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE570A01022",
+      "securityName": "ION Exchange (India) Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 1381104.0,
+          "marketValue": 467366000.0,
+          "weightPercent": 1.39,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE220G01021",
+      "securityName": "Jindal Stainless Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 133818.0,
+          "marketValue": 90193000.0,
+          "weightPercent": 1.72,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
       "isin": "INE749A01030",
       "securityName": "Jindal Steel Limited",
       "funds": [
@@ -4557,6 +6645,74 @@
           "weightPercent": null,
           "asOf": "2026-10-31",
           "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE121E01018",
+      "securityName": "JSW Energy Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 172487.0,
+          "marketValue": 86304000.0,
+          "weightPercent": 1.65,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE930H01031",
+      "securityName": "K.P.R. Mill Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 461393.0,
+          "marketValue": 514268999.99999994,
+          "weightPercent": 1.53,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE401H01017",
+      "securityName": "Kewal Kiran Clothing Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 666501.0,
+          "marketValue": 285462000.0,
+          "weightPercent": 0.85,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE146L01010",
+      "securityName": "Kirloskar Oil Engines Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 290000.0,
+          "marketValue": 520868999.99999994,
+          "weightPercent": 1.55,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 1
@@ -4596,18 +6752,18 @@
       "fundCount": 1
     },
     {
-      "isin": "INE237AD6158",
-      "securityName": "Kotak Mahindra Bank Limited (21/12/2026)",
+      "isin": "INE028E14YP6",
+      "securityName": "Kotak Securities Limited (22/12/2026) **",
       "funds": [
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPLF",
-          "schemeName": "Parag Parikh Liquid Fund",
-          "quantity": 1800.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALI",
+          "schemeName": "Abakkus Liquid Fund",
+          "quantity": 2500000.0,
+          "marketValue": 247302000.0,
+          "weightPercent": 3.61,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 1
@@ -4630,6 +6786,23 @@
       "fundCount": 1
     },
     {
+      "isin": "INE956O01016",
+      "securityName": "Lenskart Solutions Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 215010.0,
+          "marketValue": 145820000.0,
+          "weightPercent": 2.78,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
       "isin": "INE115A01026",
       "securityName": "LIC Housing Finance Limited",
       "funds": [
@@ -4638,23 +6811,6 @@
           "schemeCode": "PPAF",
           "schemeName": "Parag Parikh Arbitrage Fund",
           "quantity": 179000.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        }
-      ],
-      "fundCount": 1
-    },
-    {
-      "isin": "INE115A14FY0",
-      "securityName": "LIC Housing Finance Limited (26/11/2026)",
-      "funds": [
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPLF",
-          "schemeName": "Parag Parikh Liquid Fund",
-          "quantity": 4000.0,
           "marketValue": null,
           "weightPercent": null,
           "asOf": "2026-10-31",
@@ -4693,6 +6849,40 @@
           "weightPercent": null,
           "asOf": "2026-10-31",
           "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE326A01037",
+      "securityName": "Lupin Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 900000.0,
+          "marketValue": 1809900000.0,
+          "weightPercent": 2.22,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE634S01028",
+      "securityName": "Mankind Pharma Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 54075.0,
+          "marketValue": 134798000.0,
+          "weightPercent": 2.57,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 1
@@ -4749,18 +6939,35 @@
       "fundCount": 1
     },
     {
-      "isin": "INE745G01043",
-      "securityName": "Multi Commodity Exchange of India Limited",
+      "isin": "INE356A01018",
+      "securityName": "MphasiS Limited",
       "funds": [
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPAF",
-          "schemeName": "Parag Parikh Arbitrage Fund",
-          "quantity": 9000.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 41000.0,
+          "marketValue": 103550000.0,
+          "weightPercent": 1.97,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE495P01020",
+      "securityName": "Mrs. Bectors Food Specialities Ltd",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 2500000.0,
+          "marketValue": 453975000.0,
+          "weightPercent": 1.35,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 1
@@ -4953,6 +7160,23 @@
       "fundCount": 1
     },
     {
+      "isin": "INE868B01028",
+      "securityName": "NCC Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 3695179.0,
+          "marketValue": 423135000.00000006,
+          "weightPercent": 1.26,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
       "isin": "INE239A01024",
       "securityName": "Nestle India Limited",
       "funds": [
@@ -4970,18 +7194,35 @@
       "fundCount": 1
     },
     {
-      "isin": "INE733E14CH4",
-      "securityName": "NTPC Limited (06/11/2026) #",
+      "isin": "INE794A01010",
+      "securityName": "Neuland Laboratories Limited",
       "funds": [
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPFCF",
-          "schemeName": "Parag Parikh Flexi Cap Fund",
-          "quantity": 5500.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 23000.0,
+          "marketValue": 453100000.0,
+          "weightPercent": 1.35,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE298J01013",
+      "securityName": "Nippon Life India Asset Management Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 72874.0,
+          "marketValue": 65951000.0,
+          "weightPercent": 1.26,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 1
@@ -5021,6 +7262,40 @@
       "fundCount": 1
     },
     {
+      "isin": "INE982J01020",
+      "securityName": "One 97 Communications Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 98766.0,
+          "marketValue": 161413000.0,
+          "weightPercent": 3.08,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE457L01029",
+      "securityName": "PG Electroplast Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 1100000.0,
+          "marketValue": 583055000.0,
+          "weightPercent": 1.74,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
       "isin": "INE318A01026",
       "securityName": "Pidilite Industries Limited",
       "funds": [
@@ -5038,18 +7313,35 @@
       "fundCount": 1
     },
     {
-      "isin": "INE572E01012",
-      "securityName": "PNB Housing Finance Limited",
+      "isin": "INE202B01038",
+      "securityName": "Piramal Finance Limited",
       "funds": [
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPAF",
-          "schemeName": "Parag Parikh Arbitrage Fund",
-          "quantity": 15600.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 42763.0,
+          "marketValue": 77700000.0,
+          "weightPercent": 1.48,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE195J01029",
+      "securityName": "PNC Infratech Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 1161906.0,
+          "marketValue": 143995000.0,
+          "weightPercent": 0.43,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 1
@@ -5106,6 +7398,23 @@
       "fundCount": 1
     },
     {
+      "isin": "INE160A16VU6",
+      "securityName": "Punjab National Bank (04/12/2026) ** #",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALI",
+          "schemeName": "Abakkus Liquid Fund",
+          "quantity": 2500000.0,
+          "marketValue": 248394999.99999997,
+          "weightPercent": 3.62,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
       "isin": "INE160A16UE2",
       "securityName": "Punjab National Bank (05/02/2027) #",
       "funds": [
@@ -5123,18 +7432,69 @@
       "fundCount": 1
     },
     {
-      "isin": "INE160A16TZ9",
-      "securityName": "Punjab National Bank (15/12/2026)",
+      "isin": "INE1G2W01011",
+      "securityName": "Q-Line Biotech Ltd",
       "funds": [
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPLF",
-          "schemeName": "Parag Parikh Liquid Fund",
-          "quantity": 500.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 598800.0,
+          "marketValue": 307035000.0,
+          "weightPercent": 0.92,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE613A01020",
+      "securityName": "Rallis India Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 1740579.0,
+          "marketValue": 319205000.0,
+          "weightPercent": 0.95,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE0CLI01024",
+      "securityName": "Rategain Travel Technologies Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 784632.0,
+          "marketValue": 626882000.0,
+          "weightPercent": 1.87,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE976G01028",
+      "securityName": "RBL Bank Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 1200000.0,
+          "marketValue": 421200000.0,
+          "weightPercent": 1.26,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 1
@@ -5157,18 +7517,103 @@
       "fundCount": 1
     },
     {
-      "isin": "INE775A01035",
-      "securityName": "Samvardhana Motherson International Limited",
+      "isin": "INE891D01026",
+      "securityName": "Redington Limited",
       "funds": [
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPLCF",
-          "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 313822.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 1300000.0,
+          "marketValue": 425035000.00000006,
+          "weightPercent": 1.27,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE002A14LT8",
+      "securityName": "Reliance Industries Limited (10/12/2026) **",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALI",
+          "schemeName": "Abakkus Liquid Fund",
+          "quantity": 2500000.0,
+          "marketValue": 248067999.99999997,
+          "weightPercent": 3.62,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE0UOS01011",
+      "securityName": "Sanofi Consumer Healthcare India Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 115000.0,
+          "marketValue": 395865000.0,
+          "weightPercent": 1.18,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE058A01010",
+      "securityName": "Sanofi India Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 120173.0,
+          "marketValue": 385046000.0,
+          "weightPercent": 1.15,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE953O01021",
+      "securityName": "Sansera Engineering Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 170000.0,
+          "marketValue": 698972000.0,
+          "weightPercent": 2.09,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE979A01025",
+      "securityName": "Saregama India Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 1100000.0,
+          "marketValue": 603515000.0,
+          "weightPercent": 1.8,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 1
@@ -5310,6 +7755,23 @@
       "fundCount": 1
     },
     {
+      "isin": "INE556F16BT8",
+      "securityName": "Small Industries Dev Bank of India (16/12/2026) ** #",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALI",
+          "schemeName": "Abakkus Liquid Fund",
+          "quantity": 2500000.0,
+          "marketValue": 247769999.99999997,
+          "weightPercent": 3.61,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
       "isin": "INE556F16BU6",
       "securityName": "Small Industries Dev Bank of India (18/12/2026)",
       "funds": [
@@ -5356,6 +7818,40 @@
           "weightPercent": null,
           "asOf": "2026-10-31",
           "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE526E01018",
+      "securityName": "SPR Auto Technologies Ltd",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 138792.0,
+          "marketValue": 607021000.0,
+          "weightPercent": 1.81,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE575P01011",
+      "securityName": "Star Health And Allied Insurance Company Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 1135000.0,
+          "marketValue": 602004000.0,
+          "weightPercent": 1.8,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 1
@@ -5412,6 +7908,57 @@
       "fundCount": 1
     },
     {
+      "isin": "INE07RO01027",
+      "securityName": "Supriya Lifescience Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABAFC",
+          "schemeName": "Abakkus Flexi Cap Fund",
+          "quantity": 537227.0,
+          "marketValue": 455192000.0,
+          "weightPercent": 0.56,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE483C01032",
+      "securityName": "Tanla Platforms Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 840754.0,
+          "marketValue": 527279000.0,
+          "weightPercent": 1.57,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE033L14OO5",
+      "securityName": "Tata Capital Housing Finance Limited (08/01/2027) **",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALI",
+          "schemeName": "Abakkus Liquid Fund",
+          "quantity": 2500000.0,
+          "marketValue": 246480000.00000003,
+          "weightPercent": 3.6,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
       "isin": "INE976I01016",
       "securityName": "Tata Capital Limited",
       "funds": [
@@ -5463,23 +8010,6 @@
       "fundCount": 1
     },
     {
-      "isin": "INE1TAE01010",
-      "securityName": "Tata Motors Ltd",
-      "funds": [
-        {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPLCF",
-          "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 148717.0,
-          "marketValue": null,
-          "weightPercent": null,
-          "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
-        }
-      ],
-      "fundCount": 1
-    },
-    {
       "isin": "INE669C01036",
       "securityName": "Tech Mahindra Limited",
       "funds": [
@@ -5497,18 +8027,35 @@
       "fundCount": 1
     },
     {
-      "isin": "INE171A01029",
-      "securityName": "The Federal Bank Limited",
+      "isin": "INE19RI01016",
+      "securityName": "Tenneco Clean Air India Limited",
       "funds": [
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPAF",
-          "schemeName": "Parag Parikh Arbitrage Fund",
-          "quantity": 77500.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 180651.0,
+          "marketValue": 77987000.0,
+          "weightPercent": 1.49,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE294Z01018",
+      "securityName": "The Anup Engineering Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 172439.0,
+          "marketValue": 226412000.0,
+          "weightPercent": 0.68,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 1
@@ -5526,6 +8073,23 @@
           "weightPercent": null,
           "asOf": "2026-10-31",
           "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE211B01039",
+      "securityName": "The Phoenix Mills Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 47645.0,
+          "marketValue": 93251000.0,
+          "weightPercent": 1.78,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 1
@@ -5616,6 +8180,40 @@
       "fundCount": 1
     },
     {
+      "isin": "INE692A16NU5",
+      "securityName": "Union Bank of India (25/01/2027)  #",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALI",
+          "schemeName": "Abakkus Liquid Fund",
+          "quantity": 2500000.0,
+          "marketValue": 245664000.0,
+          "weightPercent": 3.58,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE692A16NJ8",
+      "securityName": "Union Bank of India (28/12/2026) ** #",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALI",
+          "schemeName": "Abakkus Liquid Fund",
+          "quantity": 2500000.0,
+          "marketValue": 247226000.00000003,
+          "weightPercent": 3.61,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
       "isin": "INE692A16MY9",
       "securityName": "Union Bank of India (30/11/2026)",
       "funds": [
@@ -5633,18 +8231,18 @@
       "fundCount": 1
     },
     {
-      "isin": "INE1CDF01017",
-      "securityName": "Vedanta Aluminium Metal Limited",
+      "isin": "INE825V01034",
+      "securityName": "Vedant Fashions Limited",
       "funds": [
         {
-          "amc": "PPFAS Mutual Fund",
-          "schemeCode": "PPLCF",
-          "schemeName": "Parag Parikh Large Cap Fund",
-          "quantity": 120537.0,
-          "marketValue": null,
-          "weightPercent": null,
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 1565257.0,
+          "marketValue": 749054000.0,
+          "weightPercent": 2.24,
           "asOf": "2026-10-31",
-          "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 1
@@ -5684,6 +8282,23 @@
       "fundCount": 1
     },
     {
+      "isin": "INE191B01025",
+      "securityName": "Welspun Corp Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 350000.0,
+          "marketValue": 819560000.0,
+          "weightPercent": 2.45,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
       "isin": "INE976A01021",
       "securityName": "West Coast Paper Mills Limited",
       "funds": [
@@ -5701,6 +8316,40 @@
       "fundCount": 1
     },
     {
+      "isin": "INE085001019",
+      "securityName": "Wework India Management Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABASC",
+          "schemeName": "Abakkus Small Cap Fund",
+          "quantity": 989418.0,
+          "marketValue": 628280000.0,
+          "weightPercent": 1.88,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE715A01015",
+      "securityName": "Wheels India Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 47892.0,
+          "marketValue": 97575000.0,
+          "weightPercent": 1.86,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
       "isin": "INE528G01035",
       "securityName": "Yes Bank Limited",
       "funds": [
@@ -5713,6 +8362,23 @@
           "weightPercent": null,
           "asOf": "2026-10-31",
           "sourceUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_October_31_2026.xls?09112026"
+        }
+      ],
+      "fundCount": 1
+    },
+    {
+      "isin": "INE09PO01019",
+      "securityName": "Zetwerk Manufacturing Businesses Limited",
+      "funds": [
+        {
+          "amc": "Abakkus Mutual Fund",
+          "schemeCode": "ABALM",
+          "schemeName": "Abakkus Large & Mid Cap Fund",
+          "quantity": 993366.0,
+          "marketValue": 161958000.0,
+          "weightPercent": 3.09,
+          "asOf": "2026-10-31",
+          "sourceUrl": "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
         }
       ],
       "fundCount": 1
