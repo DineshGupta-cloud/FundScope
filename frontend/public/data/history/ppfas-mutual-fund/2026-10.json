@@ -55,7 +55,7 @@
     }
   ],
   "sourceFile": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPAF_PPFAS_Monthly_Portfolio_Report_October_31_2026.xlsx?09112026",
-  "fetchedAt": "2026-12-07T10:56:59+00:00",
+  "fetchedAt": "2026-12-07T11:07:13+00:00",
   "recordCount": 543,
   "schemeCount": 7,
   "holdings": [
@@ -8207,7 +8207,7 @@
   ],
   "publication": {
     "pipeline": "validated-amfi-discovered-amc-adapter",
-    "validatedAt": "2026-12-07T10:56:59+00:00",
+    "validatedAt": "2026-12-07T11:07:13+00:00",
     "sourceMarketValueUnit": [
       "INR_LAKHS"
     ]
