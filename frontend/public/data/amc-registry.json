@@ -1,0 +1,838 @@
+{
+  "schemaVersion": 2,
+  "source": "https://www.amfiindia.com/online-center/portfolio-disclosure",
+  "generatedAt": "2026-12-07T10:39:05+00:00",
+  "amcCount": 55,
+  "adapterStatusCounts": {
+    "active": 2,
+    "blocked": 1,
+    "discovered": 52
+  },
+  "amcs": [
+    {
+      "name": "360 ONE Mutual Fund",
+      "slug": "360-one-mutual-fund",
+      "amfiFundId": "62",
+      "legalEntityName": "360 ONE Asset Management Limited",
+      "website": "https://www.360.one/asset/mutual-funds/home/",
+      "monthlyPortfolioDisclosureUrl": "https://www.360.one/asset/mutual-funds/downloads/",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Abakkus Mutual Fund",
+      "slug": "abakkus-mutual-fund",
+      "amfiFundId": "85",
+      "legalEntityName": "Abakkus Investment Managers Private Limited",
+      "website": "https://www.abakkusmf.com/",
+      "monthlyPortfolioDisclosureUrl": "https://www.abakkusmf.com/statutory-disclosures.html#",
+      "adapter": {
+        "status": "active",
+        "type": "python-script",
+        "handler": "data-ingestion/fetch_abakkus_portfolio.py",
+        "sourcePage": "https://www.abakkusmf.com/statutory-disclosures.html",
+        "note": "Official consolidated monthly workbook; parser currently validated."
+      }
+    },
+    {
+      "name": "Aditya Birla Sun Life Mutual Fund",
+      "slug": "aditya-birla-sun-life-mutual-fund",
+      "amfiFundId": "3",
+      "legalEntityName": "Aditya Birla Sun Life AMC Limited",
+      "website": "https://mutualfund.adityabirlacapital.com/",
+      "monthlyPortfolioDisclosureUrl": "https://mutualfund.adityabirlacapital.com/forms-and-downloads/portfolio",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "AlphaGrep Mutual Fund",
+      "slug": "alphagrep-mutual-fund",
+      "amfiFundId": "86",
+      "legalEntityName": "AlphaGrep Investment Management Private Limited",
+      "website": "https://www.alphagrepmf.ai/home",
+      "monthlyPortfolioDisclosureUrl": "https://www.alphagrepmf.ai/disclosures",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Angel One Mutual Fund",
+      "slug": "angel-one-mutual-fund",
+      "amfiFundId": "80",
+      "legalEntityName": "Angel One Asset Management Company Limited",
+      "website": "https://https:\\\\angelonemf.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.angelonemf.com/downloads",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "ASK MUTUAL FUND",
+      "slug": "ask-mutual-fund",
+      "amfiFundId": "87",
+      "legalEntityName": "ASK ASSET MANAGEMENT PRIVATE LIMITED",
+      "website": "https://www.askmutualfund.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.askmutualfund.com/#/downloads",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Axis Mutual Fund",
+      "slug": "axis-mutual-fund",
+      "amfiFundId": "53",
+      "legalEntityName": "Axis Asset Management Co. Ltd.",
+      "website": "https://www.axismf.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.axismf.com/statutory-disclosures",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Bajaj Finserv Mutual Fund",
+      "slug": "bajaj-finserv-mutual-fund",
+      "amfiFundId": "75",
+      "legalEntityName": "Bajaj Finserv Asset Management Limited",
+      "website": "https://www.bajajamc.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.bajajamc.com/downloads?statutory-disclosures=",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Bandhan Mutual Fund",
+      "slug": "bandhan-mutual-fund",
+      "amfiFundId": "48",
+      "legalEntityName": "Bandhan AMC Limited",
+      "website": "https://www.bandhanmutual.com",
+      "monthlyPortfolioDisclosureUrl": "https://bandhanmutual.com/downloads/disclosures",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Bank of India Mutual Fund",
+      "slug": "bank-of-india-mutual-fund",
+      "amfiFundId": "46",
+      "legalEntityName": "Bank of India Investment Managers Private Limited",
+      "website": "https://www.boimf.in",
+      "monthlyPortfolioDisclosureUrl": "https://www.boimf.in/investor-corner#t2",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Baroda BNP Paribas Mutual Fund",
+      "slug": "baroda-bnp-paribas-mutual-fund",
+      "amfiFundId": "4",
+      "legalEntityName": "Baroda BNP Paribas Asset Management India Private Limited",
+      "website": "https://www.barodabnpparibasmf.in/",
+      "monthlyPortfolioDisclosureUrl": "https://www.barodabnpparibasmf.in/downloads/monthly-portfolio-scheme",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Canara Robeco Mutual Fund",
+      "slug": "canara-robeco-mutual-fund",
+      "amfiFundId": "32",
+      "legalEntityName": "Canara Robeco Asset Management Company Limited",
+      "website": "https://www.canararobeco.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.canararobeco.com/documents/statutory-disclosures/scheme-dashboard/scheme-monthly-portfolio/",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Capitalmind Mutual Fund",
+      "slug": "capitalmind-mutual-fund",
+      "amfiFundId": "81",
+      "legalEntityName": "Capitalmind Asset Management Private Limited",
+      "website": "https://capitalmindmf.com/",
+      "monthlyPortfolioDisclosureUrl": "https://capitalmindmf.com/statutory-disclosures.html#",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Carnelian Mutual Fund",
+      "slug": "carnelian-mutual-fund",
+      "amfiFundId": "91",
+      "legalEntityName": "Carnelian Investment Managers Private Limited",
+      "website": "https://carnelianmf.com/",
+      "monthlyPortfolioDisclosureUrl": "https://carnelianmf.com/statutory-disclosures",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Choice Mutual Fund",
+      "slug": "choice-mutual-fund",
+      "amfiFundId": "84",
+      "legalEntityName": "Choice AMC Private Limited",
+      "website": "https://choicemf.com/",
+      "monthlyPortfolioDisclosureUrl": "https://choicemf.com/disclosures/monthly-portfolio",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "DSP Mutual Fund",
+      "slug": "dsp-mutual-fund",
+      "amfiFundId": "6",
+      "legalEntityName": "DSP Asset Managers Private Limited",
+      "website": "https://www.dspim.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.dspim.com/about-us/mandatory-disclosure/portfolio-disclosures",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Edelweiss Mutual Fund",
+      "slug": "edelweiss-mutual-fund",
+      "amfiFundId": "47",
+      "legalEntityName": "Edelweiss Asset Management Limited",
+      "website": "https://www.edelweissmf.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.edelweissmf.com/statutory#Portfolio-of-Schemes",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Franklin Templeton Mutual Fund",
+      "slug": "franklin-templeton-mutual-fund",
+      "amfiFundId": "27",
+      "legalEntityName": "Franklin Templeton Asset Management (India) Private Limited",
+      "website": "https://www.franklintempletonindia.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.franklintempletonindia.com/investor/reports?firstFilter-12",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Groww Mutual Fund",
+      "slug": "groww-mutual-fund",
+      "amfiFundId": "63",
+      "legalEntityName": "Groww Asset Management Limited",
+      "website": "https://www.growwmf.in",
+      "monthlyPortfolioDisclosureUrl": "https://growwmf.in/statutory-disclosure/portfolio",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "HDFC Mutual Fund",
+      "slug": "hdfc-mutual-fund",
+      "amfiFundId": "9",
+      "legalEntityName": "HDFC Asset Management Company Limited",
+      "website": "https://www.hdfcfund.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.hdfcfund.com/statutory-disclosure/portfolio/monthly-portfolio",
+      "adapter": {
+        "status": "blocked",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": "https://www.hdfcfund.com/statutory-disclosure/portfolio/monthly-portfolio",
+        "note": "Automated access returned HTTP 403. Respect the restriction; do not retry with bypass techniques."
+      }
+    },
+    {
+      "name": "Helios Mutual Fund",
+      "slug": "helios-mutual-fund",
+      "amfiFundId": "76",
+      "legalEntityName": "Helios Capital Asset Management (India) Pvt. Ltd.",
+      "website": "https://www.heliosmf.in",
+      "monthlyPortfolioDisclosureUrl": "https://www.heliosmf.in/portfolio-disclosure/",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "HSBC Mutual Fund",
+      "slug": "hsbc-mutual-fund",
+      "amfiFundId": "37",
+      "legalEntityName": "HSBC Asset Management (India) Private Ltd.",
+      "website": "https://www.assetmanagement.hsbc.co.in",
+      "monthlyPortfolioDisclosureUrl": "https://www.assetmanagement.hsbc.co.in/en/mutual-funds/investor-resources/information-library#&accordion1446811090=2",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "ICICI Prudential Mutual Fund",
+      "slug": "icici-prudential-mutual-fund",
+      "amfiFundId": "20",
+      "legalEntityName": "ICICI Prudential Asset Management Company Limited",
+      "website": "https://www.icicipruamc.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.icicipruamc.com/news-and-media/downloads?currentTabFilter=Disclosures&&subCatTabFilter=MonthlyPortfolioDisclosures",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "IL&FS Mutual Fund (IDF)",
+      "slug": "il-fs-mutual-fund-idf",
+      "amfiFundId": "65",
+      "legalEntityName": "IL&FS Infra Asset Management Limited",
+      "website": "https://www.ilfsinfrafund.com",
+      "monthlyPortfolioDisclosureUrl": "http://www.ilfsinfrafund.com/other.php",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Invesco Mutual Fund",
+      "slug": "invesco-mutual-fund",
+      "amfiFundId": "42",
+      "legalEntityName": "Invesco Asset Management (India) Private Limited",
+      "website": "https://www.invescomutualfund.com",
+      "monthlyPortfolioDisclosureUrl": "https://invescomutualfund.com/literature-and-form?tab=Complete",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "ITI Mutual Fund",
+      "slug": "iti-mutual-fund",
+      "amfiFundId": "70",
+      "legalEntityName": "ITI Asset Management Limited",
+      "website": "https://www.itiamc.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.itiamc.com/statuory-disclosure",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Jio BlackRock Mutual Fund",
+      "slug": "jio-blackrock-mutual-fund",
+      "amfiFundId": "82",
+      "legalEntityName": "Jio BlackRock Asset Management Private Limited",
+      "website": "https://www.jioblackrockamc.com/",
+      "monthlyPortfolioDisclosureUrl": "https://www.jioblackrockamc.com/statutory-disclosure/disclosures/monthly-portfolio-disclosure",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "JM Financial Mutual Fund",
+      "slug": "jm-financial-mutual-fund",
+      "amfiFundId": "16",
+      "legalEntityName": "JM Financial Asset Management Limited",
+      "website": "https://www.jmfinancialmf.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.jmfinancialmf.com/downloads/Portfolio-Disclosure",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Kotak Mahindra Mutual Fund",
+      "slug": "kotak-mahindra-mutual-fund",
+      "amfiFundId": "17",
+      "legalEntityName": "Kotak Mahindra Asset Management Company Limited.",
+      "website": "https://www.kotakmf.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.kotakmf.com/Information/forms-and-downloads",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "LIC Mutual Fund",
+      "slug": "lic-mutual-fund",
+      "amfiFundId": "18",
+      "legalEntityName": "LIC Mutual Fund Asset Management Limited",
+      "website": "https://www.licmf.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.licmf.com/downloads/monthly-portfolio",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Mahindra Manulife Mutual Fund",
+      "slug": "mahindra-manulife-mutual-fund",
+      "amfiFundId": "69",
+      "legalEntityName": "Mahindra Manulife Investment Management Pvt Ltd",
+      "website": "https://www.mahindramanulife.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.mahindramanulife.com/downloads#mandatory-disclosures",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Mirae Asset Mutual Fund",
+      "slug": "mirae-asset-mutual-fund",
+      "amfiFundId": "45",
+      "legalEntityName": "Mirae Asset Investment Managers (India) Pvt. Ltd",
+      "website": "https://www.miraeassetmf.co.in",
+      "monthlyPortfolioDisclosureUrl": "https://www.miraeassetmf.co.in/downloads/portfolio",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Monarch Mutual Fund",
+      "slug": "monarch-mutual-fund",
+      "amfiFundId": "89",
+      "legalEntityName": "Monarch Networth Asset Management Private Limited",
+      "website": "https://monarchamc.in/",
+      "monthlyPortfolioDisclosureUrl": "https://www.monarchamc.in/forms-downloads/portfolio-holdings/monthly",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Motilal Oswal Mutual Fund",
+      "slug": "motilal-oswal-mutual-fund",
+      "amfiFundId": "55",
+      "legalEntityName": "Motilal Oswal Asset Management Company Limited",
+      "website": "https://www.motilaloswalmf.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.motilaloswalmf.com/downloads/scheme-portfolio-details",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Navi Mutual Fund",
+      "slug": "navi-mutual-fund",
+      "amfiFundId": "54",
+      "legalEntityName": "Navi AMC Limited",
+      "website": "https://www.navimutualfund.com/",
+      "monthlyPortfolioDisclosureUrl": "https://navi.com/mutual-fund/downloads/portfolio",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Nippon India Mutual Fund",
+      "slug": "nippon-india-mutual-fund",
+      "amfiFundId": "21",
+      "legalEntityName": "Nippon Life India Asset Management Limited",
+      "website": "https://mf.nipponindiaim.com",
+      "monthlyPortfolioDisclosureUrl": "https://mf.nipponindiaim.com/investor-service/downloads/factsheet-portfolio-and-other-disclosures",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "NJ Mutual Fund",
+      "slug": "nj-mutual-fund",
+      "amfiFundId": "73",
+      "legalEntityName": "NJ Asset Management Private Limited",
+      "website": null,
+      "monthlyPortfolioDisclosureUrl": "https://downloads.njmutualfund.com/njmf_download.php?nme=127",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Old Bridge Mutual Fund",
+      "slug": "old-bridge-mutual-fund",
+      "amfiFundId": "78",
+      "legalEntityName": "Old Bridge Asset Management Private Limited",
+      "website": "https://www.oldbridgemf.com",
+      "monthlyPortfolioDisclosureUrl": "https://oldbridgemf.com/statutory-disclosures.html#v-pills-tabContent2",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "PGIM India Mutual Fund",
+      "slug": "pgim-india-mutual-fund",
+      "amfiFundId": "58",
+      "legalEntityName": "PGIM India Asset Management Private Limite",
+      "website": "https://www.pgimindia.com/mutual-funds",
+      "monthlyPortfolioDisclosureUrl": "https://www.pgimindia.com/mutual-funds/disclosures/Portfolios/Monthly-Portfolio",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "PPFAS Mutual Fund",
+      "slug": "ppfas-mutual-fund",
+      "amfiFundId": "64",
+      "legalEntityName": "PPFAS Asset Management Pvt. Ltd.",
+      "website": "https://amc.ppfas.com",
+      "monthlyPortfolioDisclosureUrl": "https://amc.ppfas.com/downloads/portfolio-disclosure/",
+      "adapter": {
+        "status": "active",
+        "type": "python-script",
+        "handler": "data-ingestion/fetch_ppfas_portfolio.py",
+        "sourcePage": "https://amc.ppfas.com/downloads/portfolio-disclosure/",
+        "note": "Official consolidated monthly workbook; parser currently validated."
+      }
+    },
+    {
+      "name": "quant Mutual Fund",
+      "slug": "quant-mutual-fund",
+      "amfiFundId": "13",
+      "legalEntityName": "quant Money Managers Limited",
+      "website": "https://www.quantmutual.com",
+      "monthlyPortfolioDisclosureUrl": "https://quantmutual.com/statutory-disclosures",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Quantum Mutual Fund",
+      "slug": "quantum-mutual-fund",
+      "amfiFundId": "41",
+      "legalEntityName": "Quantum Asset Management Company Private Limited",
+      "website": "https://www.QuantumAMC.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.quantumamc.com/portfolio/combined/-1/1/0/0",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Samco Mutual Fund",
+      "slug": "samco-mutual-fund",
+      "amfiFundId": "74",
+      "legalEntityName": "Samco Asset Management Private Limited",
+      "website": "https://www.samcomf.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.samcomf.com/StatutoryDisclosure",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "SBI Mutual Fund",
+      "slug": "sbi-mutual-fund",
+      "amfiFundId": "22",
+      "legalEntityName": "SBI Funds Management Limited",
+      "website": "https://www.sbimf.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.sbimf.com/portfolios",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Shriram Mutual Fund",
+      "slug": "shriram-mutual-fund",
+      "amfiFundId": "67",
+      "legalEntityName": "Shriram Asset Management Co. Ltd.",
+      "website": "https://www.shriramamc.in",
+      "monthlyPortfolioDisclosureUrl": "https://www.shriramamc.in/investor-statutory-disclosures",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Sundaram Mutual Fund",
+      "slug": "sundaram-mutual-fund",
+      "amfiFundId": "33",
+      "legalEntityName": "Sundaram Asset Management Company Ltd",
+      "website": "https://www.sundarammutual.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.sundarammutual.com/Monthly-Fortnightly-Adhoc-Portfolios",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Tata Mutual Fund",
+      "slug": "tata-mutual-fund",
+      "amfiFundId": "25",
+      "legalEntityName": "Tata Asset Management Private Limited",
+      "website": "https://www.tatamutualfund.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.tatamutualfund.com/schemes-related",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Taurus Mutual Fund",
+      "slug": "taurus-mutual-fund",
+      "amfiFundId": "26",
+      "legalEntityName": "Taurus Asset Management Company Limited",
+      "website": "https://www.taurusmutualfund.com",
+      "monthlyPortfolioDisclosureUrl": "https://taurusmutualfund.com/monthly-portfolio",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "The Wealth Company Mutual Fund",
+      "slug": "the-wealth-company-mutual-fund",
+      "amfiFundId": "83",
+      "legalEntityName": "Wealth Company Asset Management Holdings Private Limited",
+      "website": "https://www.wealthcompanyamc.in",
+      "monthlyPortfolioDisclosureUrl": "https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/monthly/",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Trust Mutual Fund",
+      "slug": "trust-mutual-fund",
+      "amfiFundId": "72",
+      "legalEntityName": "Trust Asset Management Private Limited",
+      "website": "https://www.trustmf.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.trustmf.com/disclosures?activeTab=portfolio-disclosures",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Unifi Mutual Fund",
+      "slug": "unifi-mutual-fund",
+      "amfiFundId": "79",
+      "legalEntityName": "Unifi Asset Management Private Limited",
+      "website": "https://unifimf.com",
+      "monthlyPortfolioDisclosureUrl": "https://unifimf.com/statutorydocuments/#monthly-portfolio-disclosure",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Union Mutual Fund",
+      "slug": "union-mutual-fund",
+      "amfiFundId": "61",
+      "legalEntityName": "Union Asset Management Company Private Limited",
+      "website": "https://www.unionmf.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.unionmf.com/about-us/downloads/monthly-portfolio",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "UTI Mutual Fund",
+      "slug": "uti-mutual-fund",
+      "amfiFundId": "28",
+      "legalEntityName": "UTI Asset Mgmt. Co. Ltd.",
+      "website": "https://www.utimf.com",
+      "monthlyPortfolioDisclosureUrl": "https://www.utimf.com/downloads/consolidate-all-portfolio-disclosure",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "WhiteOak Capital Mutual Fund",
+      "slug": "whiteoak-capital-mutual-fund",
+      "amfiFundId": "71",
+      "legalEntityName": "WhiteOak Capital Asset Management Limited",
+      "website": "https://mf.whiteoakamc.com/",
+      "monthlyPortfolioDisclosureUrl": "https://mf.whiteoakamc.com/regulatory-disclosures/scheme-portfolios",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    },
+    {
+      "name": "Zerodha CASE Mutual Fund",
+      "slug": "zerodha-case-mutual-fund",
+      "amfiFundId": "77",
+      "legalEntityName": "Zerodha CASE Asset Management Private Limited",
+      "website": "https://www.zerodhacasefunds.com/",
+      "monthlyPortfolioDisclosureUrl": "https://www.zerodhafundhouse.com/resources/disclosures?source=footer",
+      "adapter": {
+        "status": "discovered",
+        "type": "not-configured",
+        "handler": null,
+        "sourcePage": null,
+        "note": null
+      }
+    }
+  ]
+}

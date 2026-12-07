@@ -1,0 +1,23 @@
+{
+  "PPFAS Mutual Fund": {
+    "status": "active",
+    "type": "python-script",
+    "handler": "data-ingestion/fetch_ppfas_portfolio.py",
+    "sourcePage": "https://amc.ppfas.com/downloads/portfolio-disclosure/",
+    "note": "Official consolidated monthly workbook; parser currently validated."
+  },
+  "Abakkus Mutual Fund": {
+    "status": "active",
+    "type": "python-script",
+    "handler": "data-ingestion/fetch_abakkus_portfolio.py",
+    "sourcePage": "https://www.abakkusmf.com/statutory-disclosures.html",
+    "note": "Official consolidated monthly workbook; parser currently validated."
+  },
+  "HDFC Mutual Fund": {
+    "status": "blocked",
+    "type": "not-configured",
+    "handler": null,
+    "sourcePage": "https://www.hdfcfund.com/statutory-disclosure/portfolio/monthly-portfolio",
+    "note": "Automated access returned HTTP 403. Respect the restriction; do not retry with bypass techniques."
+  }
+}
