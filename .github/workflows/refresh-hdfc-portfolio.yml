@@ -1,0 +1,51 @@
+name: Refresh HDFC portfolio holdings
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "45 3 16 * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fundscope-data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh-hdfc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: data-ingestion/requirements-portfolio.txt
+      - name: Install dependencies
+        run: pip install -r data-ingestion/requirements-portfolio.txt
+      - name: Download and normalize HDFC holdings
+        run: python data-ingestion/fetch_hdfc_portfolio.py
+      - name: Build combined stock-to-fund reverse index
+        run: python data-ingestion/build_reverse_index.py
+      - name: Commit HDFC holdings and combined reverse index
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add frontend/public/data/hdfc-holdings.json frontend/public/data/stock-fund-index.json
+          if git diff --cached --quiet; then
+            echo "No HDFC portfolio changes to commit."
+          else
+            git commit -m "chore(data): refresh HDFC holdings and combined reverse index"
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Push attempt $attempt failed; retrying after fetching latest main."
+              sleep 3
+            done
+            echo "Unable to push after 5 attempts."
+            exit 1
+          fi
