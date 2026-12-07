@@ -11,6 +11,8 @@ import pandas as pd
 import requests
 from bs4 import BeautifulSoup
 
+from isin_utils import is_valid_isin
+
 PARSER_VERSION = "1.0.4"
 FALLBACK_URL = "https://www.abakkusmf.com/uploads/Abakkus_MF_October_31_2026_fa2542a31f.xls"
 PAGE = "https://www.abakkusmf.com/statutory-disclosures.html"
@@ -107,7 +109,11 @@ def parse_workbook(path, source_url, as_of):
         value_col = find_col(columns, ("market fair value", "market value"))
         weight_col = find_col(columns, ("% to net assets", "% of net assets", "percentage to net assets"))
         if not isin_col or not name_col:
-            continue
+            raise RuntimeError(f"Required ISIN/security columns missing in Abakkus worksheet {sheet_name!r}")
+        if not quantity_col or not value_col or not weight_col:
+            raise RuntimeError(f"Required financial columns missing in Abakkus worksheet {sheet_name!r}")
+        if "lakhs" not in str(value_col).lower():
+            raise RuntimeError(f"Market-value unit not verified from header {value_col!r}")
 
         scheme_code = str(sheet_name).strip().upper()
         scheme_name = SCHEME_NAMES.get(scheme_code)
@@ -121,8 +127,10 @@ def parse_workbook(path, source_url, as_of):
             security = str(row.get(name_col, "")).strip()
             if not re.fullmatch(r"[A-Z]{2}[A-Z0-9]{9}\d", isin):
                 continue
+            if not is_valid_isin(isin):
+                raise RuntimeError(f"Invalid ISIN check digit in {sheet_name}: {isin}")
             if not security or security.lower() == "nan":
-                continue
+                raise RuntimeError(f"Missing security name for valid ISIN {isin} in {sheet_name}")
 
             def number(column):
                 if not column or pd.isna(row.get(column)):
@@ -132,26 +140,44 @@ def parse_workbook(path, source_url, as_of):
                     errors="coerce")
                 return None if pd.isna(value) else float(value)
 
+            quantity = number(quantity_col)
             value_lakhs = number(value_col)
+            weight_percent = number(weight_col)
+            if quantity is None or value_lakhs is None or weight_percent is None:
+                raise RuntimeError(f"Incomplete financial fields for {isin} in {sheet_name}")
+            if quantity < 0 or value_lakhs < 0 or weight_percent < 0 or weight_percent > 100:
+                raise RuntimeError(f"Invalid financial values for {isin} in {sheet_name}")
             records.append({
                 "amc": "Abakkus Mutual Fund",
                 "schemeCode": scheme_code,
                 "schemeName": scheme_name,
                 "securityName": security,
                 "isin": isin,
-                "quantity": number(quantity_col),
+                "quantity": quantity,
                 # Source workbook reports market/fair value in INR lakhs.
-                "marketValue": value_lakhs * 100000 if value_lakhs is not None else None,
-                "weightPercent": number(weight_col),
+                "marketValue": value_lakhs * 100000,
+                "weightPercent": weight_percent,
                 "asOf": as_of,
                 "sourceUrl": source_url,
                 "sourcePage": PAGE,
                 "marketValueUnit": "INR",
+                "sourceMarketValueUnit": "INR_LAKHS",
             })
 
-    unique = {(row["schemeCode"], row["isin"]): row for row in records}
-    if not unique:
+    if not records:
         raise RuntimeError("No usable holdings parsed; workbook layout may have changed. Existing data preserved.")
+    unique = {}
+    for row in records:
+        key = (row["schemeCode"], row["isin"])
+        if key in unique:
+            raise RuntimeError(f"Duplicate Abakkus scheme/ISIN row: {key}")
+        unique[key] = row
+    actual_schemes = {row["schemeCode"] for row in unique.values()}
+    if actual_schemes != set(SCHEME_NAMES):
+        raise RuntimeError(
+            f"Incomplete Abakkus scheme coverage; expected {sorted(SCHEME_NAMES)}, "
+            f"found {sorted(actual_schemes)}"
+        )
     return list(unique.values())
 
 def main():

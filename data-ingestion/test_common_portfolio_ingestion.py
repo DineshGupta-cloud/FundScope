@@ -70,6 +70,20 @@ class CommonPortfolioIngestionTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "does not match workbook reporting date"):
                 parse_workbook(path, source, "https://example.test/test.xlsx", "2026-09", 31)
 
+    def test_coverage_report_counts_existing_published_portfolios(self):
+        registry = {"amcs": [
+            {"name": "Abakkus Mutual Fund", "amfiFundId": "85",
+             "monthlyPortfolioDisclosureUrl": "https://example.test/abakkus"}]}
+        manifest = {"portfolios": [{
+            "amc": "Abakkus Mutual Fund", "asOf": "2026-10-31",
+            "schemeCount": 4, "recordCount": 195}]}
+        report = build_coverage_report(
+            registry, {"sources": [], "failures": []}, {},
+            today=date(2026, 12, 7), stale_days=45, manifest=manifest)
+        self.assertEqual(report["statusCounts"]["supported"], 1)
+        self.assertEqual(report["amcs"][0]["publicationStatus"], "published")
+        self.assertEqual(report["amcs"][0]["holdingCount"], 195)
+
     def test_coverage_report_distinguishes_supported_missing_stale_blocked(self):
         catalog = {"amcs": [
             {"amcName": "PPFAS Mutual Fund", "amfiFundId": "64"},
