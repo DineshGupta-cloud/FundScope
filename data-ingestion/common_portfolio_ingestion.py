@@ -24,7 +24,6 @@ from isin_utils import ISIN_RE, is_valid_isin
 MONTHS = {name.lower(): index for index, name in enumerate(
     ("January", "February", "March", "April", "May", "June",
      "July", "August", "September", "October", "November", "December"), 1)}
-ISIN_RE = re.compile(r"^[A-Z]{2}[A-Z0-9]{9}\d$")
 USER_AGENT = "FundScopeIndia/0.3 (public portfolio disclosure research)"
 
 
