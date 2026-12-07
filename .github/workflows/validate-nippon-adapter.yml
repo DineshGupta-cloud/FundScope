@@ -1,0 +1,43 @@
+name: Validate Nippon portfolio adapter
+
+on:
+  pull_request:
+    paths:
+      - "data-ingestion/fetch_nippon_portfolio.py"
+      - "data-ingestion/isin_utils.py"
+      - "data-ingestion/test_nippon_portfolio.py"
+      - "data-ingestion/publish_validated_portfolios.py"
+      - "data-ingestion/test_publish_validated_portfolios.py"
+      - "data-ingestion/build_reverse_index.py"
+      - "data-ingestion/build_historical_changes.py"
+      - "data-ingestion/build_portfolio_manifest.py"
+      - "data-ingestion/test_reverse_index_classification.py"
+      - ".github/workflows/validate-nippon-adapter.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-nippon:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install portfolio dependencies
+        run: pip install -r data-ingestion/requirements-portfolio.txt
+      - name: Run all data-ingestion unit tests
+        run: python -m unittest discover -s data-ingestion -p "test_*.py"
+      - name: Fetch and validate current official Nippon workbook
+        run: python data-ingestion/fetch_nippon_portfolio.py
+      - name: Upload raw workbook and normalized validation output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nippon-portfolio-validation
+          path: data-ingestion/staging/
+          if-no-files-found: warn
+          retention-days: 14
