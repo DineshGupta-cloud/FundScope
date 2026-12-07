@@ -19,10 +19,11 @@ import pandas as pd
 import requests
 from bs4 import BeautifulSoup
 
+from isin_utils import ISIN_RE, is_valid_isin
+
 MONTHS = {name.lower(): index for index, name in enumerate(
     ("January", "February", "March", "April", "May", "June",
      "July", "August", "September", "October", "November", "December"), 1)}
-ISIN_RE = re.compile(r"^[A-Z]{2}[A-Z0-9]{9}\d$")
 USER_AGENT = "FundScopeIndia/0.3 (public portfolio disclosure research)"
 
 
@@ -216,6 +217,8 @@ def parse_workbook(path: Path, source: Source, source_url: str,
             security = str(row.get(name_col, "")).strip()
             if not ISIN_RE.fullmatch(isin):
                 continue
+            if not is_valid_isin(isin):
+                raise RuntimeError(f"{source.amc}/{sheet}: ISIN check digit failed for {isin}")
             if not security or security.lower() == "nan":
                 raise RuntimeError(f"{source.amc}/{sheet}: valid ISIN {isin} has no security name")
             quantity = parse_number(row.get(quantity_col))

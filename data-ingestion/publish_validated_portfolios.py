@@ -13,7 +13,8 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
-ISIN_RE = re.compile(r"^[A-Z]{2}[A-Z0-9]{9}\d$")
+from isin_utils import is_valid_isin
+
 PUBLISH_ALLOWLIST = {
     "PPFAS Mutual Fund": {
         "slug": "ppfas-mutual-fund",
@@ -88,7 +89,7 @@ def validate_portfolio(amc: str, staging: dict[str, Any], validation: dict[str, 
         if row.get("amc") != amc or row.get("asOf") != as_of:
             raise RuntimeError(f"{amc}: row {index} has inconsistent AMC or reporting date")
         isin = str(row.get("isin") or "").strip().upper()
-        if not ISIN_RE.fullmatch(isin):
+        if not is_valid_isin(isin):
             raise RuntimeError(f"{amc}: row {index} has invalid ISIN {isin!r}")
         if not str(row.get("securityName") or "").strip():
             raise RuntimeError(f"{amc}: row {index} has no security name")

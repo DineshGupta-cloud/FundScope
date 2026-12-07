@@ -18,7 +18,7 @@ class PublishValidatedPortfoliosTests(unittest.TestCase):
                 "schemeCode": code,
                 "schemeName": name,
                 "securityName": f"Example Listed Company {index}",
-                "isin": f"INE{index:03d}A01016",
+                "isin": "INE040A01034",
                 "quantity": 1000.0,
                 "marketValue": 250000.0,
                 "weightPercent": 1.25,
@@ -66,6 +66,13 @@ class PublishValidatedPortfoliosTests(unittest.TestCase):
         report["sources"] = [dict(self.validation["sources"][0], recordCount=len(broken["holdings"]))]
         with self.assertRaisesRegex(RuntimeError, "incomplete scheme coverage"):
             validate_portfolio(self.amc, broken, report)
+
+    def test_invalid_isin_check_digit_blocks_publication(self):
+        broken = dict(self.staging)
+        broken["holdings"] = [dict(row) for row in self.rows]
+        broken["holdings"][0]["isin"] = "INE040A01035"
+        with self.assertRaisesRegex(RuntimeError, "invalid ISIN"):
+            validate_portfolio(self.amc, broken, self.validation)
 
     def test_missing_financial_value_blocks_publication(self):
         broken = dict(self.staging)

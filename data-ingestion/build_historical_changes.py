@@ -7,6 +7,8 @@ from collections import defaultdict
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+from isin_utils import is_valid_isin
+
 DATA_DIR = Path("frontend/public/data")
 HISTORY_DIR = DATA_DIR / "history"
 OUTPUT = DATA_DIR / "historical-stock-changes.json"
@@ -22,7 +24,7 @@ NON_EQUITY_TERMS = (
 def is_equity(row):
     isin = str(row.get("isin") or "").strip().upper()
     name = re.sub(r"\s+", " ", str(row.get("securityName") or "").lower()).strip()
-    return isin.startswith("INE") and not any(term in name for term in NON_EQUITY_TERMS)
+    return isin.startswith("INE") and is_valid_isin(isin) and not any(term in name for term in NON_EQUITY_TERMS)
 
 
 def month_distance(left, right):

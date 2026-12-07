@@ -5,8 +5,15 @@ from datetime import date
 from openpyxl import Workbook
 from common_portfolio_ingestion import Source, parse_month_key, parse_number, parse_workbook
 from build_coverage_report import build_coverage_report
+from isin_utils import is_valid_isin
 
 class CommonPortfolioIngestionTests(unittest.TestCase):
+    def test_isin_check_digit_validation(self):
+        self.assertTrue(is_valid_isin("INE040A01034"))
+        self.assertTrue(is_valid_isin("US0378331005"))
+        self.assertFalse(is_valid_isin("INE040A01035"))
+        self.assertFalse(is_valid_isin("INE040A0103X"))
+
     def test_month_only_filename_does_not_invent_day(self):
         self.assertEqual(parse_month_key("October_2026"), (2026, 10, None))
 
@@ -25,7 +32,7 @@ class CommonPortfolioIngestionTests(unittest.TestCase):
                    "Quantity", "Market/Fair Value (Rs. in Lakhs)", "% to Net Assets"]
         for col, value in enumerate(headers, 1):
             sheet.cell(row=4, column=col, value=value)
-        values = ["TEST01", "Example Industries Limited", "INE123A01016",
+        values = ["TEST01", "Example Industries Limited", "INE040A01034",
                   "Industrial Products", 1000, None if missing_market_value else 403.6, 0.0749]
         for col, value in enumerate(values, 1):
             sheet.cell(row=7, column=col, value=value)
