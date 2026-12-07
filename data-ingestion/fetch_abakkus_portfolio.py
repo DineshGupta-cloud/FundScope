@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""Ingest Abakkus monthly portfolio workbook from the official AMC disclosure page."""
+import json
+import re
+import sys
+from datetime import date, datetime, timezone
+from pathlib import Path
+from urllib.parse import unquote, urljoin, urlparse
+
+import pandas as pd
+import requests
+from bs4 import BeautifulSoup
+
+PAGE = "https://www.abakkusmf.com/statutory-disclosures.html"
+OUT = Path("frontend/public/data/abakkus-holdings.json")
+MONTHS = {m.lower(): i for i, m in enumerate(
+    ["January", "February", "March", "April", "May", "June",
+     "July", "August", "September", "October", "November", "December"], 1)}
+SCHEME_NAMES = {
+    "ABAFC": "Abakkus Flexi Cap Fund",
+    "ABALI": "Abakkus Liquid Fund",
+    "ABALM": "Abakkus Large & Mid Cap Fund",
+    "ABASC": "Abakkus Small Cap Fund",
+}
+
+def month_key(text):
+    text = unquote(text)
+    match = re.search(
+        r"(January|February|March|April|May|June|July|August|September|October|November|December)"
+        r"[_ -]+(?:(\d{1,2})[_ , -]+)?(\d{4})", text, re.I)
+    if not match:
+        return None
+    return (int(match.group(3)), MONTHS[match.group(1).lower()],
+            int(match.group(2)) if match.group(2) else 0)
+
+def discover(session):
+    response = session.get(PAGE, timeout=45)
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+    candidates = []
+    for anchor in soup.find_all("a", href=True):
+        url = urljoin(PAGE, anchor["href"])
+        filename = Path(urlparse(url).path).name
+        if not re.search(r"\.xlsx?$", filename, re.I):
+            continue
+        # The consolidated monthly portfolio workbook is named Abakkus_MF_<month>_<day>_<year>.
+        if not filename.lower().startswith("abakkus_mf_"):
+            continue
+        if "scheme_dashboard" in filename.lower() or "overlap" in filename.lower():
+            continue
+        key = month_key(filename)
+        if key:
+            candidates.append((key, url))
+    if not candidates:
+        raise RuntimeError("No dated Abakkus_MF monthly Excel workbook found on the official disclosure page.")
+    candidates.sort(reverse=True)
+    key, url = candidates[0]
+    print("Newest Abakkus monthly workbook:", key, url)
+    return url, key
+
+def norm(value):
+    return re.sub(r"[^a-z0-9%]+", " ", str(value).lower()).strip()
+
+def find_col(columns, keys):
+    return next((column for column in columns
+                 if any(key in norm(column) for key in keys)), None)
+
+def parse_workbook(path, source_url, as_of):
+    workbook = pd.ExcelFile(path)
+    records = []
+    for sheet_name in workbook.sheet_names:
+        raw = pd.read_excel(workbook, sheet_name=sheet_name, header=None)
+        header_row = None
+        for row_index in range(min(len(raw), 60)):
+            cells = " ".join(norm(value) for value in raw.iloc[row_index].tolist())
+            if "isin" in cells and ("name of the instrument" in cells or "instrument name" in cells):
+                header_row = row_index
+                break
+        if header_row is None:
+            continue
+
+        columns = [
+            str(value).strip() if pd.notna(value) else f"col_{index}"
+            for index, value in enumerate(raw.iloc[header_row].tolist())
+        ]
+        frame = raw.iloc[header_row + 1:].copy()
+        frame.columns = columns
+        isin_col = find_col(columns, ("isin",))
+        name_col = find_col(columns, ("name of the instrument", "instrument name", "security name"))
+        quantity_col = find_col(columns, ("quantity", "qty"))
+        value_col = find_col(columns, ("market fair value", "market value"))
+        weight_col = find_col(columns, ("% to net assets", "% of net assets", "percentage to net assets"))
+        if not isin_col or not name_col:
+            continue
+
+        scheme_code = str(sheet_name).strip().upper()
+        scheme_name = SCHEME_NAMES.get(scheme_code)
+        if not scheme_name:
+            # Fail closed rather than publishing opaque sheet names as scheme labels.
+            print(f"Skipping unrecognized scheme worksheet: {sheet_name}")
+            continue
+
+        for _, row in frame.iterrows():
+            isin = str(row.get(isin_col, "")).strip().upper()
+            security = str(row.get(name_col, "")).strip()
+            if not re.fullmatch(r"[A-Z]{2}[A-Z0-9]{9}\d", isin):
+                continue
+            if not security or security.lower() == "nan":
+                continue
+
+            def number(column):
+                if not column or pd.isna(row.get(column)):
+                    return None
+                value = pd.to_numeric(
+                    str(row.get(column)).replace(",", "").replace("%", "").strip(),
+                    errors="coerce")
+                return None if pd.isna(value) else float(value)
+
+            value_lakhs = number(value_col)
+            records.append({
+                "amc": "Abakkus Mutual Fund",
+                "schemeCode": scheme_code,
+                "schemeName": scheme_name,
+                "securityName": security,
+                "isin": isin,
+                "quantity": number(quantity_col),
+                # Source workbook reports market/fair value in INR lakhs.
+                "marketValue": value_lakhs * 100000 if value_lakhs is not None else None,
+                "weightPercent": number(weight_col),
+                "asOf": as_of,
+                "sourceUrl": source_url,
+                "sourcePage": PAGE,
+                "marketValueUnit": "INR",
+            })
+
+    unique = {(row["schemeCode"], row["isin"]): row for row in records}
+    if not unique:
+        raise RuntimeError("No usable holdings parsed; workbook layout may have changed. Existing data preserved.")
+    return list(unique.values())
+
+def main():
+    session = requests.Session()
+    session.headers.update({
+        "User-Agent": "Mozilla/5.0 (compatible; FundScopeIndia/0.1; public research ingestion)",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    })
+    try:
+        url, key = discover(session)
+        as_of = date(key[0], key[1], key[2] or 1).isoformat()
+        if key[0] < 2025:
+            raise RuntimeError(f"Refusing stale portfolio disclosure dated {as_of}.")
+        response = session.get(url, timeout=90)
+        response.raise_for_status()
+        suffix = ".xlsx" if urlparse(url).path.lower().endswith(".xlsx") else ".xls"
+        source_path = Path("abakkus-source" + suffix)
+        source_path.write_bytes(response.content)
+        rows = parse_workbook(source_path, url, as_of)
+        payload = {
+            "schemaVersion": 2,
+            "amc": "Abakkus Mutual Fund",
+            "asOf": as_of,
+            "sourcePage": PAGE,
+            "sourceFile": url,
+            "fetchedAt": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+            "recordCount": len(rows),
+            "schemeCount": len({row["schemeCode"] for row in rows}),
+            "holdings": rows,
+        }
+        OUT.parent.mkdir(parents=True, exist_ok=True)
+        temporary = OUT.with_suffix(".tmp")
+        temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        temporary.replace(OUT)
+        print(f"Published {len(rows)} records across {payload['schemeCount']} schemes to {OUT}")
+        print("As of:", as_of)
+        return 0
+    except Exception as error:
+        print("Abakkus ingestion failed:", error, file=sys.stderr)
+        return 1
+
+if __name__ == "__main__":
+    raise SystemExit(main())
