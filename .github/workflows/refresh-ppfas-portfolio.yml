@@ -25,13 +25,15 @@ jobs:
         run: pip install -r data-ingestion/requirements-portfolio.txt
       - name: Download and normalize PPFAS holdings
         run: python data-ingestion/fetch_ppfas_portfolio.py
+      - name: Build AMC manifest and archive monthly snapshot
+        run: python data-ingestion/build_portfolio_manifest.py
       - name: Build stock-to-fund reverse index
         run: python data-ingestion/build_reverse_index.py
       - name: Commit updated holdings and reverse index
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add frontend/public/data/ppfas-holdings.json frontend/public/data/stock-fund-index.json
+          git add frontend/public/data/
           if git diff --cached --quiet; then
             echo "No PPFAS portfolio changes to commit."
           else
