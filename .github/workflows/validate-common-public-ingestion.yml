@@ -2,6 +2,13 @@ name: Validate common public portfolio ingestion
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feature/common-public-portfolio-ingestion
+    paths:
+      - "data-ingestion/common_portfolio_ingestion.py"
+      - "data-ingestion/COMMON-INGESTION.md"
+      - ".github/workflows/validate-common-public-ingestion.yml"
 
 permissions:
   contents: read
