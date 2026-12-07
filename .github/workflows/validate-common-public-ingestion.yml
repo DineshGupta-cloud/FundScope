@@ -18,6 +18,10 @@ on:
       - "data-ingestion/test_publish_validated_portfolios.py"
       - ".github/workflows/validate-common-public-ingestion.yml"
 
+concurrency:
+  group: fundscope-portfolio-publish
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -64,7 +68,18 @@ jobs:
             echo "No published dataset changes."
           else
             git commit -m "data: refresh validated AMC portfolio holdings"
-            git push
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "Unable to publish after three fast-forward-safe retries."
+                exit 1
+              fi
+              sleep 2
+            done
           fi
       - name: Upload staging evidence
         if: always()
