@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T11:30:14+00:00",
+  "generatedAt": "2026-12-15T23:33:07+00:00",
   "amcCount": 3,
-  "recordCount": 6748,
+  "recordCount": 6723,
   "schemeCount": 120,
   "disclosedSchemeCount": 124,
   "portfolios": [
@@ -959,9 +959,9 @@
     {
       "amc": "PPFAS Mutual Fund",
       "file": "ppfas-holdings.json",
-      "historyFile": "history/ppfas-mutual-fund/2026-10.json",
-      "asOf": "2026-10-31",
-      "recordCount": 543,
+      "historyFile": "history/ppfas-mutual-fund/2026-11.json",
+      "asOf": "2026-11-30",
+      "recordCount": 518,
       "schemeCount": 7,
       "disclosedSchemeCount": 7,
       "schemes": [
@@ -1025,7 +1025,7 @@
         }
       ],
       "sourcePage": "https://amc.ppfas.com/downloads/portfolio-disclosure/",
-      "sourceFile": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPAF_PPFAS_Monthly_Portfolio_Report_October_31_2026.xlsx?09112026"
+      "sourceFile": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_November_30_2026.xls?09122026"
     }
   ]
 }
